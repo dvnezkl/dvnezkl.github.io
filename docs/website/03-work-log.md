@@ -183,7 +183,7 @@ Research in `docs/card/01-research.md`, build notes in `docs/card/02-build.md` (
 ## 2026-10-11 · Step 14: Client work kept anonymous
 - Rule from Devin: client case studies name no client, employer or project, and no location.
 - Fault locator: dropped the client and country, and the employer from the context line; the body now says "the utility". Removed the development-path figure, because the client name is drawn into it.
-- Data center: "European Network Code on Demand Connection" is now "the grid code for demand connection".
+- Data center: the grid code is named in general terms, "the grid code for demand connection".
 - Removed the `client` field from the project schema and page, so a name cannot slip back in; the README states the rule.
 - Every new figure is checked for drawn-in names before it is added.
 
