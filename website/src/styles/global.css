@@ -1,6 +1,6 @@
 /* ==========================================================================
    Design tokens, v7 (docs/website/design-system.md).
-   Navy and apricot, taken from the profile photo. --sun and --leaf are the demo's data colours.
+   Two palettes with the same roles, taken from the profile photo: navy on pale blue with copper, and near white on navy with apricot. --sun and --leaf are the demo's data colours.
    ========================================================================== */
 :root {
   --paper: #ffffff;
@@ -13,18 +13,23 @@
   --signal: #2b4680;
   --signal-ink: #ffffff;
   --signal-soft: #e8ecf6;
-  --mark: #c4643c;
+  --mark: #96492a;
   --sun: #b07d00;
   --leaf: #0e8f7e;
   --leaf-ink: #0a6c5f;
   --grid-line: rgb(22 28 46 / 0.06);
   --shadow: 0 1px 2px rgb(22 28 46 / 0.06), 0 8px 24px -12px rgb(22 28 46 / 0.22);
 
-  /* Navy bands and their accent: the same in both themes. */
-  --field: #1c2747;
-  --field-deep: #141c36;
-  --accent: #f3b18c;
-  --accent-ink: #2a1408;
+  /* Bands (header, page top, busbar, footer): pale navy tints here, navy in dark. */
+  --field: #e9edf7;
+  --field-deep: #dae1f0;
+  --band-ink: #1c2747;
+  --band-ink-2: #454d66;
+  --band-line: rgb(28 39 71 / 0.18);
+  --band-line-strong: rgb(28 39 71 / 0.55);
+  /* Buttons, current page, chosen items. */
+  --accent: #96492a;
+  --accent-ink: #ffffff;
 
   /* Timeline lanes. */
   --lane-edu: #34528f;
@@ -32,7 +37,7 @@
   --lane-cam: #2a6d73;
   --lane-prj: #69658a;
   --lane-ink: #ffffff;
-  --rail: var(--field);
+  --rail: #1c2747;
 
   --radius-s: 4px;
   --radius: 6px;
@@ -84,19 +89,23 @@
   --lane-prj: #bcb7dc;
   --lane-ink: #0f1524;
   --rail: #5d6c9b;
+  --band-ink: #ffffff;
+  --band-ink-2: #c9cee0;
+  --band-line: rgb(255 255 255 / 0.18);
+  --band-line-strong: rgb(255 255 255 / 0.5);
+  --accent: #f3b18c;
+  --accent-ink: #2a1408;
   color-scheme: dark;
 }
 
-/* A navy band re-points the shared tokens, so every component inside it adapts by itself. */
+/* A band re-points the shared tokens, so every component inside it adapts by itself. */
 .band {
   --paper: var(--field);
   --panel: var(--field-deep);
-  --ink: #ffffff;
-  --ink-2: #c9cee0;
-  --line: rgb(255 255 255 / 0.18);
-  --line-strong: rgb(255 255 255 / 0.5);
-  --signal: var(--accent);
-  --signal-ink: var(--accent-ink);
+  --ink: var(--band-ink);
+  --ink-2: var(--band-ink-2);
+  --line: var(--band-line);
+  --line-strong: var(--band-line-strong);
   background: var(--paper);
   color: var(--ink);
 }
@@ -262,9 +271,9 @@ main > .section:last-child {
   text-decoration: none;
 }
 .btn.primary {
-  --_bg: var(--signal);
-  --_fg: var(--signal-ink);
-  --_bd: var(--signal);
+  --_bg: var(--accent);
+  --_fg: var(--accent-ink);
+  --_bd: var(--accent);
 }
 .btn.primary:hover {
   filter: brightness(1.08);
@@ -314,9 +323,9 @@ main > .section:last-child {
   color: var(--ink);
 }
 .chip[aria-pressed="true"] {
-  background: var(--signal);
-  border-color: var(--signal);
-  color: var(--signal-ink);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
 }
 /* No opacity: at 0.7 the count fell to 3.5:1 (light) and 4.1:1 (dark), under the 4.5:1 for text.
    The markup puts a space before the count so the name reads "Work 2", not "Work2". */

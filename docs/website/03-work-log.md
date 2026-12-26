@@ -512,3 +512,9 @@ Research in `docs/card/01-research.md`, build notes in `docs/card/02-build.md` (
 - **Checks**: check 0 errors, 21 pages, Playwright 164 passed and 8 skipped (run in Edge); screenshots of nine pages in both themes on desktop and phone viewed.
 - **Not checked**: a physical phone, screen readers, Firefox and Safari, Lighthouse, the private name scan (Devin runs it). The printed name card keeps its v6 blue.
 - **Left open**: the unsourced numbers (now also in the timeline panel), the goal sentence and the SCANOCR role. The CV was not touched.
+
+## 2026-12-26 · v7: one palette per theme (branch `design-navy-timelines`)
+
+- **Asked by Devin**: the header, page top and contact area stayed navy in the light theme. Each theme needs its own consistent palette.
+- **Changed**: bands are pale blue with navy text and copper in light, navy with apricot in dark. Main buttons, the current page and chosen items use the accent everywhere; links are blue. The phone browser bar follows the theme.
+- **Checks**: Playwright 168 passed and 8 skipped (Edge), with a new test for sections that do not match the theme; eight pages captured in both themes on desktop and phone, the main ones viewed.

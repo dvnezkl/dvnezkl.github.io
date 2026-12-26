@@ -291,6 +291,24 @@ test("project timeline: tiles, arrow keys and the field filter agree", async ({ 
   await expect(shown).toHaveAttribute("data-stage", "biogas-chp-plant-controller");
 });
 
+for (const scheme of ["light", "dark"] as const) {
+  test(`every section is ${scheme} in the ${scheme} theme`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: scheme });
+    for (const path of ["", "experience/", "education/", "projects/", "projects/tw-fault-locator/", "skills/", "about/"]) {
+      await page.goto(path);
+      const wrong = await page.evaluate((dark) => {
+        return ["body", ".site-header", ".band", ".site-footer"].flatMap((sel) =>
+          [...document.querySelectorAll(sel)].filter((el) => {
+            const [r, g, b] = getComputedStyle(el).backgroundColor.match(/[\d.]+/g)!.map(Number);
+            return (0.2126 * r + 0.7152 * g + 0.0722 * b < 128) !== dark;
+          }).map((el) => el.className || el.tagName),
+        );
+      }, scheme === "dark");
+      expect(wrong, path).toEqual([]);
+    }
+  });
+}
+
 test("the theme follows the device until the reader chooses, and can return to it", async ({ page }) => {
   const theme = () => page.evaluate(() => document.documentElement.dataset.theme);
   await page.emulateMedia({ colorScheme: "light" });

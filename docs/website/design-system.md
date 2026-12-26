@@ -7,27 +7,28 @@ covers: [website/src/styles/global.css, website/src/lib/themes.ts, website/src/l
 
 # Website design system
 
-A technical report that a board can read. Navy bands with one apricot accent frame a plain page, and rules appear only where they separate records. The engineering diagrams, the busbar and the timelines are the only illustration. This is the v7 direction ([plan](09-readers-first-plan.md), decisions E1 to E6); it replaced "Grid & Signal" ([history](05-visual-direction.md)). All tokens live in `website/src/styles/global.css`.
+A technical report that a board can read. Two palettes with the same roles, one for light and one for dark: tinted bands and one warm accent frame a plain page, and rules appear only where they separate records. The engineering diagrams, the busbar and the timelines are the only illustration. This is the v7 direction ([plan](09-readers-first-plan.md), decisions E1 to E6); it replaced "Grid & Signal" ([history](05-visual-direction.md)). All tokens live in `website/src/styles/global.css`.
 
 ## Colour tokens
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `--field`, `--field-deep` | `#1c2747` | `#1d294b` | Navy bands: page heads, hero; `--field-deep` for header, busbar, footer |
-| `--accent`, `--accent-ink` | `#f3b18c` | `#f3b18c` | Apricot: the main button on navy, current page, chosen item. Never text on white |
-| `--mark` | `#c4643c` | `#f3b18c` | Copper marker on the timelines |
+| `--field`, `--field-deep` | `#e9edf7`, `#dae1f0` | `#1d294b`, `#151e3a` | Bands: page heads and hero; `--field-deep` for header, busbar, footer |
+| `--band-ink`, `--band-ink-2` | `#1c2747`, `#454d66` | `#ffffff`, `#c9cee0` | Text on bands |
+| `--accent`, `--accent-ink` | `#96492a`, `#ffffff` | `#f3b18c`, `#2a1408` | Copper or apricot: main buttons, current page, pressed chip, chosen item |
+| `--mark` | `#96492a` | `#f3b18c` | Marker on the timelines |
 | `--paper` | `#ffffff` | `#0f1524` | Page background |
 | `--panel`, `--panel-2` | `#f3f4f8`, `#e6e8f0` | `#182036`, `#222c47` | Detail panel, tiles, photo placeholder |
 | `--ink`, `--ink-2` | `#161c2e`, `#50566a` | `#eceef6`, `#b4bbd0` | Text, secondary text |
 | `--line`, `--line-strong` | `#d8dae4`, `#8d92a5` | `#2c3654`, `#66718f` | Rules between records, control borders |
-| `--signal` (+ `-ink`, `-soft`) | `#2b4680` | `#a9c0f0` | Links, primary button on paper, focus ring |
+| `--signal` (+ `-ink`, `-soft`) | `#2b4680` | `#a9c0f0` | Links, hover borders, focus ring |
 | `--lane-edu`, `-int`, `-cam`, `-prj` | `#34528f`, `#a4532f`, `#2a6d73`, `#69658a` | `#9db6ea`, `#eda481`, `#83c4c6`, `#bcb7dc` | The four lanes of the campus timeline. The lane name always says it too |
 | `--sun`, `--leaf` (+ `--leaf-ink`) | `#b07d00`, `#0e8f7e` | `#f0c33c`, `#3cc5b1` | Data colours in the demo only |
 | `--figure-sheet` | `#ffffff` | `#eceef4` | Sheet behind project figures (R12) |
 
 The navy and apricot come from the profile photo: its slate backdrop and warm skin tones (decision F1).
 
-**Bands.** `.band` (and `.band.deep`) sets the shared tokens again for a navy ground, so any component inside it adapts without its own rules.
+**Bands.** `.band` (and `.band.deep`) sets the shared tokens again for a tinted ground, so any component inside it adapts without its own rules. Bands follow the theme: no section is dark in the light theme (tested).
 
 **Light and dark.** `:root[data-theme="dark"]`, set by a script in `Base.astro` before first paint. The site follows the device setting, also when it changes while the page is open. The header button overrides it and stores the choice in `localStorage`. Switching back to the theme the device uses clears the choice, so the site follows the device again.
 
@@ -42,12 +43,13 @@ The bar is WCAG 2.2 AA: 4.5:1 for text (3:1 at 24 px, or 18.66 px bold), 3:1 for
 | `--ink` on `--paper` / `--panel` | 16.94 / 15.41 | 15.72 / 13.96 | Headings, body text |
 | `--ink-2` on `--paper` / `--panel` | 7.29 / 6.63 | 9.50 / 8.44 | Dates, places, captions, notes |
 | `--signal` on `--paper` / `--panel` | 9.17 / 8.34 | 9.96 / 8.84 | Links, focus ring |
-| `--signal-ink` on `--signal` | 9.17 | 9.96 | Primary button, pressed chip, skip link |
+| `--signal-ink` on `--signal` | 9.17 | 9.96 | Skip link |
 | `--leaf-ink` on `--paper` / `--panel` | 6.32 / 5.75 | 10.30 / 9.14 | Demo hint, controller on |
-| `--accent` on `--field` | 8.02 | 7.80 | Busbar and marks on navy |
-| `--accent-ink` on `--accent` | 9.55 | 9.55 | Main button on navy, chosen branch or tile |
+| `--accent` on `--field` / `--field-deep` | 5.46 / 4.88 | 7.80 / 8.98 | Busbar and marks on bands |
+| `--band-ink-2` on `--field` / `--field-deep` | 7.15 / 6.39 | 9.10 / 10.47 | Secondary text on bands |
+| `--accent-ink` on `--accent` | 6.40 | 9.55 | Main button, current page, pressed chip, chosen item |
 | `--lane-ink` on `--lane-edu` / `-int` / `-cam` / `-prj` | 7.64 / 5.44 / 5.94 / 5.48 | 8.94 / 8.87 / 9.26 / 9.49 | Text in timeline bars |
-| `--mark` on `--paper` | 4.01 | 9.95 | Timeline marker and chosen bar (graphics only) |
+| `--mark` on `--paper` | 6.40 | 9.95 | Timeline marker and chosen bar |
 
 - **Avoid**: `--sun` is never text on light backgrounds. No opacity on text.
 - **Graphics (3:1)**: a graphic needs 3:1 when it is the only carrier of the information. The demo's phase colours repeat what the labels say, so they may be lighter.
