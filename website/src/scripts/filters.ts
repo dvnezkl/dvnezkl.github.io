@@ -14,6 +14,7 @@ function initFilters() {
         if (on) n++;
       });
       chips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.filter === key)));
+      root.dispatchEvent(new CustomEvent("filterchange", { detail: key }));
       if (shown) shown.textContent = `Showing ${n} of ${items.length}`;
     };
     chips.forEach((c) => c.addEventListener("click", () => apply(c.dataset.filter || "all")));

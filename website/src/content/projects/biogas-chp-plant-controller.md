@@ -1,5 +1,7 @@
 ---
 title: Biogas CHP Plant Controller Model
+short: Biogas plant
+symbol: biogas
 category: controllers
 coverFocus: "1.6% 0%"
 coverZoom: 1.42

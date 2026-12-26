@@ -1,24 +1,38 @@
 /* ==========================================================================
-   Design tokens, v6 (docs/website/design-system.md).
-   White page, dark ink, one blue shared with the engineering diagrams.
-   --sun and --leaf are data colours: the demo's phases and its controller state.
+   Design tokens, v7 (docs/website/design-system.md).
+   Navy and apricot, taken from the profile photo. --sun and --leaf are the demo's data colours.
    ========================================================================== */
 :root {
   --paper: #ffffff;
-  --panel: #f4f6f8;
-  --panel-2: #e8ecf0;
-  --ink: #14202b;
-  --ink-2: #4a5866;
-  --line: #d9dfe5;
-  --line-strong: #a9b4bf;
-  --signal: #1d5fc4;
+  --panel: #f3f4f8;
+  --panel-2: #e6e8f0;
+  --ink: #161c2e;
+  --ink-2: #50566a;
+  --line: #d8dae4;
+  --line-strong: #8d92a5;
+  --signal: #2b4680;
   --signal-ink: #ffffff;
-  --signal-soft: #e6eefa;
-  --sun: #c99400;
+  --signal-soft: #e8ecf6;
+  --mark: #c4643c;
+  --sun: #b07d00;
   --leaf: #0e8f7e;
   --leaf-ink: #0a6c5f;
-  --grid-line: rgb(20 32 43 / 0.06);
-  --shadow: 0 1px 2px rgb(20 32 43 / 0.06), 0 8px 24px -12px rgb(20 32 43 / 0.2);
+  --grid-line: rgb(22 28 46 / 0.06);
+  --shadow: 0 1px 2px rgb(22 28 46 / 0.06), 0 8px 24px -12px rgb(22 28 46 / 0.22);
+
+  /* Navy bands and their accent: the same in both themes. */
+  --field: #1c2747;
+  --field-deep: #141c36;
+  --accent: #f3b18c;
+  --accent-ink: #2a1408;
+
+  /* Timeline lanes. */
+  --lane-edu: #34528f;
+  --lane-int: #a4532f;
+  --lane-cam: #2a6d73;
+  --lane-prj: #69658a;
+  --lane-ink: #ffffff;
+  --rail: var(--field);
 
   --radius-s: 4px;
   --radius: 6px;
@@ -27,13 +41,13 @@
   --step-0: 1.0625rem;
   --step-1: clamp(1.15rem, 1.08rem + 0.35vw, 1.35rem);
   --step-2: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
-  --step-3: clamp(2.1rem, 1.6rem + 2.2vw, 3.1rem);
+  --step-3: clamp(2.2rem, 1.6rem + 2.4vw, 3.5rem);
 
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --t-ui: 180ms;
 
-  --wrap: 1120px;
-  --gutter: clamp(18px, 4vw, 40px);
+  --wrap: 1200px;
+  --gutter: clamp(16px, 4vw, 40px);
   --header-h: 64px;
   /* Engineering figures are drawn for white paper; dark mode dims the sheet a little. */
   --figure-sheet: #ffffff;
@@ -44,24 +58,50 @@
 }
 
 :root[data-theme="dark"] {
-  --paper: #151d26;
-  --figure-sheet: #eef1f4;
-  --screen: #10171f;
-  --panel: #1d2731;
-  --panel-2: #27323e;
-  --ink: #e9eef3;
-  --ink-2: #aebac6;
-  --line: #303c49;
-  --line-strong: #566473;
-  --signal: #8db8f7;
-  --signal-ink: #101820;
-  --signal-soft: #20334b;
+  --paper: #0f1524;
+  --figure-sheet: #eceef4;
+  --screen: #0b101c;
+  --panel: #182036;
+  --panel-2: #222c47;
+  --ink: #eceef6;
+  --ink-2: #b4bbd0;
+  --line: #2c3654;
+  --line-strong: #66718f;
+  --signal: #a9c0f0;
+  --signal-ink: #0f1524;
+  --signal-soft: #1f2c4d;
+  --mark: #f3b18c;
   --sun: #f0c33c;
   --leaf: #3cc5b1;
   --leaf-ink: #5cd6c4;
-  --grid-line: rgb(233 238 243 / 0.05);
+  --grid-line: rgb(236 238 246 / 0.05);
   --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 28px -14px rgb(0 0 0 / 0.6);
+  --field: #1d294b;
+  --field-deep: #151e3a;
+  --lane-edu: #9db6ea;
+  --lane-int: #eda481;
+  --lane-cam: #83c4c6;
+  --lane-prj: #bcb7dc;
+  --lane-ink: #0f1524;
+  --rail: #5d6c9b;
   color-scheme: dark;
+}
+
+/* A navy band re-points the shared tokens, so every component inside it adapts by itself. */
+.band {
+  --paper: var(--field);
+  --panel: var(--field-deep);
+  --ink: #ffffff;
+  --ink-2: #c9cee0;
+  --line: rgb(255 255 255 / 0.18);
+  --line-strong: rgb(255 255 255 / 0.5);
+  --signal: var(--accent);
+  --signal-ink: var(--accent-ink);
+  background: var(--paper);
+  color: var(--ink);
+}
+.band.deep {
+  --paper: var(--field-deep);
 }
 
 /* ---------- Base ---------- */
@@ -274,9 +314,9 @@ main > .section:last-child {
   color: var(--ink);
 }
 .chip[aria-pressed="true"] {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--paper);
+  background: var(--signal);
+  border-color: var(--signal);
+  color: var(--signal-ink);
 }
 /* No opacity: at 0.7 the count fell to 3.5:1 (light) and 4.1:1 (dark), under the 4.5:1 for text.
    The markup puts a space before the count so the name reads "Work 2", not "Work2". */
@@ -305,7 +345,8 @@ main > .section:last-child {
 
 /* ---------- Page header (every inner page): title and the page's answer in plain words ---------- */
 .page-head {
-  padding-block: clamp(36px, 5vw, 64px) clamp(24px, 3vw, 40px);
+  padding-block: clamp(26px, 3.4vw, 44px) clamp(24px, 3vw, 34px);
+  margin-bottom: clamp(24px, 3vw, 36px);
 }
 .page-head h1 {
   font-size: var(--step-3);
@@ -314,7 +355,7 @@ main > .section:last-child {
   margin: 0 0 12px;
 }
 .page-head p {
-  max-width: 58ch;
+  max-width: 68ch;
   font-size: var(--step-1);
   line-height: 1.5;
   margin: 0;

@@ -1,5 +1,7 @@
 ---
 title: SCANOCR
+short: SCANOCR
+symbol: scan
 category: ai
 kind: academic
 order: 22

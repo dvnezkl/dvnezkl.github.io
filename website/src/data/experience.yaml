@@ -19,6 +19,7 @@
 - id: kse
   type: campus
   role: Community and Development Staff
+  short: Community and development staff
   org: Karya Salemba Empat UI
   place: Depok
   start: "2023-09"
@@ -32,6 +33,7 @@
 - id: control-lab
   type: campus
   role: Laboratory Assistant
+  short: Control lab assistant
   org: Control Laboratory, Electrical Engineering UI
   place: Depok
   start: "2024-01"
@@ -46,6 +48,7 @@
 - id: up2m
   type: work
   role: Expert Project Assistant
+  short: Expert project assistant
   org: UP2M DTE FTUI
   place: Depok
   start: "2024-10"
@@ -59,6 +62,7 @@
 - id: teep-ntust
   type: internship
   role: Research Intern, Taiwan Experience Education Program
+  short: Research exchange, Taiwan
   org: National Taiwan University of Science and Technology
   place: Taipei
   start: "2024-06"
@@ -72,6 +76,7 @@
 - id: pln-icon
   type: internship
   role: Network Planning Engineer Intern
+  short: Network planning intern
   org: PLN ICON+
   place: Jakarta
   start: "2024-01"
@@ -84,6 +89,7 @@
 - id: exercise
   type: campus
   role: Training and Development Staff
+  short: Training staff
   org: EXERCISE FTUI
   place: Depok
   start: "2023-01"

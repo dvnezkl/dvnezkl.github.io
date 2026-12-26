@@ -1,0 +1,294 @@
+---
+import type { CollectionEntry } from "astro:content";
+import ProjectCover from "./ProjectCover.astro";
+import ProjectSymbol from "./ProjectSymbol.astro";
+import { CATEGORY_LABEL } from "../lib/content";
+import { formatRange } from "../lib/dates";
+import { url } from "../lib/url";
+
+/** Projects placed by start year; choosing one shows it below. Client work has a start year only, so there are no bars. */
+interface Props {
+  projects: CollectionEntry<"projects">[];
+}
+const byYear = [...Astro.props.projects].sort((a, b) => a.data.start.slice(0, 4).localeCompare(b.data.start.slice(0, 4)) || a.data.order - b.data.order);
+const years = [...new Set(byYear.map((p) => p.data.start.slice(0, 4)))].map((year) => ({ year, items: byYear.filter((p) => p.data.start.startsWith(year)) }));
+const start = Astro.props.projects[0].id;
+const keys = (p: CollectionEntry<"projects">) => [p.data.category, ...p.data.also].join(" ");
+---
+
+<section class="ptl" aria-labelledby="h-timeline" data-projects>
+  <h2 id="h-timeline" class="visually-hidden">Timeline by start year</h2>
+  <div class="rail" data-rail tabindex="-1">
+    {
+      years.map(({ year, items }) => (
+        <div class="year" role="group" aria-label={year} style={`--n:${items.length}`}>
+          <p class="y num" aria-hidden="true">
+            {year}
+          </p>
+          <div class="tiles">
+            {items.map((p) => (
+              <button type="button" class="tile" data-tile={p.id} data-keys={keys(p)} aria-pressed={p.id === start ? "true" : "false"}>
+                <span class="sym">
+                  <ProjectSymbol name={p.data.symbol} />
+                </span>
+                {p.data.short}
+              </button>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+  <p class="fine">Client projects show their start year only, so their order inside a year is not by date.</p>
+  {
+    byYear.map((p) => (
+      <article class="stage" data-stage={p.id} hidden={p.id !== start}>
+        <div>
+          <div class="sheet" data-sheet>
+            <ProjectCover figure={p.data.figures[0]} sizes="(min-width: 860px) 660px, 100vw" />
+          </div>
+          <button class="btn zoom" type="button" data-zoom aria-pressed="false">
+            Enlarge diagram
+          </button>
+        </div>
+        <div>
+          <h3>{p.data.title}</h3>
+          <p class="meta num">
+            {CATEGORY_LABEL[p.data.category]}, {formatRange(p.data.start, p.data.end)}
+          </p>
+          <dl>
+            <dt>The need</dt>
+            <dd>{p.data.problem}</dd>
+            <dt>The work</dt>
+            <dd>{p.data.approach}</dd>
+            <dt>The result</dt>
+            <dd>{p.data.result}</dd>
+          </dl>
+          <div class="step">
+            <a class="btn primary" href={url(`projects/${p.id}/`)} aria-label={`Read the project: ${p.data.title}`}>
+              Read the project
+            </a>
+            <button class="btn" type="button" data-go="-1">
+              Previous
+            </button>
+            <button class="btn" type="button" data-go="1">
+              Next
+            </button>
+          </div>
+        </div>
+      </article>
+    ))
+  }
+  <p class="visually-hidden" aria-live="polite" data-say></p>
+</section>
+
+<style>
+  .rail {
+    display: flex;
+    margin-inline: -4px;
+    padding: 0 4px 14px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+  .year {
+    flex: var(--n) 0 0;
+    min-width: calc(var(--n) * 100px);
+  }
+  .y {
+    margin: 0;
+    padding: 0 0 6px 6px;
+    border-bottom: 6px solid var(--rail);
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .tiles {
+    display: flex;
+  }
+  .tile {
+    position: relative;
+    display: flex;
+    flex: 1 0 0;
+    flex-direction: column;
+    min-width: 0;
+    padding: 26px 6px 4px;
+    border: 0;
+    background: none;
+    color: var(--ink-2);
+    font-size: 0.9rem;
+    line-height: 1.3;
+    text-align: left;
+    cursor: pointer;
+  }
+  .tile::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: calc(50% - 1px);
+    width: 2px;
+    height: 26px;
+    background: var(--rail);
+  }
+  .sym {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    margin-bottom: 8px;
+    border: 2px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel);
+    color: var(--signal);
+    transition:
+      background-color var(--t-ui) var(--ease),
+      border-color var(--t-ui) var(--ease);
+  }
+  .sym :global(svg) {
+    width: 46px;
+    height: 46px;
+  }
+  .tile:hover:enabled .sym {
+    border-color: var(--signal);
+  }
+  .tile[aria-pressed="true"] {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .tile[aria-pressed="true"]::before {
+    left: calc(50% - 3px);
+    width: 6px;
+    background: var(--mark);
+  }
+  .tile[aria-pressed="true"] .sym {
+    border-color: var(--mark);
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .tile:disabled,
+  .tile:disabled .sym {
+    color: color-mix(in srgb, var(--ink-2) 45%, var(--paper));
+    cursor: default;
+  }
+  .tile:disabled .sym {
+    background: none;
+  }
+  .tile:focus-visible {
+    outline-offset: -2px;
+  }
+  .fine {
+    margin: 0;
+    padding: 0 0 20px 6px;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.9rem;
+    color: var(--ink-2);
+  }
+  .stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: clamp(20px, 3.5vw, 48px);
+    align-items: start;
+    min-height: 600px;
+    padding-top: 28px;
+  }
+  /* Only after a choice, so nothing fades on page load. */
+  .ptl[data-live] .stage {
+    animation: show 0.28s var(--ease);
+  }
+  @keyframes show {
+    from {
+      opacity: 0.3;
+      translate: 0 6px;
+    }
+  }
+  .sheet {
+    height: 460px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--figure-sheet);
+  }
+  .sheet :global(.cover),
+  .sheet :global(picture),
+  .sheet :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .zoom {
+    display: none;
+  }
+  h3 {
+    font-size: var(--step-2);
+  }
+  .meta {
+    margin: 8px 0 0;
+    font-size: 0.95rem;
+    color: var(--ink-2);
+  }
+  dl {
+    margin: 14px 0 0;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  dt {
+    margin-top: 12px;
+    font-weight: 600;
+  }
+  dd {
+    margin: 2px 0 0;
+  }
+  .step {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  @media (max-width: 859px) {
+    .rail {
+      margin-inline: calc(-1 * var(--gutter));
+      padding-inline: calc(var(--gutter) - 4px);
+    }
+    .stage {
+      grid-template-columns: minmax(0, 1fr);
+      min-height: 0;
+      padding-top: 20px;
+    }
+    .sheet {
+      height: auto;
+      padding: 8px;
+      overflow: auto;
+    }
+    .sheet :global(.cover),
+    .sheet :global(picture),
+    .sheet :global(img) {
+      height: auto;
+    }
+    .sheet[data-big] > :global(*) {
+      width: 860px;
+    }
+    .sheet[data-big] :global(img) {
+      max-width: none;
+    }
+    .zoom {
+      display: inline-flex;
+      margin-top: 10px;
+    }
+    .step .btn {
+      flex: 1;
+      justify-content: center;
+    }
+    .step .primary {
+      flex-basis: 100%;
+    }
+  }
+  @media (forced-colors: active) {
+    .tile[aria-pressed="true"] .sym {
+      outline: 3px solid SelectedItem;
+    }
+  }
+</style>
+
+<script>
+  import { initProjectTimeline } from "../scripts/project-timeline";
+  document.addEventListener("astro:page-load", initProjectTimeline);
+</script>

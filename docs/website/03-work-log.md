@@ -501,3 +501,14 @@ Research in `docs/card/01-research.md`, build notes in `docs/card/02-build.md` (
   - screenshots of 19 pages in light, dark and phone captured, and the main ones viewed.
 - **Not checked**: the private name scan (Devin runs it), Lighthouse and the impeccable scores on v6, screen readers, Firefox and Safari. The style guide's `frontend-design` and `design-critique` skills were not run; the renders were critiqued by eye with the `taste-skill` rules.
 - **Left open**: the unsourced numbers, the goal sentence and the SCANOCR role ([plan §4](09-readers-first-plan.md)). The CV was not touched.
+
+## 2026-12-26 · v7: navy, busbar and timelines (branch `design-navy-timelines`)
+
+- **Asked by Devin**: more eye-catching and interactive, with timelines for the campus years and the projects; colours that suit the profile photo; good on phones; light and dark that follow the device. Design shown and approved before the build. Decisions F1 to F4 in [decisions](../project/decisions.md).
+- **Home**: navy hero with a larger photo; the eight client projects as branches of a busbar; a small campus chart in Background. "Selected work" and the `featured` field are gone.
+- **Education**: month chart from August 2021 to September 2025 with a marker, "Play the years" and a detail panel. The full list stands below it. Internships and campus roles moved here from Experience; old links forward.
+- **Projects**: tiles by start year with need, work and result below; filters dim tiles that do not match.
+- **Themes**: the site follows the device live; the button overrides it and can return to automatic. Link preview image redrawn in navy.
+- **Checks**: check 0 errors, 21 pages, Playwright 164 passed and 8 skipped (run in Edge); screenshots of nine pages in both themes on desktop and phone viewed.
+- **Not checked**: a physical phone, screen readers, Firefox and Safari, Lighthouse, the private name scan (Devin runs it). The printed name card keeps its v6 blue.
+- **Left open**: the unsourced numbers (now also in the timeline panel), the goal sentence and the SCANOCR role. The CV was not touched.

@@ -22,7 +22,7 @@ export interface RecordItem {
 interface Props {
   items: RecordItem[];
   /** h3 under a section title; h2 when the list follows the page title. */
-  heading?: "h2" | "h3";
+  heading?: "h2" | "h3" | "h4";
 }
 const { items, heading: Heading = "h3" } = Astro.props;
 ---

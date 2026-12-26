@@ -1,49 +1,38 @@
 ---
 import Base from "../layouts/Base.astro";
 import PageHead from "../components/PageHead.astro";
-import Photo from "../components/Photo.astro";
+import SectionHead from "../components/SectionHead.astro";
+import CampusTimeline from "../components/CampusTimeline.astro";
 import Records from "../components/Records.astro";
-import graduation from "../assets/photos/graduation-wide.jpg";
-import { getEducation } from "../lib/content";
-import { formatDuration, formatRange } from "../lib/dates";
+import { getCampusYears } from "../lib/timeline";
 
-const items = (await getEducation()).map((e) => ({
-  id: e.id,
-  dates: formatRange(e.start, e.end),
-  duration: formatDuration(e.start, e.end),
-  title: e.title,
-  place: e.place,
-  summary: e.summary,
-  points: e.points,
-  thesis: e.thesis,
-  link: e.link,
-}));
+const { lanes } = await getCampusYears();
 ---
 
-<Base title="Education" description="Devin Ezekiel Purba's education: B.Eng. in Electrical Engineering (Control Systems and Automation, Cum Laude) at Universitas Indonesia, a research exchange at NTUST in Taiwan, and AI specialisations.">
-  <PageHead title="Education" intro="A degree in electrical engineering with a concentration in control systems, a research exchange in Taiwan, and seven certificates in AI and automation." />
+<Base title="Education and campus years" description="Devin Ezekiel Purba's education, internships, campus roles and campus projects on one timeline: B.Eng. in Electrical Engineering at Universitas Indonesia, a research exchange at NTUST in Taiwan, and AI specialisations.">
+  <PageHead title="Education and campus years" intro="A degree in electrical engineering, two internships, campus roles and projects. Drag the marker to see what ran at the same time, or choose a bar to read about it." />
   <div class="wrap">
-    <Records items={items} heading="h2" />
-    <Photo
-      src={graduation}
-      alt="Devin in a graduation gown beside the large #UI Graduation sign at Universitas Indonesia"
-      widths={[480, 800, 1200]}
-      sizes="(min-width: 860px) 680px, 100vw"
-      ratio="16 / 9"
-      caption="Graduation at Universitas Indonesia, 2025"
-      class="grad"
-    />
+    <CampusTimeline />
+  </div>
+  <div class="wrap list">
+    <SectionHead title="The same entries as a list" />
+    {
+      lanes.map((l) => (
+        <section aria-labelledby={`l-${l.key}`}>
+          <h3 class="lane" id={`l-${l.key}`}>{l.name}</h3>
+          <Records items={[...l.items].reverse()} heading="h4" />
+        </section>
+      ))
+    }
   </div>
 </Base>
 
 <style>
-  .wrap :global(.grad) {
-    max-width: 680px;
-    margin: 32px 0 0 222px;
+  .list {
+    padding-top: clamp(48px, 6vw, 80px);
   }
-  @media (max-width: 959px) {
-    .wrap :global(.grad) {
-      margin-left: 0;
-    }
+  .lane {
+    margin: 28px 0 14px;
+    font-size: var(--step-1);
   }
 </style>

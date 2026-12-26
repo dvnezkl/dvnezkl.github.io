@@ -1,11 +1,12 @@
 ---
 title: AI Fault Locator for Power Lines
+short: Line fault locator
+symbol: line
 category: ai
 coverFocus: "20.6% 13.5%"
 coverZoom: 1.16
 kind: professional
 order: 4
-featured: true
 context: Client project for a power utility
 start: "2025"
 blurb: "Estimates how far along a power line a fault lies, from one substation recording, to help the utility restore supply fast."

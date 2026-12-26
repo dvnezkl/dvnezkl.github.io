@@ -36,7 +36,7 @@ Look at the screenshots. Keep them out of the repository.
 2. Figures: `website/src/assets/projects/<slug>/<name>.png`. Large draw.io diagrams: export SVG and render it in Chromium at device scale 2 (a `--scale 2` PNG export can crop). Then `cd website && node scripts/figures.mjs --fix` and look at each figure.
 3. Write `website/src/content/projects/<slug>.md`, copying `datacenter-grid-compliance.md`. Fields: [content model](../website/content-model.md#projects).
 4. New acronyms → `website/src/lib/glossary.ts`.
-5. `featured: true` puts it on Home (first four by `order`).
+5. Set `short` and `symbol` (list in `website/src/lib/symbols.ts`). Client projects appear on the Home busbar by start year, every project on the Projects timeline.
 6. Update the CV bullet if the project belongs in it ([sources of truth](sources-of-truth.md)).
 7. Gate (R-02). Regenerate the graph (R-12).
 

@@ -31,22 +31,22 @@ grep '"website/src/lib/url.ts"' docs/graph/graph.json   # raw lines, one node or
 | `asset` | 23 |
 | `dir` | 21 |
 | `decision` | 15 |
+| `component` | 14 |
 | `content` | 11 |
 | `page` | 11 |
 | `rule` | 10 |
-| `component` | 10 |
+| `lib` | 9 |
 | `latex` | 8 |
 | `tool` | 7 |
-| `lib` | 7 |
 | `config` | 6 |
 | `collection` | 6 |
 | `package` | 5 |
 | `data` | 5 |
+| `client-script` | 5 |
 | `output` | 4 |
 | `product` | 4 |
 | `workflow` | 3 |
 | `endpoint` | 3 |
-| `client-script` | 3 |
 | `layout` | 2 |
 | `graph-data` | 1 |
 | `host` | 1 |
@@ -56,8 +56,8 @@ grep '"website/src/lib/url.ts"' docs/graph/graph.json   # raw lines, one node or
 
 | Edge type | Count | Meaning |
 |---|---|---|
-| `links` | 133 | Doc links to a file or folder |
-| `imports` | 115 | Code import (file or npm package) |
+| `imports` | 140 | Code import (file or npm package) |
+| `links` | 134 | Doc links to a file or folder |
 | `documents` | 76 | Doc explains a file or folder (front matter covers) |
 | `built_from` | 32 | Output made from a source |
 | `affects` | 26 | Decision shaped a path |
@@ -65,8 +65,8 @@ grep '"website/src/lib/url.ts"' docs/graph/graph.json   # raw lines, one node or
 | `explained_in` | 25 | Rule or decision is explained in a doc |
 | `renders` | 24 | Page or endpoint produces a route |
 | `uses_asset` | 23 | Uses an image |
+| `reads` | 18 | Code reads a content collection |
 | `loads` | 16 | Collection loads a data or content file |
-| `reads` | 16 | Code reads a content collection |
 | `tests` | 16 | Test visits a route |
 | `feeds` | 11 | Project file supplies a project route |
 | `syncs_with` | 11 | Same facts in two files that do not read each other |
@@ -77,7 +77,7 @@ grep '"website/src/lib/url.ts"' docs/graph/graph.json   # raw lines, one node or
 
 ## Coverage
 
-80 of 80 code, data, config and CI files are explained by a reference doc (front matter `covers`). `--check` fails on any file that is not.
+88 of 88 code, data, config and CI files are explained by a reference doc (front matter `covers`). `--check` fails on any file that is not.
 
 ## Products and outputs
 
@@ -144,9 +144,10 @@ flowchart LR
   collections -->|11| content
   collections -->|5| data
   collections -->|6| schema
-  components -->|9| lib
-  components -->|4| packages
-  components -->|1| scripts
+  components -->|1| assets
+  components -->|17| lib
+  components -->|7| packages
+  components -->|3| scripts
   content -->|18| assets
   layouts -->|2| collections
   layouts -->|2| components
@@ -154,16 +155,17 @@ flowchart LR
   layouts -->|2| packages
   layouts -->|1| scripts
   layouts -->|2| styles
-  lib -->|3| packages
-  pages -->|5| assets
-  pages -->|14| collections
-  pages -->|22| components
+  lib -->|3| collections
+  lib -->|4| packages
+  pages -->|4| assets
+  pages -->|13| collections
+  pages -->|23| components
   pages -->|10| layouts
-  pages -->|28| lib
+  pages -->|30| lib
   pages -->|5| packages
   pages -->|2| scripts
   pages -->|1| styles
-  schema -->|1| lib
+  schema -->|2| lib
   schema -->|1| packages
 ```
 

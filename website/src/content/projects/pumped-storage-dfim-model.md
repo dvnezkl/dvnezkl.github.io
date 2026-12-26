@@ -1,11 +1,12 @@
 ---
 title: Adjustable Speed Pumped Storage Model
+short: Pumped storage
+symbol: hydro
 category: machines
 coverFocus: "0% 24.9%"
 coverZoom: 1.57
 kind: professional
 order: 2
-featured: true
 context: Client project, plant model for grid studies
 start: "2025"
 blurb: "Models of a hydropower plant that stores energy by pumping water uphill, with units that change speed to control power fast."

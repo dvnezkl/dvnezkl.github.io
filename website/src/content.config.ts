@@ -5,6 +5,7 @@ import { defineCollection } from "astro:content";
 import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { THEMES } from "./lib/themes";
+import { SYMBOL_NAMES } from "./lib/symbols";
 
 /** Year and month, written as "2025-09". Use "present" for an ongoing entry. */
 const month = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'Use "YYYY-MM", for example "2025-09"');
@@ -44,6 +45,8 @@ const experience = defineCollection({
   schema: z.object({
     type: z.enum(["work", "internship", "campus"]),
     role: z.string(),
+    /** Label on the education timeline. */
+    short: z.string().optional(),
     org: z.string(),
     place: z.string(),
     start: month,
@@ -59,6 +62,8 @@ const education = defineCollection({
   schema: z.object({
     kind: z.enum(["degree", "exchange", "courses"]),
     title: z.string(),
+    /** Label on the education timeline. */
+    short: z.string().optional(),
     place: z.string(),
     start: month,
     end: monthOrPresent,
@@ -105,6 +110,10 @@ const projects = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
+      /** Label under the symbol on Home and on the timelines. */
+      short: z.string().max(24),
+      /** Drawn symbol, from src/lib/symbols.ts. */
+      symbol: z.enum(SYMBOL_NAMES),
       category: z.enum(THEMES),
       /** Extra filter chips the project also appears under. */
       also: z.array(z.enum(THEMES)).default([]),
@@ -112,7 +121,6 @@ const projects = defineCollection({
       kind: z.enum(["professional", "academic"]),
       order: z.number().int(),
       /** Shown under "Selected work" on the home page; the first one leads. */
-      featured: z.boolean().default(false),
       context: z.string(),
       start: yearOrMonth,
       end: z.union([yearOrMonth, z.literal("present")]).optional(),

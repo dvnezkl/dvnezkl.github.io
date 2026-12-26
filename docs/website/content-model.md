@@ -26,7 +26,8 @@ All content is plain files, validated by Zod schemas in `website/src/content.con
 
 | Field | Type | Notes |
 |---|---|---|
-| `type` | `work` \| `internship` \| `campus` | Group on Experience |
+| `type` | `work` \| `internship` \| `campus` | Lane on the campus timeline. Roles that ended by September 2025 show on Education, later ones on Experience (`lib/timeline.ts`) |
+| `short` | string, optional | Label on the timeline bar |
 | `role` | string | Entry title |
 | `org`, `place` | string | The employer is allowed here (job history) |
 | `start`, `end` | month, month or `present` | |
@@ -36,7 +37,7 @@ All content is plain files, validated by Zod schemas in `website/src/content.con
 
 ## education
 
-`kind` (`degree` \| `exchange` \| `courses`), `title`, `place`, `start`, `end`, `summary`, `points`, optional `thesis` (official title), optional `link` (`href`, `label`).
+`kind` (`degree` \| `exchange` \| `courses`), `title`, `place`, `start`, `end`, `summary`, `points`, optional `short` (timeline label), optional `thesis` (official title), optional `link` (`href`, `label`).
 
 ## skills
 
@@ -55,7 +56,8 @@ All content is plain files, validated by Zod schemas in `website/src/content.con
 | `also` | list of themes | Extra chips |
 | `kind` | `professional` \| `academic` | Client work is listed first; academic work is under "Student projects" |
 | `order` | integer | Client work 1 to 8, academic 20 and up |
-| `featured` | boolean | Home "Selected work" takes the first four by `order` |
+| `short` | string, at most 24 characters | Label on the busbar and the project timeline |
+| `symbol` | name from `lib/symbols.ts` | Drawn symbol beside that label |
 | `context` | string | Key facts "Type" |
 | `start`, `end` | `YYYY` or `YYYY-MM`, `end` optional or `present` | Client work: start year only (D8) |
 | `blurb` | string, about 25 words | The page's answer for a reader outside the field. No acronyms, no software names (R13, tested) |

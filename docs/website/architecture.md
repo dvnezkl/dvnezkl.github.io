@@ -13,7 +13,7 @@ Astro 7 static site with TypeScript. Every page is pre-rendered at build time; t
 
 | Route | Source | Layout | Notes |
 |---|---|---|---|
-| `/` | `pages/index.astro` | Base | Name, `lead` sentence, CV and contact buttons; Selected work (first 4 `featured` by `order`, the first one large); Background (`background` in `profile.yaml`); demo |
+| `/` | `pages/index.astro` | Base | Name, `lead` sentence, CV and contact buttons; `OneLine` busbar with every client project; Background with a small campus chart; demo |
 | `/experience/` | `pages/experience.astro` | Base | `Records` in three groups: Work, Internships, Campus roles |
 | `/education/` | `pages/education.astro` | Base | `Records` of degree, exchange, courses; graduation photo |
 | `/projects/` | `pages/projects/index.astro` | Base | Theme filter chips, client work then student projects, one row each |
@@ -45,6 +45,10 @@ Astro 7 static site with TypeScript. Every page is pre-rendered at build time; t
 | `Footer` | Contact band, page, profile and document links, "Updated <build date>" |
 | `PageHead` | Page H1 and the page's answer in one or two plain sentences |
 | `SectionHead` | Section H2 with an optional one-sentence note under it |
+| `OneLine` | Home: client projects as branches of a busbar; a branch shows its project below |
+| `CampusTimeline` | Education: month chart of degree, internships, campus roles and campus projects. The detail panel copies the entry from the list further down, so the text exists once. Hidden without JavaScript |
+| `ProjectTimeline` | Projects: tiles by start year with the chosen project below. No bars, because client work has a start year only (D8) |
+| `ProjectSymbol` | Line symbols for projects; paths in `lib/symbols.ts` |
 | `Records` | Dated entries (roles, degree, courses): date left, text right, nothing collapsed. `heading="h2"` when the list follows the page title |
 | `Photo` | Responsive `<Picture>` (AVIF/WebP) with optional caption |
 | `ProjectCard` | One project in a list: `lead` (large figure) or `row`; title, field and year, blurb, and with `tools` the software line. An `<article>` whose `h3` title holds the only link; the link's `::after` covers the card, so the whole card is clickable and draws the focus ring, while the link's name is just the title |
@@ -57,6 +61,8 @@ Astro 7 static site with TypeScript. Every page is pre-rendered at build time; t
 | File | Exports |
 |---|---|
 | `content.ts` | `getProfile`, `getExperience`, `getEducation`, `getProjects` (by `order`), `getSkills`, `getCertifications` (newest first); label maps; re-exports themes |
+| `timeline.ts` | `getCampusYears()`: lanes, dates and bar positions for Education; also decides which roles stay on Experience |
+| `symbols.ts` | `SYMBOLS`, `SYMBOL_NAMES` |
 | `themes.ts` | `THEMES`, `CATEGORY_LABEL`: one source for theme chips and labels |
 | `glossary.ts` | `GLOSSARY` and helpers that wrap the first use of each acronym per page in `<abbr title>` (summary fields and rendered Markdown) |
 | `dates.ts` | `BUILD_DATE`, `formatMonth`, `formatRange`, `formatDuration`, `monthsBetween`, `yearFraction`, `byRecent` |
@@ -70,6 +76,8 @@ All run on `astro:page-load`, so they work after client-side navigation, and the
 
 | Script | Loaded by | Does |
 |---|---|---|
+| `campus.ts` | `CampusTimeline` | Month marker, bars, "Play the years", detail panel; under 960 px the panel opens under the tapped bar |
+| `project-timeline.ts` | `ProjectTimeline` | Tiles, arrow keys, previous and next; listens for `filterchange` from `filters.ts` |
 | `shell.ts` | `Base.astro` | Theme toggle and memory, phone menu (Escape closes it and returns focus; it also closes when focus moves past it), header state, `toast()` |
 | `filters.ts` | `projects/index.astro` | Filter chips with counts |
 | `instrument.ts` | `Instrument.astro` | Damped second-order frequency model, canvas drawing, reduced-motion still frames |

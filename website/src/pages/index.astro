@@ -4,18 +4,20 @@ import Icon from "../components/Icon.astro";
 import Photo from "../components/Photo.astro";
 import SectionHead from "../components/SectionHead.astro";
 import Instrument from "../components/Instrument.astro";
-import ProjectCard from "../components/ProjectCard.astro";
+import OneLine from "../components/OneLine.astro";
 import portrait from "../assets/photos/portrait.jpg";
 import { getProfile, getProjects, CV_FILE } from "../lib/content";
+import { getCampusYears } from "../lib/timeline";
 import { url } from "../lib/url";
 
 const profile = await getProfile();
 const projects = await getProjects();
-const selected = projects.filter((p) => p.data.featured).slice(0, 4);
+const clients = projects.filter((p) => p.data.kind === "professional").sort((a, b) => a.data.start.localeCompare(b.data.start) || a.data.order - b.data.order);
+const campus = await getCampusYears();
 ---
 
 <Base description={`${profile.name}, ${profile.headline}, ${profile.headlineAccent}, ${profile.city}. ${profile.lead}`}>
-  <section class="hero" aria-labelledby="hero-name">
+  <section class="hero band" aria-labelledby="hero-name">
     <div class="wrap grid">
       <div class="intro">
         <h1 id="hero-name">{profile.name}</h1>
@@ -26,31 +28,29 @@ const selected = projects.filter((p) => p.data.featured).slice(0, 4);
           <a class="btn" href={url("about/#contact")}><Icon name="mail" />Get in touch</a>
         </div>
       </div>
-      <Photo src={portrait} alt={`Portrait of ${profile.name}`} widths={[280, 420, 640]} sizes="(min-width: 860px) 320px, 132px" ratio="1" eager class="portrait" />
+      <Photo src={portrait} alt={`Portrait of ${profile.name}`} widths={[280, 420, 640]} sizes="(min-width: 860px) 400px, 100vw" eager class="portrait" />
     </div>
   </section>
 
-  <section class="section" aria-labelledby="s-work">
-    <div class="wrap">
-      <SectionHead title="Selected work" id="s-work" note="Studies for clients in the power sector." />
-      <ul class="work">
-        {
-          selected.map((p, i) => (
-            <li>
-              <ProjectCard entry={p} variant={i === 0 ? "lead" : "row"} />
-            </li>
-          ))
-        }
-      </ul>
-      <p class="all">
-        <a class="btn" href={url("projects/")}>See all {projects.length} projects</a>
-      </p>
-    </div>
-  </section>
+  <OneLine projects={clients} />
 
   <section class="section" aria-labelledby="s-background">
     <div class="wrap">
       <SectionHead title="Background" id="s-background" />
+      <div class="campus">
+        <a class="mini" href={url("education/")}>
+          <span class="visually-hidden">Open the timeline of education and campus years</span>
+          {campus.lanes.map((l) => l.items.map((it) => {
+            const at = campus.place(it.start, it.end);
+            return <i style={`--c:var(--lane-${l.key});margin-left:${at.left}%;width:${at.width}%`} />;
+          }))}
+        </a>
+        <div>
+          <h3>University, {campus.first.slice(0, 4)} to {campus.last.slice(0, 4)}</h3>
+          <p>A degree, seven AI certificates, two internships, campus roles and projects, many of them at the same time.</p>
+          <a class="btn" href={url("education/")}>Open the timeline</a>
+        </div>
+      </div>
       <dl class="background">
         {
           profile.background.map((b) => (
@@ -81,18 +81,18 @@ const selected = projects.filter((p) => p.data.featured).slice(0, 4);
 
 <style>
   .hero {
-    padding-block: clamp(32px, 6vw, 80px) clamp(12px, 2vw, 24px);
+    padding-block: clamp(28px, 4vw, 48px);
   }
   .grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 320px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
     gap: clamp(28px, 6vw, 80px);
     align-items: center;
   }
   h1 {
-    font-size: clamp(2.3rem, 1.5rem + 3.4vw, 3.9rem);
-    line-height: 1.05;
-    letter-spacing: -0.025em;
+    font-size: clamp(2.4rem, 1.4rem + 4.8vw, 5.2rem);
+    line-height: 1;
+    letter-spacing: -0.035em;
   }
   .headline {
     margin: 14px 0 0;
@@ -111,19 +111,38 @@ const selected = projects.filter((p) => p.data.featured).slice(0, 4);
     gap: 12px;
     margin-top: 28px;
   }
-  .work {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+  .hero :global(.portrait) {
+    --ratio: 1;
+  }
+  .campus {
     display: grid;
-    gap: clamp(28px, 4vw, 40px);
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: clamp(20px, 4vw, 56px);
+    align-items: center;
+    margin-bottom: 40px;
   }
-  .work > li + li {
-    padding-top: clamp(28px, 4vw, 40px);
-    border-top: 1px solid var(--line);
+  .campus h3 {
+    font-size: 1.35rem;
   }
-  .all {
-    margin: 32px 0 0;
+  .campus p {
+    margin: 8px 0 18px;
+  }
+  .mini {
+    display: grid;
+    gap: 7px;
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel);
+    transition: border-color var(--t-ui) var(--ease);
+  }
+  .mini:hover {
+    border-color: var(--signal);
+  }
+  .mini i {
+    height: 13px;
+    border-radius: 3px;
+    background: var(--c);
   }
   .background {
     margin: 0;
@@ -153,9 +172,30 @@ const selected = projects.filter((p) => p.data.featured).slice(0, 4);
     .grid {
       grid-template-columns: minmax(0, 1fr);
     }
+    .hero {
+      padding-top: 0;
+    }
+    /* On phones the photo fills the width above the name. */
     .hero :global(.portrait) {
+      --ratio: 6 / 5;
       order: -1;
-      width: 132px;
+      margin-inline: calc(-1 * var(--gutter));
+    }
+    .hero :global(.portrait .frame) {
+      max-height: 60vh;
+      border-radius: 0;
+      width: 100%;
+    }
+    .hero :global(.portrait img) {
+      object-position: 50% 12%;
+    }
+    .actions .btn {
+      flex: 1;
+      justify-content: center;
+      white-space: nowrap;
+    }
+    .campus {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
   @media (max-width: 759px) {

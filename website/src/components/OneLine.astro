@@ -1,0 +1,262 @@
+---
+import type { CollectionEntry } from "astro:content";
+import ProjectCover from "./ProjectCover.astro";
+import ProjectSymbol from "./ProjectSymbol.astro";
+import { CATEGORY_LABEL } from "../lib/content";
+import { formatRange } from "../lib/dates";
+import { url } from "../lib/url";
+
+/** Client projects as branches of one busbar. Choosing a branch shows that project below. */
+interface Props {
+  projects: CollectionEntry<"projects">[];
+}
+const { projects } = Astro.props;
+---
+
+<section class="oneline" aria-labelledby="s-work" data-oneline>
+  <div class="band deep">
+    <div class="wrap">
+      <h2 id="s-work">What I have modelled</h2>
+      <p class="note">Each branch is a client project. Choose one.</p>
+      <div class="bus" role="group" aria-label="Client projects">
+        {
+          projects.map((p, i) => (
+            <button type="button" class="dev" style={`--i:${i}`} data-pick={p.id} aria-pressed={i === 0 ? "true" : "false"}>
+              <span class="sym">
+                <ProjectSymbol name={p.data.symbol} />
+              </span>
+              {p.data.short}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+  <div class="wrap picks">
+    {
+      projects.map((p, i) => (
+        <article class="pick" data-panel={p.id} hidden={i !== 0}>
+          <div class="sheet">
+            <ProjectCover figure={p.data.figures[0]} sizes="(min-width: 860px) 640px, 100vw" />
+          </div>
+          <div>
+            <h3>{p.data.title}</h3>
+            <p class="meta num">
+              {CATEGORY_LABEL[p.data.category]}, {formatRange(p.data.start, p.data.end)}
+            </p>
+            <p class="blurb">{p.data.blurb}</p>
+            <a class="btn primary" href={url(`projects/${p.id}/`)} aria-label={`Read the project: ${p.data.title}`}>
+              Read the project
+            </a>
+          </div>
+        </article>
+      ))
+    }
+    <p class="all"><a href={url("projects/")}>See the full project timeline</a></p>
+  </div>
+  <p class="visually-hidden" aria-live="polite" data-say></p>
+</section>
+
+<style>
+  .band {
+    padding-top: clamp(28px, 3vw, 38px);
+  }
+  h2 {
+    font-size: var(--step-2);
+  }
+  .note {
+    margin: 8px 0 0;
+    color: var(--ink-2);
+  }
+  .bus {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    margin-top: 26px;
+  }
+  .dev {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 10px;
+    padding: 52px 6px 24px;
+    border: 0;
+    background: none;
+    color: var(--ink-2);
+    font-size: 0.95rem;
+    line-height: 1.25;
+    text-align: center;
+    cursor: pointer;
+  }
+  .dev::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 6px;
+    background: var(--accent);
+    transform-origin: left;
+    animation: bus 0.5s var(--ease) both;
+    animation-delay: calc(var(--i) * 70ms);
+  }
+  @keyframes bus {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  .dev::after {
+    content: "";
+    position: absolute;
+    top: 6px;
+    left: calc(50% - 1px);
+    width: 2px;
+    height: 46px;
+    background: var(--ink-2);
+  }
+  .sym {
+    width: 62px;
+    height: 62px;
+    padding: 11px;
+    border: 2px solid var(--ink-2);
+    border-radius: 50%;
+    transition:
+      background-color var(--t-ui) var(--ease),
+      border-color var(--t-ui) var(--ease);
+  }
+  .dev:hover {
+    color: var(--ink);
+  }
+  .dev:hover .sym {
+    border-color: var(--accent);
+  }
+  .dev[aria-pressed="true"] {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .dev[aria-pressed="true"]::after {
+    left: calc(50% - 3px);
+    width: 6px;
+    background: var(--accent);
+    animation: feed 0.35s var(--ease);
+  }
+  @keyframes feed {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+  }
+  .dev[aria-pressed="true"] .sym {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+  .dev:focus-visible {
+    outline-offset: -3px;
+  }
+  .pick {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: clamp(20px, 4vw, 56px);
+    align-items: center;
+    min-height: 440px;
+    padding-top: 36px;
+  }
+  /* Only after a choice, so nothing fades on page load. */
+  .oneline[data-live] .pick {
+    animation: show 0.28s var(--ease);
+  }
+  @keyframes show {
+    from {
+      opacity: 0.3;
+      translate: 0 6px;
+    }
+  }
+  .sheet {
+    height: 390px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--figure-sheet);
+  }
+  .sheet :global(.cover),
+  .sheet :global(picture),
+  .sheet :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .pick h3 {
+    font-size: var(--step-2);
+  }
+  .meta {
+    margin: 8px 0 0;
+    font-size: 0.95rem;
+    color: var(--ink-2);
+  }
+  .blurb {
+    margin: 12px 0 22px;
+    font-size: var(--step-1);
+    line-height: 1.5;
+  }
+  .all {
+    margin: 24px 0 0;
+  }
+  .all a {
+    display: inline-block;
+    padding-block: 10px;
+  }
+  @media (max-width: 859px) {
+    .bus {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .dev {
+      padding: 38px 2px 18px;
+      gap: 8px;
+      font-size: 0.875rem;
+    }
+    .dev::after {
+      height: 32px;
+    }
+    .sym {
+      width: 56px;
+      height: 56px;
+      padding: 9px;
+    }
+    .pick {
+      grid-template-columns: minmax(0, 1fr);
+      min-height: 0;
+      padding-top: 20px;
+    }
+    .sheet {
+      height: auto;
+      padding: 8px;
+    }
+    .sheet :global(.cover),
+    .sheet :global(picture),
+    .sheet :global(img) {
+      height: auto;
+    }
+  }
+  @media (forced-colors: active) {
+    .dev[aria-pressed="true"] .sym {
+      outline: 3px solid SelectedItem;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const root = document.querySelector<HTMLElement>("[data-oneline]");
+    if (!root) return;
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>("[data-pick]")];
+    const say = root.querySelector<HTMLElement>("[data-say]")!;
+    buttons.forEach((b) =>
+      b.addEventListener("click", () => {
+        root.dataset.live = "";
+        buttons.forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+        root.querySelectorAll<HTMLElement>("[data-panel]").forEach((p) => {
+          p.hidden = p.dataset.panel !== b.dataset.pick;
+          if (!p.hidden) say.textContent = `Showing ${p.querySelector("h3")?.textContent}`;
+        });
+      }),
+    );
+  });
+</script>

@@ -1,5 +1,7 @@
 ---
 title: Excitation Limiter Models for a Combined-Cycle Plant
+short: Combined cycle
+symbol: turbine
 category: machines
 coverFocus: "38.4% 6.7%"
 coverZoom: 2.42

@@ -1,9 +1,10 @@
 ---
 title: Grid Compliance Model for a Hyperscale Data Center
+short: Data center
+symbol: rack
 category: grid
 kind: professional
 order: 1
-featured: true
 coverFocus: "50% 6%"
 coverZoom: 1.4
 context: Client project, grid connection study

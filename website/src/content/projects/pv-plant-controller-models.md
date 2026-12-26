@@ -1,5 +1,7 @@
 ---
 title: Power Plant Controller Models for PV Plants
+short: Solar plants
+symbol: solar
 category: controllers
 kind: professional
 order: 6

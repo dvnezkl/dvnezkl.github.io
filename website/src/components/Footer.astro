@@ -14,7 +14,7 @@ const tel = profile.phone.replace(/\s/g, "");
 const updated = BUILD_DATE.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: profile.timezone });
 ---
 
-<footer class="site-footer" transition:name="footer" transition:animate="none">
+<footer class="site-footer band deep" transition:name="footer" transition:animate="none">
   <div class="wrap">
     {
       contact && (
@@ -71,7 +71,6 @@ const updated = BUILD_DATE.toLocaleDateString("en-GB", { day: "2-digit", month: 
 <style>
   .site-footer {
     margin-top: clamp(32px, 4vw, 56px);
-    background: var(--panel);
   }
   .cta {
     padding-block: clamp(36px, 5vw, 56px);
