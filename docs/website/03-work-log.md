@@ -527,4 +527,4 @@ Research in `docs/card/01-research.md`, build notes in `docs/card/02-build.md` (
 - **Made general**: grid-code terms, the unit count of the pumped storage plant, and the smelting project, on the site and in the CV. Two pumped storage figures edited to match.
 - **CV**: also corrected "gigawatt-class unit" to "gigawatt-class plant", as on the site. Two pages.
 - **Name scan**: Devin ran it on this branch and reported it clean.
-- **Preview**: a manual Website run on a branch now deploys a Vercel preview (decision A13, [runbook R-14](../project/runbooks.md#r-14-preview-a-branch)).
+- **Preview**: a manual Website run on a branch now deploys a Vercel preview (decision A15, [runbook R-14](../project/runbooks.md#r-14-preview-a-branch)).
