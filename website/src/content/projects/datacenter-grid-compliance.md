@@ -19,7 +19,7 @@ facts:
   - { label: Facility, value: "Over 100 MW of IT load, two buildings" }
   - { label: Grid connection, value: "High-voltage transmission network" }
   - { label: Main load, value: "Tens of thousands of single-phase 3 kW PSUs" }
-  - { label: Framework, value: "Grid code for demand connection" }
+  - { label: Framework, value: "Applicable grid code" }
 figures:
   - src: ../../assets/projects/datacenter-grid-compliance/facility-overview.png
     alt: Single-line diagram from the high-voltage grid connection through HV/MV and MV/LV transformers to banks of power supply units, with one representative PSU expanded into rectifier, DC link and DC/DC converter.
@@ -31,12 +31,12 @@ figures:
 
 ### Challenge
 
-Under the grid code for demand connection, the site counts as a large demand facility and must prove its behaviour in simulation. The load is tens of thousands of single-phase 3 kW power supply units (PSUs), each a small converter with its own control and protection. The facility model therefore starts from a measured converter in place of a generic load.
+Under the applicable grid code, a site of this size must prove its behaviour in simulation. The load is tens of thousands of single-phase 3 kW power supply units (PSUs), each a small converter with its own control and protection. The facility model therefore starts from a measured converter in place of a generic load.
 
 ### Method
 
 1. **PSU model.** A detailed electromagnetic transient (EMT) model in MATLAB/Simulink: the AC/DC rectifier with power factor correction, the DC link, the DC/DC converter, the control loops and the shutdown logic.
-2. **Facility EMT model.** The validated PSU moved into PSCAD inside a model of the complete network: the HV grid equivalent, HV/MV and MV/LV transformers, cables, and cooling, UPS and auxiliary loads. Identical feeders and PSUs were aggregated into representative units, as the network code allows. This keeps simulations fast without changing what the grid sees.
+2. **Facility EMT model.** The validated PSU moved into PSCAD inside a model of the complete network: the HV grid equivalent, HV/MV and MV/LV transformers, cables, and cooling, UPS and auxiliary loads. Identical feeders and PSUs were aggregated into representative units, as the grid code allows. This keeps simulations fast without changing what the grid sees.
 3. **RMS model.** An equivalent RMS model in PowerFactory for the planning and stability studies of the transmission system operator (TSO), delivered as a black box with a user manual.
 4. **Harmonics.** The facility's harmonic emission at the point of connection, checked against the applicable limits.
 

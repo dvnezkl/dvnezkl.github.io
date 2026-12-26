@@ -183,7 +183,7 @@ Research in `docs/card/01-research.md`, build notes in `docs/card/02-build.md` (
 ## 2026-10-11 · Step 14: Client work kept anonymous
 - Rule from Devin: client case studies name no client, employer or project, and no location.
 - Fault locator: dropped the client and country, and the employer from the context line; the body now says "the utility". Removed the development-path figure, because the client name is drawn into it.
-- Data center: the grid code is named in general terms, "the grid code for demand connection".
+- Data center: the grid code is named in general terms.
 - Removed the `client` field from the project schema and page, so a name cannot slip back in; the README states the rule.
 - Every new figure is checked for drawn-in names before it is added.
 
@@ -520,3 +520,10 @@ Research in `docs/card/01-research.md`, build notes in `docs/card/02-build.md` (
 - **Checks**: Playwright 168 passed and 8 skipped (Edge), with a new test for sections that do not match the theme; eight pages captured in both themes on desktop and phone, the main ones viewed.
 - **Then changed**: Devin found the copper in the light theme a poor fit. Light now uses navy blue for buttons, busbar, marker and chosen items, plum for the internship lane and slate for campus projects. Dark follows the same roles: light blue in place of apricot, and lighter plum and slate. Link preview image redrawn to match.
 - **Fixed**: diagrams spilled below their frame on the Home busbar; a new test covers every busbar branch and project tile. Playwright 170 passed and 8 skipped. The frequency demo test failed once while three jobs ran together, then passed 16 of 16 alone.
+
+## 2026-12-26 · Names and confidentiality check (branch `design-navy-timelines`)
+
+- **Checked**: all text, 18 figures at readable size, image and PDF metadata, commit messages and pull requests. No client, plant or vendor names in the current files.
+- **Made general**: grid-code terms, the unit count of the pumped storage plant, and the smelting project, on the site and in the CV. Two pumped storage figures edited to match.
+- **CV**: also corrected "gigawatt-class unit" to "gigawatt-class plant", as on the site. Two pages.
+- **Not checked**: the private name scan (Devin runs it).

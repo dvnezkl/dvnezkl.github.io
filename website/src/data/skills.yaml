@@ -36,7 +36,7 @@
       what: Models that learn from measurements and simulations.
       used:
         - { label: Power line fault locator, href: projects/tw-fault-locator/ }
-        - { label: Ore smelting, href: education/#up2m }
+        - { label: Smelting process, href: education/#up2m }
         - { label: Room acoustics, href: projects/sonodirect/ }
     - name: Reinforcement learning
       what: Software that learns decisions by trial and error.
@@ -70,7 +70,7 @@
     - name: Data analysis
       what: Finding what matters in large sets of measurements.
       used:
-        - { label: Ore smelting, href: education/#up2m }
+        - { label: Smelting process, href: education/#up2m }
         - { label: Power line fault locator, href: projects/tw-fault-locator/ }
     - name: Connected devices (IoT, ESP32)
       what: Small boards that measure and send data.

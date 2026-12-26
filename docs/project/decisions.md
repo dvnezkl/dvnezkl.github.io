@@ -80,6 +80,7 @@ Devin asked for a more eye-catching, interactive site, chose the readers of v6 a
 | F2 | 2026-12-26 | Education, internships, campus roles and campus projects on one month chart (reverses the chart removal in E4). Experience keeps the current job | Devin asked for it; it shows what ran at the same time | [architecture](../website/architecture.md) |
 | F3 | 2026-12-26 | Projects on a selectable timeline by start year, not a Gantt chart | Client work shows a start year only (D8); bars would invent dates | [architecture](../website/architecture.md) |
 | F4 | 2026-12-26 | Light and dark follow the device; the button overrides | Devin asked for it | [design system](../website/design-system.md) |
+| F5 | 2026-12-26 | Wording that hints at a region, a plant or a client is general, on the site, in figures and in the CV | A check of all public text found hints although no names were left (Devin approved the change) | [publishing rules](publishing-rules.md) §1 |
 
 ## Documentation
 
