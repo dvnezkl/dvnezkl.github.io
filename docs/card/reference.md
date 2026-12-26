@@ -18,7 +18,7 @@ The name card is part of the website build. Research and the options compared: [
 | `/namecard-qr.svg` | `website/src/pages/namecard-qr.svg.ts` | Vector QR for print shops, email signatures and slides |
 | `/devin-ezekiel-purba.vcf` | `website/src/pages/devin-ezekiel-purba.vcf.ts` | vCard 3.0: name, title (`role`), org, email, mobile, city and country, website, LinkedIn, GitHub, Instagram, note |
 
-Linked from the footer, the About page and the command palette.
+Linked from the footer and the About page.
 
 ## Data
 

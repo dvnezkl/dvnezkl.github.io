@@ -9,8 +9,10 @@
   tagline: Smart grids · Intelligent energy systems · Machine learning
   role: Power System Engineer
   org: Lean Power Solutions Indonesia
-  # Fields I keep learning across; the Home status line lists them.
-  focus: [power systems, control systems, power electronics, AI/ML and intelligent systems, cyber-physical energy systems, digitalization, digital twins]
+  # The one sentence under the name on Home. Plain words: a reader outside engineering must follow it.
+  lead: I build computer models of power plants, so grid operators can check how a plant behaves before it connects.
+  # Shown as "Focus" on About.
+  focus: [power systems, control systems, power electronics, machine learning, intelligent systems, cyber-physical energy systems, digitalisation, digital twins]
   city: Jakarta
   country: Indonesia
   timezone: Asia/Jakarta
@@ -22,17 +24,12 @@
     github: https://github.com/dvnezkl
     instagram: https://www.instagram.com/dvn.ezekiel/
   bio:
-    - "I'm an electrical engineer specializing in control systems. I majored in Electrical Engineering at Universitas Indonesia, concentrating in Control Systems and Automation, and wrote my thesis on multi-agent reinforcement learning in a digital twin of industrial IoT edge networks."
-    - "Today I work on renewable energy and power systems: power system dynamics, power electronics, distributed energy resources, and the controllers that keep generators, batteries and solar plants stable on the grid."
-    - "My long-term goal is the digital transformation of the power grid: smart grids and intelligent energy systems. That is where my interests meet, from control theory and power system dynamics to machine learning, reinforcement learning and digital twins."
-  # Three blocks of focus areas; About shows their items as "Focus" tags.
-  chain:
-    - stage: Foundation
-      label: Where I come from
-      items: [Control systems, Automation, Digitalization, Digital twin]
-    - stage: Practice
-      label: What I do now
-      items: [Renewable energy, Distributed energy resources, Power system dynamics, Power electronics]
-    - stage: Direction
-      label: Where I'm heading
-      items: [Smart grids, Intelligent energy systems, Digital transformation, Intelligent control, AI · ML · DL · RL]
+    - "I am an electrical engineer specialising in control systems. I work on power systems and renewable energy: I build the models that show how generators, batteries and solar plants behave on the grid, and how their controllers keep them stable."
+    - "I studied Electrical Engineering at Universitas Indonesia, concentrating in Control Systems and Automation. My thesis trained cooperating AI agents to share computing work across an industrial network, inside a digital twin of that network."
+    - "My long-term goal is the digital transformation of the power grid: smart grids and intelligent energy systems. I want to combine control theory and power system dynamics with machine learning and digital twins."
+  # Four lines on Home. The facts repeat education.yaml, experience.yaml and certifications.yaml: update them together.
+  background:
+    - { label: Work, text: "Power system models and studies for utilities, plant owners and manufacturers, since 2025.", href: experience/, link: Experience }
+    - { label: Education, text: "B.Eng. in Electrical Engineering, Universitas Indonesia. GPA 3.84 out of 4.00, Cum Laude.", href: education/, link: Education }
+    - { label: Research, text: "Bachelor thesis on multi-agent reinforcement learning. Research exchange in Taiwan on energy saving for 5G networks.", href: projects/marl-edge/, link: Thesis }
+    - { label: Certificates, text: "Seven, in deep learning, reinforcement learning, machine learning and automation.", href: skills/#certificates, link: Certificates }

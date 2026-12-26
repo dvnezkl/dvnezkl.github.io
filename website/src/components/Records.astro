@@ -1,0 +1,135 @@
+---
+/**
+ * Dated records (roles, degree, courses): date on the left, everything else beside it.
+ * Nothing is hidden behind a click, so a page can be read or printed top to bottom.
+ */
+import { url } from "../lib/url";
+
+export interface RecordItem {
+  id: string;
+  dates: string;
+  duration?: string;
+  title: string;
+  place: string;
+  summary: string;
+  points?: string[];
+  /** Thesis title, shown after "Thesis:". */
+  thesis?: string;
+  /** Software and methods, printed as one line of text. */
+  tools?: string[];
+  link?: { href: string; label: string };
+}
+interface Props {
+  items: RecordItem[];
+  /** h3 under a section title; h2 when the list follows the page title. */
+  heading?: "h2" | "h3";
+}
+const { items, heading: Heading = "h3" } = Astro.props;
+---
+
+<ol class="records">
+  {
+    items.map((it) => (
+      <li id={it.id}>
+        <p class="when num">
+          {it.dates}
+          {it.duration && <span class="muted">{it.duration}</span>}
+        </p>
+        <div class="what">
+          <Heading class="title">{it.title}</Heading>
+          <p class="place">{it.place}</p>
+          <p class="summary">{it.summary}</p>
+          {it.thesis && (
+            <p>
+              <strong>Thesis:</strong> {it.thesis}
+            </p>
+          )}
+          {it.points && it.points.length > 0 && (
+            <ul>
+              {it.points.map((pt) => (
+                <li>{pt}</li>
+              ))}
+            </ul>
+          )}
+          {it.tools && it.tools.length > 0 && <p class="tools">Tools: {it.tools.join(", ")}</p>}
+          {it.link && (
+            <p>
+              <a href={url(it.link.href)}>{it.link.label}</a>
+            </p>
+          )}
+        </div>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .records {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .records > li {
+    display: grid;
+    grid-template-columns: 190px minmax(0, 68ch);
+    gap: 4px 32px;
+    padding-block: 28px;
+    border-top: 1px solid var(--line);
+    scroll-margin-top: calc(var(--header-h) + 8px);
+  }
+  .records > li:first-child {
+    border-top-color: var(--ink);
+  }
+  .records > li:target .title {
+    color: var(--signal);
+  }
+  .when {
+    margin: 0;
+    padding-top: 2px;
+    font-size: 0.95rem;
+  }
+  .when span {
+    display: block;
+  }
+  .title {
+    font-size: 1.25rem;
+    line-height: 1.25;
+  }
+  .what > p {
+    margin: 10px 0 0;
+  }
+  /* 24 px tall target for links on their own line (WCAG 2.2). */
+  .what > p > a {
+    display: inline-block;
+    padding-block: 2px;
+  }
+  .what > .place {
+    margin-top: 4px;
+    color: var(--ink-2);
+  }
+  .what ul {
+    margin: 10px 0 0;
+    padding-left: 1.15em;
+  }
+  .what ul li {
+    margin-top: 6px;
+    line-height: 1.55;
+  }
+  .what ul li::marker {
+    color: var(--ink-2);
+  }
+  .what > .tools {
+    font-size: 0.95rem;
+    color: var(--ink-2);
+  }
+  @media (max-width: 759px) {
+    .records > li {
+      grid-template-columns: minmax(0, 1fr);
+      padding-block: 22px;
+    }
+    .when span {
+      display: inline;
+      margin-left: 10px;
+    }
+  }
+</style>

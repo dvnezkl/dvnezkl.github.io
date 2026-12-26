@@ -1,13 +1,14 @@
 ---
 import Icon from "./Icon.astro";
+import { CV_FILE } from "../lib/content";
 import { url, routeOf } from "../lib/url";
 
 const items = [
-  { href: "experience/", label: "Experience", idx: "01" },
-  { href: "education/", label: "Education", idx: "02" },
-  { href: "projects/", label: "Projects", idx: "03" },
-  { href: "skills/", label: "Skills", idx: "04" },
-  { href: "about/", label: "About", idx: "05" },
+  { href: "experience/", label: "Experience" },
+  { href: "education/", label: "Education" },
+  { href: "projects/", label: "Projects" },
+  { href: "skills/", label: "Skills" },
+  { href: "about/", label: "About" },
 ];
 const route = routeOf(Astro.url.pathname);
 const isActive = (href: string) => route === `/${href}` || route.startsWith(`/${href}`);
@@ -35,7 +36,7 @@ const isActive = (href: string) => route === `/${href}` || route.startsWith(`/${
           items.map((item) => (
             <li>
               <a href={url(item.href)} aria-current={isActive(item.href) ? "page" : undefined}>
-                                {item.label}
+                {item.label}
               </a>
             </li>
           ))
@@ -44,12 +45,7 @@ const isActive = (href: string) => route === `/${href}` || route.startsWith(`/${
     </nav>
 
     <div class="tools">
-      <!-- No aria-label: the name must contain the visible "Ctrl K" (WCAG 2.5.3). -->
-      <button class="tool search" type="button" data-cmdk-open aria-keyshortcuts="Control+K Meta+K">
-        <Icon name="search" size={18} />
-        <span class="visually-hidden">Search and quick actions</span>
-        <span class="kbd" data-kbd>Ctrl K</span>
-      </button>
+      <a class="tool cv" href={url(CV_FILE)} download><span class="long">Download</span> CV</a>
       <button class="tool" type="button" data-theme-toggle aria-label="Switch theme">
         <Icon name="moon" size={18} class="i-moon" />
         <Icon name="sun" size={18} class="i-sun" />
@@ -63,8 +59,7 @@ const isActive = (href: string) => route === `/${href}` || route.startsWith(`/${
     position: sticky;
     top: 0;
     z-index: 50;
-    background: color-mix(in srgb, var(--paper) 82%, transparent);
-    backdrop-filter: blur(12px) saturate(1.4);
+    background: var(--paper);
     border-bottom: 1px solid transparent;
     transition: border-color var(--t-ui) var(--ease);
   }
@@ -90,10 +85,6 @@ const isActive = (href: string) => route === `/${href}` || route.startsWith(`/${
   .gen {
     width: 30px;
     height: 30px;
-    transition: transform var(--t-page) var(--ease-settle);
-  }
-  .brand:hover .gen {
-    transform: rotate(90deg);
   }
   .nav {
     margin-left: auto;
@@ -118,19 +109,8 @@ const isActive = (href: string) => route === `/${href}` || route.startsWith(`/${
     font-weight: 500;
     transition: color var(--t-ui) var(--ease), background-color var(--t-ui) var(--ease);
   }
-  .nav-links .idx {
-    font-family: var(--font-sans), system-ui, sans-serif;
-    font-size: 0.75rem;
-    color: var(--ink-2);
-    transition: color var(--t-ui) var(--ease);
-  }
   .nav-links a:hover {
     color: var(--ink);
-    background: var(--panel-2);
-  }
-  .nav-links a:hover .idx,
-  .nav-links a[aria-current="page"] .idx {
-    color: var(--signal);
   }
   .nav-links a[aria-current="page"] {
     color: var(--ink);
@@ -142,14 +122,8 @@ const isActive = (href: string) => route === `/${href}` || route.startsWith(`/${
     right: 12px;
     bottom: 2px;
     height: 2px;
-    border-radius: 2px;
     background: var(--signal);
     transform: scaleX(0);
-    transform-origin: left;
-    transition: transform var(--t-ui) var(--ease);
-  }
-  .nav-links a:hover::after {
-    transform: scaleX(0.4);
   }
   .nav-links a[aria-current="page"]::after {
     transform: scaleX(1);
@@ -168,8 +142,8 @@ const isActive = (href: string) => route === `/${href}` || route.startsWith(`/${
     height: 40px;
     padding: 0 10px;
     border-radius: var(--radius-s);
-    border: 1px solid var(--line);
-    background: var(--panel);
+    border: 1px solid var(--line-strong);
+    background: var(--paper);
     color: var(--ink);
     cursor: pointer;
     transition: border-color var(--t-ui) var(--ease);
@@ -187,15 +161,13 @@ const isActive = (href: string) => route === `/${href}` || route.startsWith(`/${
   .tool:hover {
     border-color: var(--signal);
   }
-  .tool :global(svg) {
-    transition: transform var(--t-page) var(--ease-settle);
-  }
-  [data-theme-toggle]:active :global(svg) {
-    transform: rotate(90deg) scale(0.9);
-  }
-  .tool .kbd {
-    border: 0;
-    padding: 0;
+  .cv {
+    gap: 0.3em;
+    padding-inline: 14px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
   }
   :global([data-theme="dark"]) .tool :global(.i-moon),
   :global([data-theme="light"]) .tool :global(.i-sun),
@@ -214,15 +186,12 @@ const isActive = (href: string) => route === `/${href}` || route.startsWith(`/${
     .mid {
       display: none;
     }
-    .nav-links .idx {
-      display: none;
-    }
   }
   @media (max-width: 859px) {
     .menu {
       display: inline-flex;
     }
-    .search .kbd {
+    .cv .long {
       display: none;
     }
     .bar {
@@ -245,8 +214,8 @@ const isActive = (href: string) => route === `/${href}` || route.startsWith(`/${
       transition:
         opacity var(--t-ui) var(--ease),
         transform var(--t-ui) var(--ease),
-        clip-path var(--t-page) var(--ease),
-        visibility 0s linear var(--t-page);
+        clip-path var(--t-ui) var(--ease),
+        visibility 0s linear var(--t-ui);
       flex-direction: column;
       gap: 0;
       padding: 8px var(--gutter) 20px;
@@ -267,13 +236,6 @@ const isActive = (href: string) => route === `/${href}` || route.startsWith(`/${
       font-size: 1.15rem;
       border-bottom: 1px solid var(--line);
       border-radius: 0;
-    }
-    .nav-links .idx {
-      display: inline;
-      font-size: 0.8rem;
-    }
-    .nav-links a::after {
-      transform-origin: top;
     }
     .nav-links a[aria-current="page"]::after {
       left: 0;

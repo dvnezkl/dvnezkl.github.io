@@ -129,7 +129,7 @@ export function initInstrument(root: HTMLElement): () => void {
     running = on;
     // The label says what the button does next; no aria-pressed, which made "Pause, pressed" mean "running".
     runBtn.querySelector("span")!.textContent = on ? "Pause" : "Run";
-    out.status.textContent = on ? "● RUN" : "■ STOP";
+    out.status.textContent = on ? "Running" : "Paused";
     out.status.dataset.state = on ? "run" : "stop";
     if (on) loop(performance.now());
   }
@@ -153,9 +153,10 @@ export function initInstrument(root: HTMLElement): () => void {
     if (!w || !h) return;
     ctx.clearRect(0, 0, w, h);
     const pad = 12;
-    const laneA = { y: pad, h: h * 0.42 - pad };
-    const laneB = { y: h * 0.42 + 18, h: h * 0.58 - 18 - 26 };
-    const font = mono(11);
+    // Room above the waves for their labels, and above the trend for its unit.
+    const laneA = { y: pad + 20, h: h * 0.42 - pad - 20 };
+    const laneB = { y: h * 0.42 + 26, h: h * 0.58 - 26 - 26 };
+    const font = mono(12);
 
     // Lane separator
     ctx.strokeStyle = colors.line;
@@ -175,27 +176,21 @@ export function initInstrument(root: HTMLElement): () => void {
       ctx.beginPath();
       ctx.strokeStyle = col;
       ctx.lineWidth = 2;
-      if (colors.dark) {
-        ctx.shadowColor = col;
-        ctx.shadowBlur = 6;
-      }
       for (let px = 0; px <= w; px += 2) {
         const y = mid - Math.sin((px / w) * cycles * 2 * Math.PI - phase - (k * 2 * Math.PI) / 3) * amp;
         if (px === 0) ctx.moveTo(px, y);
         else ctx.lineTo(px, y);
       }
       ctx.stroke();
-      ctx.shadowBlur = 0;
     });
     ctx.font = font;
-    ctx.textBaseline = "top";
-    ctx.globalAlpha = 0.85;
-    ctx.fillStyle = colors.paper;
-    ctx.fillRect(4, laneA.y - 3, 3 * 46 + 4, 18);
-    ctx.globalAlpha = 1;
+    ctx.textBaseline = "middle";
     ["A", "B", "C"].forEach((ch, k) => {
+      const X = 8 + k * 80;
       ctx.fillStyle = [colors.a, colors.b, colors.c][k];
-      ctx.fillText(`CH ${ch}`, 8 + k * 46, laneA.y);
+      ctx.fillRect(X, pad + 3, 14, 3);
+      ctx.fillStyle = colors.ink2;
+      ctx.fillText(`Phase ${ch}`, X + 20, pad + 5);
     });
 
     // ---- Lane B: frequency trend
@@ -229,9 +224,9 @@ export function initInstrument(root: HTMLElement): () => void {
       ctx.moveTo(X, laneB.y - 4);
       ctx.lineTo(X, laneB.y + laneB.h);
       ctx.stroke();
-      ctx.fillStyle = colors.a;
+      ctx.fillStyle = colors.ink2;
       ctx.textBaseline = "bottom";
-      ctx.fillText("TRIP", Math.min(X + 4, w - 34), laneB.y + 8);
+      ctx.fillText("Trip", Math.min(X + 4, w - 34), laneB.y + 8);
     }
 
     // Trace
@@ -239,10 +234,6 @@ export function initInstrument(root: HTMLElement): () => void {
       ctx.beginPath();
       ctx.strokeStyle = colors.b;
       ctx.lineWidth = 2.2;
-      if (colors.dark) {
-        ctx.shadowColor = colors.b;
-        ctx.shadowBlur = 8;
-      }
       history.forEach((s, i) => {
         const X = tx(s.t);
         const Y = fy(Math.max(F_MIN, Math.min(F_MAX, s.f)));
@@ -250,7 +241,6 @@ export function initInstrument(root: HTMLElement): () => void {
         else ctx.lineTo(X, Y);
       });
       ctx.stroke();
-      ctx.shadowBlur = 0;
 
       // Nadir marker inside the window
       let low = history[0];
@@ -266,7 +256,7 @@ export function initInstrument(root: HTMLElement): () => void {
         ctx.closePath();
         ctx.fill();
         ctx.textBaseline = "top";
-        ctx.fillText(`nadir ${low.f.toFixed(2)}`, Math.min(Math.max(X - 34, GUTTER + 2), w - 96), Y + 16);
+        ctx.fillText(`lowest ${low.f.toFixed(2)}`, Math.min(Math.max(X - 34, GUTTER + 2), w - 96), Y + 16);
       }
     }
 
@@ -277,7 +267,7 @@ export function initInstrument(root: HTMLElement): () => void {
     ctx.textAlign = "right";
     ctx.fillText("now", w - 6, h - 4);
     ctx.textAlign = "left";
-    ctx.fillText("f · Hz", GUTTER, laneB.y - 2);
+    ctx.fillText("Hz", 6, laneB.y - 4);
 
     // Oscilloscope cursor
     if (pointerX !== null && pointerX >= GUTTER) {
@@ -385,7 +375,7 @@ export function initInstrument(root: HTMLElement): () => void {
   setRunning(running);
   if (reduced) {
     runBtn.hidden = true;
-    out.status.textContent = "■ STATIC";
+    out.status.textContent = "Still image";
   }
   resize();
 

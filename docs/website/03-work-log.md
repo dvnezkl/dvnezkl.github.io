@@ -484,3 +484,20 @@ Research in `docs/card/01-research.md`, build notes in `docs/card/02-build.md` (
   - before/after screenshots viewed (light, dark, phone, 320 px, forced colours) and a design critique with no regressions;
   - `node scripts/graph.mjs --check` up to date.
 - **Not checked here**: real screen readers (VoiceOver, NVDA), Firefox and Safari, real Windows High Contrast in Edge, field data (PageSpeed Insights). The network policy blocked the live site and the W3C and Google pages, so the 2.2.2, 2.4.11 and 2.5.3 readings rest on secondary sources.
+
+## 2026-12-26 · v6: readers first, no AI slop (branch `website-v6-readers-first`)
+
+- **Asked by Devin**: check the site for AI-sounding copy and AI-looking design, list what to fix, then fix it for readers who range from board members to professors. Plan, reader brief and all 18 findings: [09-readers-first-plan.md](09-readers-first-plan.md).
+- **Copy**: Home, About, Experience, Education, Skills and the eleven project pages rewritten from facts already on the site. Each project opens with one plain sentence and "In brief" (need, work, result, my part); method and validation moved to "Technical detail". No number was added.
+- **Skills**: placeholder levels removed; every skill links to the project, role or certificate behind it.
+- **Design**: new tokens, IBM Plex Sans, rows in place of cards, no tags, uppercase labels, line art, chart, search palette or clock. `CommandPalette`, `Gantt`, `Timeline`, `ProjectArt`, `Schematic` and `cmdk.ts` deleted; `Records` added.
+- **Figures**: three new diagrams (thesis, SonoDirect, SCANOCR) drawn in draw.io, sources in `design/figures/`. The counts of devices, agents, servers and microphones are illustrative, and two captions say so. The sample page text in the SCANOCR figure is invented filler.
+- **Bug found and fixed**: the acronym helper lost a backslash, so the live site explains "LVRT" as "low voltage" and "RMSE" as "root mean square". Covered by a test.
+- **Tests**: the ones for removed features replaced; new ones for plain summaries, skill links and "every role without a click". The list of reviewed contrast exceptions shrank from ten entries to two.
+- **Checks**:
+  - check 0 errors, 21 pages, Playwright 156 passed and 8 skipped;
+  - `measure.mjs`: 0 small text, 0 small targets, 0 uppercase labels, 0 em dashes;
+  - uppercase labels per client page 15 to 17 before, 0 after; tags on the site 134 before, 0 after;
+  - screenshots of 19 pages in light, dark and phone captured, and the main ones viewed.
+- **Not checked**: the private name scan (Devin runs it), Lighthouse and the impeccable scores on v6, screen readers, Firefox and Safari. The style guide's `frontend-design` and `design-critique` skills were not run; the renders were critiqued by eye with the `taste-skill` rules.
+- **Left open**: the unsourced numbers, the goal sentence and the SCANOCR role ([plan §4](09-readers-first-plan.md)). The CV was not touched.

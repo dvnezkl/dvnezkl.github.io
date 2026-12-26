@@ -2,49 +2,52 @@
 import Base from "../layouts/Base.astro";
 import PageHead from "../components/PageHead.astro";
 import SectionHead from "../components/SectionHead.astro";
-import Gantt from "../components/Gantt.astro";
-import Timeline, { type TimelineItem } from "../components/Timeline.astro";
-import { getExperience, TYPE_LABEL } from "../lib/content";
+import Records from "../components/Records.astro";
+import { getExperience } from "../lib/content";
 import { formatDuration, formatRange } from "../lib/dates";
 
 const experience = await getExperience();
-const TONE = { work: "c-signal", internship: "c-sun", campus: "c-leaf" } as const;
-
-const items: TimelineItem[] = experience.map((e) => ({
-  id: e.id,
-  type: e.type,
-  typeLabel: TYPE_LABEL[e.type],
-  tone: TONE[e.type],
-  dateLabel: formatRange(e.start, e.end),
-  duration: formatDuration(e.start, e.end),
-  title: e.role,
-  sub: `${e.org} · ${e.place}`,
-  summary: e.summary,
-  points: e.points,
-  tags: e.tags,
+const groups = ([
+  ["work", "Work"],
+  ["internship", "Internships"],
+  ["campus", "Campus roles"],
+] as const).map(([type, title]) => ({
+  type,
+  title,
+  items: experience
+    .filter((e) => e.type === type)
+    .map((e) => ({
+      id: e.id,
+      dates: formatRange(e.start, e.end),
+      duration: formatDuration(e.start, e.end),
+      title: e.role,
+      place: `${e.org}, ${e.place}`,
+      summary: e.summary,
+      points: e.points,
+      tools: e.tags,
+    })),
 }));
-const bars = experience.map((e) => ({ id: e.id, title: e.short ?? e.role, org: e.org, kind: e.type, tone: TONE[e.type], start: e.start, end: e.end }));
-const filters = (["work", "internship", "campus"] as const).map((k) => ({ key: k, label: TYPE_LABEL[k], tone: TONE[k] }));
 ---
 
-<Base title="Experience" description="Devin Ezekiel Purba's jobs, internships and campus roles: power system engineering, research internships in Taiwan and Indonesia, teaching and leadership.">
-  <PageHead title="Experience" intro="Jobs, internships and campus roles. Newest first; open any entry for the details." art="grid" />
-
-  <section class="wrap" aria-label="Career chart">
-    <Gantt bars={bars} caption="Career timeline · select a bar to open the role" />
-  </section>
-
-  <section class="section" aria-labelledby="s-roles">
-    <div class="wrap narrow">
-      <SectionHead title="Roles" id="s-roles" />
-      <Timeline items={items} filters={filters} label="Roles" />
-    </div>
-  </section>
+<Base title="Experience" description="Devin Ezekiel Purba's jobs, internships and campus roles, from power plant models and grid studies to 5G research in Taiwan.">
+  <PageHead
+    title="Experience"
+    intro="I work as a power system engineer. Before that I did two internships, one of them on a research exchange in Taiwan, and taught in the university control laboratory."
+  />
+  {
+    groups.map((g) => (
+      <section class="section" aria-labelledby={`g-${g.type}`}>
+        <div class="wrap">
+          <SectionHead title={g.title} id={`g-${g.type}`} />
+          <Records items={g.items} />
+        </div>
+      </section>
+    ))
+  }
 </Base>
 
 <style>
-  /* A narrower reading column on the same left edge as the page title and the chart. */
-  .narrow > :global(*) {
-    max-width: 880px;
+  .section:first-of-type {
+    padding-top: 0;
   }
 </style>

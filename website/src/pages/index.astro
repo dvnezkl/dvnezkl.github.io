@@ -5,218 +5,162 @@ import Photo from "../components/Photo.astro";
 import SectionHead from "../components/SectionHead.astro";
 import Instrument from "../components/Instrument.astro";
 import ProjectCard from "../components/ProjectCard.astro";
-import Schematic from "../components/Schematic.astro";
 import portrait from "../assets/photos/portrait.jpg";
-import { getProfile, getProjects, TONE, CV_FILE } from "../lib/content";
+import { getProfile, getProjects, CV_FILE } from "../lib/content";
 import { url } from "../lib/url";
 
 const profile = await getProfile();
 const projects = await getProjects();
 const selected = projects.filter((p) => p.data.featured).slice(0, 4);
-const focus = new Intl.ListFormat("en-GB", { type: "conjunction" }).format(profile.focus);
 ---
 
-<Base description={`${profile.name}: ${profile.headline} in ${profile.city}, learning across ${focus}.`}>
+<Base description={`${profile.name}, ${profile.headline}, ${profile.headlineAccent}, ${profile.city}. ${profile.lead}`}>
   <section class="hero" aria-labelledby="hero-name">
     <div class="wrap grid">
       <div class="intro">
-        <p class="label eyebrow">{profile.city}, {profile.country}</p>
-        <h1 id="hero-name" class="name serif">{profile.name}</h1>
-        <p class="headline">
-          <span>{profile.headline}</span>
-          <span class="accent">{profile.headlineAccent}</span>
-        </p>
-        <p class="now">
-          <span class="live-dot" aria-hidden="true"></span>
-          <span>Learning across {focus}</span>
-        </p>
+        <h1 id="hero-name">{profile.name}</h1>
+        <p class="headline">{profile.headline}, {profile.headlineAccent}</p>
+        <p class="lead">{profile.lead}</p>
         <div class="actions">
           <a class="btn primary" href={url(CV_FILE)} download><Icon name="download" />Download CV</a>
           <a class="btn" href={url("about/#contact")}><Icon name="mail" />Get in touch</a>
         </div>
       </div>
-
-      <div class="portrait-wrap">
-        <Photo src={portrait} alt={`Portrait of ${profile.name}`} widths={[280, 420, 600]} sizes="(min-width: 960px) 360px, 60vw" ratio="1" eager class="portrait">
-        </Photo>
-      </div>
+      <Photo src={portrait} alt={`Portrait of ${profile.name}`} widths={[280, 420, 640]} sizes="(min-width: 860px) 320px, 132px" ratio="1" eager class="portrait" />
     </div>
-    <Schematic variant="turbine" />
   </section>
 
-  {
-    selected.length > 0 && (
-      <section class="section" aria-labelledby="s-work">
-        <div class="wrap">
-          <SectionHead title="Selected work" id="s-work" note="Client studies in power system modelling, control and AI" />
-          <ul class="work">
-            {selected.map((p) => (
-              <li class={TONE[p.data.category]}>
-                <ProjectCard entry={p} />
-              </li>
-            ))}
-          </ul>
-          <p class="all">
-            <a class="btn" href={url("projects/")}>
-              All {projects.length} projects <span aria-hidden="true">→</span>
-            </a>
-          </p>
-        </div>
-      </section>
-    )
-  }
-
-  <section class="section" aria-labelledby="s-about">
+  <section class="section" aria-labelledby="s-work">
     <div class="wrap">
-      <SectionHead title="About" id="s-about" />
-      <div class="about">
-        <p>{profile.bio[1]}</p>
-        <p>{profile.bio[2]}</p>
-        <a class="btn" href={url("about/")}>More about me <span aria-hidden="true">→</span></a>
-      </div>
+      <SectionHead title="Selected work" id="s-work" note="Studies for clients in the power sector." />
+      <ul class="work">
+        {
+          selected.map((p, i) => (
+            <li>
+              <ProjectCard entry={p} variant={i === 0 ? "lead" : "row"} />
+            </li>
+          ))
+        }
+      </ul>
+      <p class="all">
+        <a class="btn" href={url("projects/")}>See all {projects.length} projects</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="s-background">
+    <div class="wrap">
+      <SectionHead title="Background" id="s-background" />
+      <dl class="background">
+        {
+          profile.background.map((b) => (
+            <div>
+              <dt>{b.label}</dt>
+              <dd>{b.text}</dd>
+              <dd class="go">
+                <a href={url(b.href)}>{b.link}</a>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
     </div>
   </section>
 
   <section class="section" aria-labelledby="s-demo">
     <div class="wrap">
-      <SectionHead title="Interactive demo" id="s-demo" note="How a controller stabilises grid frequency after a generator trips" />
+      <SectionHead
+        title="How a controller steadies the grid"
+        id="s-demo"
+        note="When a power station fails, the grid frequency drops. Trip a generator with the controller off, then again with it on, and compare how the frequency recovers."
+      />
       <Instrument />
     </div>
   </section>
 </Base>
 
 <style>
+  .hero {
+    padding-block: clamp(32px, 6vw, 80px) clamp(12px, 2vw, 24px);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: clamp(28px, 6vw, 80px);
+    align-items: center;
+  }
+  h1 {
+    font-size: clamp(2.3rem, 1.5rem + 3.4vw, 3.9rem);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+  }
+  .headline {
+    margin: 14px 0 0;
+    font-size: var(--step-1);
+    font-weight: 600;
+  }
+  .lead {
+    margin: 22px 0 0;
+    max-width: 32em;
+    font-size: clamp(1.2rem, 1.1rem + 0.6vw, 1.5rem);
+    line-height: 1.45;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
   .work {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
-    gap: 20px;
+    gap: clamp(28px, 4vw, 40px);
   }
-  @media (min-width: 760px) {
-    .work {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  .work > li + li {
+    padding-top: clamp(28px, 4vw, 40px);
+    border-top: 1px solid var(--line);
   }
   .all {
-    margin: 24px 0 0;
+    margin: 32px 0 0;
   }
-  .about {
-    display: grid;
-    gap: 20px;
-    justify-items: start;
-    max-width: 68ch;
-  }
-  .about p {
+  .background {
     margin: 0;
-    font-size: var(--step-1);
-    line-height: 1.55;
-    color: var(--ink-2);
+    border-top: 1px solid var(--ink);
   }
-  /* The hero already ends in white space; the first section does not need its full top padding. */
-  .hero + .section {
-    padding-top: clamp(24px, 4vw, 48px);
-  }
-  .hero {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    padding-block: clamp(36px, 7vw, 96px) clamp(28px, 5vw, 64px);
-  }
-  .hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    background-image:
-      linear-gradient(var(--grid-line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-    background-size: 24px 24px;
-    mask-image: radial-gradient(ellipse 80% 70% at 60% 40%, #000 30%, transparent 75%);
-  }
-  .grid {
+  .background > div {
     display: grid;
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    gap: clamp(28px, 5vw, 72px);
-    align-items: center;
+    grid-template-columns: 190px minmax(0, 1fr) auto;
+    gap: 4px 32px;
+    align-items: baseline;
+    padding-block: 16px;
   }
-  .name {
-    font-size: clamp(2.6rem, 1.4rem + 5vw, 5rem);
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.04em;
-    margin: 14px 0 18px;
+  .background > div + div {
+    border-top: 1px solid var(--line);
   }
-  /* Each part starts with a separator dot. The row is shifted left by one dot and that strip is
-     clipped, so when the accent wraps onto its own line (phones) its dot never shows. */
-  .headline {
-    display: flex;
-    flex-wrap: wrap;
-    font-size: clamp(1.35rem, 1.1rem + 1.1vw, 2rem);
-    line-height: 1.25;
-    letter-spacing: -0.01em;
-    font-weight: 500;
-    margin: 0 0 18px -1em;
-    clip-path: inset(0 0 0 1em);
+  .background dt {
+    font-weight: 600;
   }
-  .headline > span::before {
-    content: "·" / "";
+  .background dd {
+    margin: 0;
+  }
+  .background a {
     display: inline-block;
-    width: 1em;
-    text-align: center;
-    color: var(--line-strong);
+    padding-block: 3px;
   }
-  .headline .accent {
-    color: var(--signal);
-  }
-  .now {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 6px 12px;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    background: var(--panel);
-    font-size: 0.9rem;
-    color: var(--ink-2);
-    margin-bottom: 28px;
-  }
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-  .portrait-wrap {
-    justify-self: end;
-    width: min(100%, 380px);
-  }
-  .portrait-wrap :global(.frame) {
-    border-radius: var(--radius-l);
-    box-shadow: var(--shadow);
-  }
-  .hero :global(.schematic) {
-    right: auto;
-    left: -120px;
-    top: auto;
-    bottom: -40px;
-    width: 420px;
-    opacity: 0.12;
-  }
-  @media (max-width: 959px) {
+  @media (max-width: 859px) {
     .grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
-    .portrait-wrap {
+    .hero :global(.portrait) {
       order: -1;
-      justify-self: start;
-      width: min(100%, 260px);
+      width: 132px;
     }
-    .hero :global(.schematic) {
-      left: auto;
-      right: -160px;
-      bottom: auto;
-      top: 10px;
+  }
+  @media (max-width: 759px) {
+    .background > div {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

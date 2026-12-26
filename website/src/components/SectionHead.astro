@@ -1,5 +1,5 @@
 ---
-/** Section title with a hairline rule and an optional one-line note. */
+/** Section title with an optional one-sentence note under it. */
 interface Props {
   title: string;
   note?: string;
@@ -10,6 +10,5 @@ const { title, note, id } = Astro.props;
 
 <div class="section-head">
   <h2 id={id}>{title}</h2>
-  <span class="rule" aria-hidden="true"></span>
   {note && <p class="note">{note}</p>}
 </div>

@@ -1,34 +1,15 @@
 ---
-import Schematic from "./Schematic.astro";
-
-/** Header for inner pages: title, one-line intro, schematic art behind. */
+/** Header for inner pages: the title, then the page's answer in one or two plain sentences. */
 interface Props {
   title: string;
   intro: string;
-  art?: "grid" | "turbine" | "solar" | "neural" | "circuit";
 }
-const { title, intro, art = "grid" } = Astro.props;
+const { title, intro } = Astro.props;
 ---
 
-<header class="page-head drafting-fade">
+<header class="page-head">
   <div class="wrap">
     <h1>{title}</h1>
     <p>{intro}</p>
-    <slot />
   </div>
-  <Schematic variant={art} />
 </header>
-
-<style>
-  .drafting-fade::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background-image:
-      linear-gradient(var(--grid-line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-    background-size: 24px 24px;
-    mask-image: linear-gradient(to bottom, #000 30%, transparent);
-  }
-</style>

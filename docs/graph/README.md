@@ -26,15 +26,15 @@ grep '"website/src/lib/url.ts"' docs/graph/graph.json   # raw lines, one node or
 
 | Node type | Count |
 |---|---|
-| `doc` | 32 |
+| `doc` | 33 |
 | `route` | 24 |
+| `asset` | 23 |
 | `dir` | 21 |
-| `asset` | 20 |
 | `decision` | 15 |
-| `component` | 14 |
 | `content` | 11 |
 | `page` | 11 |
 | `rule` | 10 |
+| `component` | 10 |
 | `latex` | 8 |
 | `tool` | 7 |
 | `lib` | 7 |
@@ -44,9 +44,9 @@ grep '"website/src/lib/url.ts"' docs/graph/graph.json   # raw lines, one node or
 | `data` | 5 |
 | `output` | 4 |
 | `product` | 4 |
-| `client-script` | 4 |
 | `workflow` | 3 |
 | `endpoint` | 3 |
+| `client-script` | 3 |
 | `layout` | 2 |
 | `graph-data` | 1 |
 | `host` | 1 |
@@ -56,28 +56,28 @@ grep '"website/src/lib/url.ts"' docs/graph/graph.json   # raw lines, one node or
 
 | Edge type | Count | Meaning |
 |---|---|---|
-| `imports` | 130 | Code import (file or npm package) |
-| `links` | 127 | Doc links to a file or folder |
+| `links` | 133 | Doc links to a file or folder |
+| `imports` | 115 | Code import (file or npm package) |
 | `documents` | 76 | Doc explains a file or folder (front matter covers) |
 | `built_from` | 32 | Output made from a source |
 | `affects` | 26 | Decision shaped a path |
 | `governs` | 26 | Rule applies to a path |
 | `explained_in` | 25 | Rule or decision is explained in a doc |
 | `renders` | 24 | Page or endpoint produces a route |
-| `uses_asset` | 21 | Uses an image |
-| `reads` | 20 | Code reads a content collection |
+| `uses_asset` | 23 | Uses an image |
 | `loads` | 16 | Collection loads a data or content file |
-| `tests` | 14 | Test visits a route |
+| `reads` | 16 | Code reads a content collection |
+| `tests` | 16 | Test visits a route |
 | `feeds` | 11 | Project file supplies a project route |
 | `syncs_with` | 11 | Same facts in two files that do not read each other |
-| `superseded_by` | 8 | History doc replaced by a reference doc |
+| `superseded_by` | 9 | History doc replaced by a reference doc |
 | `inputs` | 7 | LaTeX \input |
 | `defined_in` | 6 | Collection schema location |
 | `provides` | 6 | Content library wraps a collection in a getter |
 
 ## Coverage
 
-85 of 85 code, data, config and CI files are explained by a reference doc (front matter `covers`). `--check` fails on any file that is not.
+80 of 80 code, data, config and CI files are explained by a reference doc (front matter `covers`). `--check` fails on any file that is not.
 
 ## Products and outputs
 
@@ -144,29 +144,27 @@ flowchart LR
   collections -->|11| content
   collections -->|5| data
   collections -->|6| schema
-  components -->|4| collections
-  components -->|13| lib
+  components -->|9| lib
   components -->|4| packages
-  components -->|3| scripts
-  content -->|15| assets
+  components -->|1| scripts
+  content -->|18| assets
   layouts -->|2| collections
-  layouts -->|3| components
+  layouts -->|2| components
   layouts -->|5| lib
   layouts -->|2| packages
   layouts -->|1| scripts
   layouts -->|2| styles
   lib -->|3| packages
-  pages -->|6| assets
+  pages -->|5| assets
   pages -->|14| collections
-  pages -->|27| components
+  pages -->|22| components
   pages -->|10| layouts
-  pages -->|27| lib
+  pages -->|28| lib
   pages -->|5| packages
   pages -->|2| scripts
   pages -->|1| styles
   schema -->|1| lib
   schema -->|1| packages
-  scripts -->|1| packages
 ```
 
 File by file: [modules.md](modules.md) (large). In Obsidian, [portfolio.canvas](portfolio.canvas) shows the documentation map on a canvas.

@@ -27,10 +27,6 @@ export async function getCertifications() {
   return (await getCollection("certifications")).map((e) => ({ id: e.id, ...e.data })).sort(byRecent);
 }
 
-export const TYPE_LABEL = { work: "Work", internship: "Internship", campus: "Campus & academic" } as const;
-export const KIND_LABEL = { degree: "Degree", exchange: "Exchange", courses: "Courses" } as const;
-export { CATEGORY_LABEL, THEMES, TONE, DOMAIN, type Theme } from "./themes";
-export const LEVEL_LABEL = ["", "Aware", "Familiar", "Proficient", "Advanced", "Expert"] as const;
-export const KIND_LABEL_PROJECT = { professional: "Client work", academic: "Academic" } as const;
+export { CATEGORY_LABEL, THEMES, type Theme } from "./themes";
 /** File name of the CV in public/ (copied there by website.yml on main). The old address /cv.pdf gets a copy from scripts/legacy-paths.mjs. */
 export const CV_FILE = "CV_Devin_Ezekiel_Purba.pdf";

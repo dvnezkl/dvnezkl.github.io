@@ -16,13 +16,14 @@ Every fact about Devin lives in one primary place. Some facts are repeated in a 
 | Field | Shown on |
 |---|---|
 | `name`, `givenNames`, `familyName`, `initials` | Home hero, About, footer, name card, print card, vCard, OG card, page titles and meta tags |
-| `headline`, `headlineAccent`, `tagline` | Home hero, page titles, name card, vCard note, OG card. Today: "Electrical Engineer" · "Control Systems"; tagline "Smart grids · Intelligent energy systems · Machine learning" (his long-term goal). Keep "AI" out of these three: the Skills domain and the bio already carry it, and one phrase per idea reads stronger |
+| `headline`, `headlineAccent`, `tagline` | Home hero, page titles, name card, vCard note (`tagline` only there), OG card. Today: "Electrical Engineer" · "Control Systems"; tagline "Smart grids · Intelligent energy systems · Machine learning" (his long-term goal). Keep "AI" out of these three: the Skills domain and the bio already carry it, and one phrase per idea reads stronger |
 | `role`, `org` | About "Role" line, name card, print card, vCard `TITLE` / `ORG`. Update when the job changes |
-| `focus` | Home status line ("Learning across ...") and the Home meta description |
-| `city`, `country`, `timezone`, `coordinates` | Hero eyebrow, About, footer clock, vCard address |
-| `email`, `phone`, `links.*` | About contact list, footer, contact band, name card, vCard, command palette |
+| `lead` | Home, under the name; Home meta description; OG card |
+| `focus` | About "Focus" |
+| `background` | Home "Background". Repeats facts from `education.yaml`, `experience.yaml` and `certifications.yaml`; update them together |
+| `city`, `country`, `timezone`, `coordinates` | About, footer, vCard address |
+| `email`, `phone`, `links.*` | About contact list, footer, contact band, name card, vCard |
 | `bio` | About |
-| `chain` | About "Focus" tags (three blocks; the name dates from the removed home "signal chain") |
 
 ## Hard-coded copies in the website code
 
@@ -32,7 +33,7 @@ A few strings repeat profile facts directly in code. Search for them when the na
 |---|---|
 | `website/src/components/Header.astro` | Brand name "Devin Ezekiel Purba" (text and `aria-label`) |
 | `website/src/pages/{experience,education,projects/index,skills}.astro` | `description` meta text naming Devin and summarising the page |
-| `index.astro`, `about.astro`, `Footer.astro`, `CommandPalette.astro` | Download file name `CV_Devin_Ezekiel_Purba.pdf` |
+| `index.astro`, `about.astro`, `Footer.astro`, `Header.astro` | Download file name `CV_Devin_Ezekiel_Purba.pdf` |
 
 ## Facts repeated in the CV (keep in sync by hand)
 
@@ -46,7 +47,7 @@ The CV is LaTeX and reads none of the YAML. When one side changes, check the oth
 | Jobs and campus roles (titles, orgs, places, dates) | `website/src/data/experience.yaml` (7 entries, short bullets) | `cv/professional_experience.tex` (7 entries, STAR bullets, more detail) |
 | Degree, GPA, thesis | `website/src/data/education.yaml` | `cv/education.tex` |
 | Certificates (7) | `website/src/data/certifications.yaml` | `cv/certification.tex` (same 7, with Coursera links) |
-| Skills | `website/src/data/skills.yaml` (domains with levels 1 to 5) | `cv/skills.tex` (Technical Expertise, Hard and Soft Skills lists) |
+| Skills | `website/src/data/skills.yaml` (no levels; each skill links to its evidence) | `cv/skills.tex` (Technical Expertise, Hard and Soft Skills lists) |
 | Academic projects (3) | `website/src/content/projects/{marl-edge,sonodirect,scanocr}.md` | `cv/projects.tex` |
 | Client case-study facts (counts, ratings, accuracy) | `website/src/content/projects/*.md` (8 client files) | Bullets in the Power System Engineer entry of `cv/professional_experience.tex` |
 | PDF metadata and keywords | none | `cv/config.sty` `\hypersetup` |

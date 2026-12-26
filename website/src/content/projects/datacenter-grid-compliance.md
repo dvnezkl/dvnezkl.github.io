@@ -8,11 +8,11 @@ coverFocus: "50% 6%"
 coverZoom: 1.4
 context: Client project, grid connection study
 start: "2025"
-blurb: How a data center with over 100 MW of IT load behaves on the transmission grid, modelled up from one validated 3 kW power supply.
+blurb: "A computer model that shows the grid operator how a data center with over 100 MW of IT load rides through disturbances on the grid."
 role: Built the MATLAB and PSCAD models, developed the benchmark measurement test bench and validated the model against it.
-problem: The facility connects to the high-voltage transmission network with over 100 MW of IT load, so under the grid code for demand connection it counts as a large demand facility and must prove in simulation how it rides through grid disturbances. Almost all of that load is tens of thousands of single-phase 3 kW power supply units (PSUs), each a small converter with its own control and protection.
-approach: Model one PSU in detail and validate it against laboratory measurements, then place it, aggregated, in an EMT model of the whole facility network and derive an equivalent RMS model for the transmission system operator.
-result: A compliance case built on a measured converter model instead of a generic load, with fault ride-through, voltage, frequency, phase-jump, RoCoF and harmonic results at the point of connection, plus a black-box RMS model and user manual the TSO can use in its own studies.
+problem: "A site this large must prove, before it connects, how it rides through voltage dips and other grid disturbances. Almost all of its load is tens of thousands of small power supplies that feed the computers, each with its own electronics and protection."
+approach: "We modelled one power supply in detail and checked it against laboratory measurements. Then we scaled it up into a model of the whole site, from the grid connection down to the computers."
+result: "The owner has a compliance case built on a measured device, covering faults, voltage, frequency and harmonics. The grid operator has a model and a manual it can use in its own studies."
 stack: [MATLAB/Simulink, PSCAD/EMTDC, PowerFactory]
 facts:
   - { label: Facility, value: "Over 100 MW of IT load, two buildings" }
@@ -28,14 +28,18 @@ figures:
     caption: The PSU modelled in EMT, from AC input to the DC output that feeds the IT load.
 ---
 
-## What we did
+### Challenge
 
-1. **PSU model and validation.** A detailed electromagnetic transient (EMT) model of the PSU in MATLAB/Simulink: the AC/DC rectifier with power factor correction, the DC link, the DC/DC converter, the control loops and the shutdown logic. It was compared with laboratory measurements for normal operation, low- and high-voltage ride-through, load steps, phase jumps and rate-of-change-of-frequency events, and tuned until it met the accuracy requirements.
-2. **Facility EMT model.** The validated PSU moved into PSCAD inside a model of the complete network: the HV grid equivalent, HV/MV and MV/LV transformers, cables, and cooling, UPS and auxiliary loads. Identical feeders and PSUs were aggregated into representative units, as the network code allows, which keeps simulations fast without changing what the grid sees.
-3. **RMS model.** An equivalent RMS model in PowerFactory for the TSO's planning and stability studies, delivered as a black box with a user manual.
+Under the grid code for demand connection, the site counts as a large demand facility and must prove its behaviour in simulation. The load is tens of thousands of single-phase 3 kW power supply units (PSUs), each a small converter with its own control and protection. The facility model therefore starts from a measured converter in place of a generic load.
+
+### Method
+
+1. **PSU model.** A detailed electromagnetic transient (EMT) model in MATLAB/Simulink: the AC/DC rectifier with power factor correction, the DC link, the DC/DC converter, the control loops and the shutdown logic.
+2. **Facility EMT model.** The validated PSU moved into PSCAD inside a model of the complete network: the HV grid equivalent, HV/MV and MV/LV transformers, cables, and cooling, UPS and auxiliary loads. Identical feeders and PSUs were aggregated into representative units, as the network code allows. This keeps simulations fast without changing what the grid sees.
+3. **RMS model.** An equivalent RMS model in PowerFactory for the planning and stability studies of the transmission system operator (TSO), delivered as a black box with a user manual.
 4. **Harmonics.** The facility's harmonic emission at the point of connection, checked against the applicable limits.
-5. **Compliance simulations.** The grid-code test cases on the facility model, with the response at the point of connection documented against the TSO requirements.
 
-## Why it matters
+### Validation
 
-Because the facility model is built from a measured converter rather than a generic load, its response to grid events can be trusted. The owner gets a compliance case it can defend, and the TSO gets a model it can reuse.
+- The PSU model was compared with laboratory measurements for normal operation, low- and high-voltage ride-through, load steps, phase jumps and rate-of-change-of-frequency (RoCoF) events, and tuned until it met the accuracy requirements.
+- The grid-code test cases ran on the facility model. The response at the point of connection is documented against the TSO requirements.

@@ -5,139 +5,107 @@ import { CATEGORY_LABEL } from "../lib/content";
 import { formatRange } from "../lib/dates";
 import { url } from "../lib/url";
 
-/**
- * One project as a card with its cover figure; used on Projects and in Home's "Selected work".
- * The title is an h3 holding the only link; its ::after stretches over the card, so the whole card
- * stays clickable while the link's name is just the title (the rest is read as plain text).
- */
+/** One project in a list. `lead` gives it the full width with a large figure; `row` is the normal size. */
 interface Props {
   entry: CollectionEntry<"projects">;
+  variant?: "lead" | "row";
+  /** Print the software line (Projects page). Home leaves it out. */
+  tools?: boolean;
 }
-const { entry } = Astro.props;
+const { entry, variant = "row", tools = false } = Astro.props;
 const p = entry.data;
+const sizes = variant === "lead" ? "(min-width: 860px) 640px, 100vw" : "(min-width: 640px) 280px, 100vw";
 ---
 
-<article class="card">
-  <span class="fig" transition:name={`fig-${entry.id}`}>
-    <ProjectCover id={entry.id} category={p.category} figure={p.figures[0]} focus={p.coverFocus} zoom={p.coverZoom} decorative sizes="(min-width: 1240px) 380px, (min-width: 760px) 50vw, 100vw" />
+<article class:list={["card", variant]}>
+  <span class="fig">
+    <ProjectCover figure={p.figures[0]} sizes={sizes} focus={p.coverFocus} zoom={p.coverZoom} decorative />
   </span>
-  <div class="body">
-    <h3 class="title" transition:name={`title-${entry.id}`}>
+  <div class="text">
+    <h3 class="title">
       <a href={url(`projects/${entry.id}/`)}>{p.title}</a>
     </h3>
-    <!-- After the title in reading order, above it on screen. -->
-    <p class="meta mono">
-      <span class="cat">{CATEGORY_LABEL[p.category]}</span>
-      <span>{formatRange(p.start, p.end)}</span>
-    </p>
+    <p class="meta num">{CATEGORY_LABEL[p.category]}, {formatRange(p.start, p.end)}</p>
     <p class="blurb">{p.blurb}</p>
-    <ul class="stack">
-      {p.stack.slice(0, 4).map((s) => <li class="tag">{s}</li>)}
-    </ul>
-    <span class="go mono" aria-hidden="true">Read the case study →</span>
+    {tools && <p class="meta">{p.stack.join(", ")}</p>}
   </div>
 </article>
 
 <style>
   .card {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-l);
-    background: var(--panel);
-    color: var(--ink);
-    transition:
-      border-color var(--t-ui) var(--ease),
-      transform var(--t-ui) var(--ease),
-      box-shadow var(--t-ui) var(--ease);
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 8px 32px;
+    align-items: start;
   }
-  .card:hover,
-  .card:focus-within {
-    border-color: var(--c);
-    transform: translateY(-4px);
-    box-shadow: var(--shadow);
-    --play: running;
-  }
-  .card:active {
-    transform: translateY(-2px);
+  .card.lead {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 16px 40px;
+    align-items: center;
   }
   .fig {
     display: block;
     aspect-ratio: 16 / 9;
-    overflow: hidden; /* keeps tall figures from stretching the 16:9 box, and rounds the top corners */
-    border-bottom: 1px solid var(--line);
-    border-radius: calc(var(--radius-l) - 1px) calc(var(--radius-l) - 1px) 0 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    transition: border-color var(--t-ui) var(--ease);
   }
-  .body {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 18px;
-  }
-  .meta {
-    order: -1;
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    margin: 0;
-    font-size: 0.78rem;
-    color: var(--ink-2);
-  }
-  .cat {
-    color: var(--c-ink);
+  .card:hover .fig {
+    border-color: var(--signal);
   }
   .title {
-    font-size: clamp(1.3rem, 1.1rem + 0.6vw, 1.5rem);
-    font-weight: 600;
-    line-height: 1.15;
-    letter-spacing: -0.01em;
-    text-wrap: balance;
+    font-size: 1.3rem;
+    line-height: 1.25;
+  }
+  .lead .title {
+    font-size: var(--step-2);
   }
   .title a {
-    color: inherit;
+    color: var(--ink);
     text-decoration: none;
   }
-  /* The link covers the whole card. */
+  /* The link covers the whole card; its name is the title alone. */
   .title a::after {
     content: "";
     position: absolute;
     inset: 0;
-    border-radius: var(--radius-l);
   }
-  /* The focus ring goes round the card, drawn by the stretched area, not round the title text. */
+  .card:hover .title a {
+    color: var(--signal);
+    text-decoration: underline;
+  }
   .title a:focus-visible {
     outline: none;
   }
-  .title a:focus-visible::after {
+  .card:has(a:focus-visible) {
     outline: 2px solid var(--signal);
-    outline-offset: 3px;
+    outline-offset: 6px;
+    border-radius: 2px;
   }
-  .blurb {
-    margin: 0;
+  .meta {
+    margin: 6px 0 0;
+    font-size: 0.95rem;
     color: var(--ink-2);
   }
-  .stack {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+  .blurb {
+    margin: 8px 0 0;
+    max-width: 58ch;
   }
-  .go {
-    margin-top: auto;
-    padding-top: 10px;
-    font-size: 0.8rem;
-    color: var(--signal);
+  .lead .blurb {
+    font-size: var(--step-1);
+    line-height: 1.5;
   }
-  @media (prefers-reduced-motion: reduce) {
-    .card:hover,
-    .card:focus-within,
-    .card:active {
-      transform: none;
+  @media (max-width: 859px) {
+    .card.lead {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 639px) {
+    .card {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
     }
   }
 </style>

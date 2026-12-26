@@ -13,13 +13,13 @@ Astro 7 static site with TypeScript. Every page is pre-rendered at build time; t
 
 | Route | Source | Layout | Notes |
 |---|---|---|---|
-| `/` | `pages/index.astro` | Base | Hero with `focus` status line, Selected work (first 4 `featured` by `order`), About teaser, Interactive demo |
-| `/experience/` | `pages/experience.astro` | Base | `Gantt` career chart and filterable `Timeline` |
-| `/education/` | `pages/education.astro` | Base | `Timeline` of degree, exchange, courses |
-| `/projects/` | `pages/projects/index.astro` | Base | Theme filter chips, client work then academic |
-| `/projects/<slug>/` | `pages/projects/[slug].astro` | Base | One per project file (11). Two areas: `.main` (lead figure, datasheet beside it, Problem / Approach / Result, Markdown body) and the full-width `.figs` below, then prev/next. The datasheet is sticky only inside `.main` and only on screens at least 960 × 1100 px, so it never covers the figures or hides its own key facts. Acronyms wrapped in `<abbr>` |
-| `/skills/` | `pages/skills.astro` | Base | Skill domains with levels, certificates |
-| `/about/` | `pages/about.astro` | Base (`contact={false}`) | Bio, spec sheet (role, focus tags), contact list |
+| `/` | `pages/index.astro` | Base | Name, `lead` sentence, CV and contact buttons; Selected work (first 4 `featured` by `order`, the first one large); Background (`background` in `profile.yaml`); demo |
+| `/experience/` | `pages/experience.astro` | Base | `Records` in three groups: Work, Internships, Campus roles |
+| `/education/` | `pages/education.astro` | Base | `Records` of degree, exchange, courses; graduation photo |
+| `/projects/` | `pages/projects/index.astro` | Base | Theme filter chips, client work then student projects, one row each |
+| `/projects/<slug>/` | `pages/projects/[slug].astro` | Base | One per project file (11), in layers: title and one plain sentence; "In brief" (need, work, result, my part) beside "Key facts"; lead figure; "Technical detail" (Markdown body); further figures; previous and next. Acronyms wrapped in `<abbr>` |
+| `/skills/` | `pages/skills.astro` | Base | Four groups; each skill with an explanation and links to where it was used; certificates |
+| `/about/` | `pages/about.astro` | Base (`contact={false}`) | Background, profile (role, place, education, focus), contact list |
 | `/404.html` | `pages/404.astro` | Base | |
 | `/og-card/` | `pages/og-card.astro` | none | 1200 × 630 source for `public/og.jpg`; not in the sitemap |
 | `/namecard/` | `pages/namecard/index.astro` | Bare | Name card, see [card reference](../card/reference.md) |
@@ -34,25 +34,21 @@ Astro 7 static site with TypeScript. Every page is pre-rendered at build time; t
 
 | Layout | Used by | Provides |
 |---|---|---|
-| `layouts/Base.astro` | All main pages | Head (title, description, canonical, Open Graph, fonts), `ClientRouter` transitions, `Header`, `Footer` (with optional contact band), `CommandPalette`, theme bootstrap, `initShell()`. Prop `canonical={false}` drops the canonical link (404 page). Only the upright Geist face is preloaded; italic loads when a page uses it |
+| `layouts/Base.astro` | All main pages | Head (title, description, canonical, Open Graph, fonts), `ClientRouter` transitions, `Header`, `Footer` (with optional contact band), theme bootstrap, `initShell()`. Prop `canonical={false}` drops the canonical link (404 page). Only the upright IBM Plex Sans face is preloaded; italic loads when a page uses it |
 | `layouts/Bare.astro` | Card pages | Minimal head with Open Graph, `noindex` option, no header or footer |
 
 ## Components
 
 | Component | Role |
 |---|---|
-| `Header` | Brand, nav (Experience, Education, Projects, Skills, About), search button, theme toggle, phone menu. The phone menu button sits inside `<nav>`, right before the links it opens, so Tab and screen readers reach the links next; CSS keeps it at the right end of the bar. The search button's name is "Search and quick actions" plus the visible key hint |
-| `Footer` | Contact band, page and document links, Jakarta clock, "Updated <build date>" |
-| `CommandPalette` | Ctrl/⌘ K palette of pages, projects, roles and actions; data built at build time, behaviour in `scripts/cmdk.ts`. The results list has `tabindex="-1"` (arrow keys in the field move through it); a `--signal` line marks the focused field |
-| `PageHead` | Page H1, intro and a `Schematic` ornament |
-| `SectionHead` | Section H2 with an optional note |
+| `Header` | Brand, nav (Experience, Education, Projects, Skills, About), Download CV, theme toggle, phone menu. The phone menu button sits inside `<nav>`, right before the links it opens, so Tab and screen readers reach the links next; CSS keeps it at the right end of the bar. |
+| `Footer` | Contact band, page, profile and document links, "Updated <build date>" |
+| `PageHead` | Page H1 and the page's answer in one or two plain sentences |
+| `SectionHead` | Section H2 with an optional one-sentence note under it |
+| `Records` | Dated entries (roles, degree, courses): date left, text right, nothing collapsed. `heading="h2"` when the list follows the page title |
 | `Photo` | Responsive `<Picture>` (AVIF/WebP) with optional caption |
-| `ProjectCard` | Card on Home and Projects: cover, theme label (in the theme tone), year, title, blurb, stack. An `<article>` whose `h3` title holds the only link; the link's `::after` covers the card, so the whole card is clickable and draws the focus ring, while the link's name is just the title. Category and year come after the title in the markup and show above it (`order: -1`) |
-| `ProjectCover` | First figure cropped by `coverFocus` / `coverZoom` on cards, else `ProjectArt`. Scales `sizes` by how much wider than the card a crop draws the image, so the browser loads a sharp file |
-| `ProjectArt` | Seeded SVG illustration by domain (energy, AI, IoT) for projects without figures. Decorative: `aria-hidden` |
-| `Schematic` | Decorative SVG ornaments (grid, turbine, solar, neural, circuit) |
-| `Timeline` | Filterable, expandable entries for Experience and Education |
-| `Gantt` | Career chart; each bar opens its timeline entry and moves focus to it. Bars carry a `--c-ink` edge; forced colours draw them in `LinkText` |
+| `ProjectCard` | One project in a list: `lead` (large figure) or `row`; title, field and year, blurb, and with `tools` the software line. An `<article>` whose `h3` title holds the only link; the link's `::after` covers the card, so the whole card is clickable and draws the focus ring, while the link's name is just the title |
+| `ProjectCover` | First figure, cropped by `coverFocus` / `coverZoom` in lists. Scales `sizes` by how much wider than the card a crop draws the image, so the browser loads a sharp file |
 | `Instrument` | Home demo: grid frequency after a generator trip, controller on/off (`aria-pressed`); Pause/Run says what it does next (no `aria-pressed`); behaviour in `scripts/instrument.ts` |
 | `Icon` | Inline SVG icon set |
 
@@ -61,7 +57,7 @@ Astro 7 static site with TypeScript. Every page is pre-rendered at build time; t
 | File | Exports |
 |---|---|
 | `content.ts` | `getProfile`, `getExperience`, `getEducation`, `getProjects` (by `order`), `getSkills`, `getCertifications` (newest first); label maps; re-exports themes |
-| `themes.ts` | `THEMES`, `CATEGORY_LABEL`, `DOMAIN`, `TONE`: one source for theme chips, labels and colours |
+| `themes.ts` | `THEMES`, `CATEGORY_LABEL`: one source for theme chips and labels |
 | `glossary.ts` | `GLOSSARY` and helpers that wrap the first use of each acronym per page in `<abbr title>` (summary fields and rendered Markdown) |
 | `dates.ts` | `BUILD_DATE`, `formatMonth`, `formatRange`, `formatDuration`, `monthsBetween`, `yearFraction`, `byRecent` |
 | `url.ts` | `url(path)` builds base-aware links; `routeOf(pathname)` for active nav |
@@ -74,16 +70,15 @@ All run on `astro:page-load`, so they work after client-side navigation, and the
 
 | Script | Loaded by | Does |
 |---|---|---|
-| `shell.ts` | `Base.astro` | Theme toggle and memory, phone menu (Escape closes it and returns focus; it also closes when focus moves past it), header state, Jakarta clock, `toast()` |
-| `cmdk.ts` | `CommandPalette.astro` | Palette open/close, search, keyboard navigation (WAI-ARIA combobox) |
-| `filters.ts` | `Timeline.astro`, `projects/index.astro` | Filter chips with counts, anchor opening of timeline entries, focus to the entry a Gantt bar opens |
+| `shell.ts` | `Base.astro` | Theme toggle and memory, phone menu (Escape closes it and returns focus; it also closes when focus moves past it), header state, `toast()` |
+| `filters.ts` | `projects/index.astro` | Filter chips with counts |
 | `instrument.ts` | `Instrument.astro` | Damped second-order frequency model, canvas drawing, reduced-motion still frames |
 
 ## Build configuration
 
-- `astro.config.mjs`: `site` and `base` from `SITE_URL` / `SITE_BASE`; prefetch on hover; sitemap without `/og-card` and `/namecard/print`; base `/` (user site); Geist variable font (upright and italic) self-hosted from `@fontsource-variable/geist`.
+- `astro.config.mjs`: `site` and `base` from `SITE_URL` / `SITE_BASE`; prefetch on hover; sitemap without `/og-card` and `/namecard/print`; base `/` (user site); IBM Plex Sans variable font (upright and italic) self-hosted from `@fontsource-variable/ibm-plex-sans`.
 - `tsconfig.json`: Astro strict.
-- Dependencies: `astro`, `@astrojs/sitemap`, `@fontsource-variable/geist`, `qrcode`. Dev: `@astrojs/check`, `@playwright/test`, `@axe-core/playwright`, `typescript`.
+- Dependencies: `astro`, `@astrojs/sitemap`, `@fontsource-variable/ibm-plex-sans`, `qrcode`. Dev: `@astrojs/check`, `@playwright/test`, `@axe-core/playwright`, `typescript`.
 
 ## Conventions
 

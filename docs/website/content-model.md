@@ -20,27 +20,27 @@ All content is plain files, validated by Zod schemas in `website/src/content.con
 
 ## profile
 
-`name`, `givenNames`, `familyName`, `initials`, `headline`, `headlineAccent`, `tagline`, `role`, `org`, `focus` (list, at least 1), `city`, `country`, `timezone` (IANA), `coordinates`, `email`, `phone`, `links` (`linkedin`, `github`, `instagram`, all URLs), `bio` (list of paragraphs), `chain` (exactly 3 blocks of `stage`, `label`, `items`; shown as About focus tags).
+`name`, `givenNames`, `familyName`, `initials`, `headline`, `headlineAccent`, `tagline`, `role`, `org`, `lead` (the sentence under the name on Home), `focus` (list, shown on About), `city`, `country`, `timezone` (IANA), `coordinates`, `email`, `phone`, `links` (`linkedin`, `github`, `instagram`, all URLs), `bio` (list of paragraphs, About), `background` (Home: list of `label`, `text`, `href`, `link`; it repeats facts from the other files).
 
 ## experience
 
 | Field | Type | Notes |
 |---|---|---|
-| `type` | `work` \| `internship` \| `campus` | Filter chip and colour |
-| `role`, `short` | string, optional short | `short` labels the Gantt bar |
+| `type` | `work` \| `internship` \| `campus` | Group on Experience |
+| `role` | string | Entry title |
 | `org`, `place` | string | The employer is allowed here (job history) |
 | `start`, `end` | month, month or `present` | |
 | `summary` | string | One line |
 | `points` | list | Short bullets; the CV has the long STAR form |
-| `tags` | list | Tools |
+| `tags` | list | Tools only: software, languages, libraries |
 
 ## education
 
-`kind` (`degree` \| `exchange` \| `courses`), `title`, `place`, `start`, `end`, `summary`, `points`, optional `callout` (`label`, `text`), optional `link` (`href`, `label`).
+`kind` (`degree` \| `exchange` \| `courses`), `title`, `place`, `start`, `end`, `summary`, `points`, optional `thesis` (official title), optional `link` (`href`, `label`).
 
 ## skills
 
-`order`, `name`, `blurb`, `color` (`sun` \| `signal` \| `leaf` \| `ink`), `items` (list of `name` and `level` 1 to 5; labels Aware, Familiar, Proficient, Advanced, Expert).
+`order`, `name`, `items`: list of `name`, `what` (one short plain explanation) and `used` (at least one `label` and `href` to a project, role, degree or certificate). No levels: the linked work is the evidence. A test opens every link.
 
 ## certifications
 
@@ -53,25 +53,24 @@ All content is plain files, validated by Zod schemas in `website/src/content.con
 | `title` | string | Card and page H1 |
 | `category` | theme | Main filter chip. Themes from `lib/themes.ts`: `controllers` (Plant controllers), `machines` (Machine models), `grid` (Grid studies), `ai` (AI), `iot` (IoT) |
 | `also` | list of themes | Extra chips |
-| `kind` | `professional` \| `academic` | Client work is listed first, under the "Client work" heading; the project page eyebrow says "Client work". Cards show the theme (`category`) instead |
+| `kind` | `professional` \| `academic` | Client work is listed first; academic work is under "Student projects" |
 | `order` | integer | Client work 1 to 8, academic 20 and up |
 | `featured` | boolean | Home "Selected work" takes the first four by `order` |
-| `context` | string | Datasheet "Context" |
+| `context` | string | Key facts "Type" |
 | `start`, `end` | `YYYY` or `YYYY-MM`, `end` optional or `present` | Client work: start year only (D8) |
-| `blurb` | string, about 25 words | First sentence readable by a non-engineer (R13) |
+| `blurb` | string, about 25 words | The page's answer for a reader outside the field. No acronyms, no software names (R13, tested) |
 | `role` | string, optional | "My part", Devin's words (D4) |
-| `problem`, `approach`, `result` | string, 1 to 3 sentences each | |
-| `stack` | list | Card shows the first four |
-| `facts` | list of `label`, `value` | Datasheet "Key facts", 3 to 5 |
+| `problem`, `approach`, `result` | string, at most 320 characters each | "In brief": the need, the work, the result. Plain words, same rule as `blurb` (tested) |
+| `stack` | list | Tools line in lists and key facts |
+| `facts` | list of `label`, `value` | Key facts, 3 to 5 |
 | `links` | list of `label`, `href` | For example source code |
-| `figures` | list of `src` (path relative to the `.md` file), `alt`, `caption` | First is the cover and lead figure. PNG only, metadata stripped |
+| `figures` | list of `src` (path relative to the `.md` file), `alt`, `caption` | At least one. The first is the cover and lead figure. PNG only, metadata stripped |
 | `coverFocus`, `coverZoom` | CSS `object-position`, number 1 to 3 | Card crop only; the page shows the whole figure. The crop must not cut any text: draw a 16:9 rectangle (x0, y0, w) in image pixels whose edges fall in white space, then `coverFocus` = x0 / (W − w), y0 / (H − h) and `coverZoom` = (cover width at zoom 1) / w, where the cover width is W, or H × 16/9 for figures wider than 16:9. Leave both out when no clean rectangle exists (the card then shows the whole figure) |
 
-The Markdown body follows Problem / Approach / Result. Client case studies use "What we did" and "How we checked it".
+The Markdown body is "Technical detail", for engineers and researchers: `### Challenge` (optional), `### Method`, `### Validation`, with full terms, numbers and limits. Do not retell the summary there.
 
 ## Derived behaviour
 
-- **Acronyms**: the first use of each `GLOSSARY` term per project page gets `<abbr title>`. "PSS" inside "PSS/E" is left alone. Add new acronyms to `lib/glossary.ts`.
-- **Theme colours**: `TONE` maps the energy themes to sun, AI to signal blue, IoT to leaf teal. `DOMAIN` picks the `ProjectArt` illustration.
+- **Acronyms**: the first use of each `GLOSSARY` term per project page gets `<abbr title>`. Whole words only, plurals included; "PSS" inside "PSS/E" is left alone. Add new acronyms to `lib/glossary.ts`.
 - **Durations**: `formatDuration` counts months inclusively (Sep 2023 to Sep 2025 = 2 yr 1 mo).
 - **"present"** ends at the build date, so the site shows correct durations after each deploy.

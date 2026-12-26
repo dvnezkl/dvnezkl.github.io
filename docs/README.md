@@ -69,6 +69,7 @@ Every doc starts with front matter: `title`, `aliases` (for Obsidian's quick swi
 | [website/06-design-audit.md](website/06-design-audit.md) | history | Audit of v4.1 and its progress table |
 | [website/07-v5-plan.md](website/07-v5-plan.md) | history | v5 research, decisions D1 to D8, backlog R1 to R17, audit scores |
 | [website/08-handover.md](website/08-handover.md) | history | v5 step-by-step handover |
+| [website/09-readers-first-plan.md](website/09-readers-first-plan.md) | history | v6: reader brief, audit of 18 findings, design direction, open questions |
 | [website/research/framework-benchmark/](website/research/framework-benchmark/README.md) | history | Benchmark apps and raw results |
 
 ### CV and name card

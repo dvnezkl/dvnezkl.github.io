@@ -22,7 +22,9 @@ const profile = defineCollection({
     tagline: z.string(),
     role: z.string(),
     org: z.string(),
-    /** Fields listed in the Home status line. */
+    /** One plain sentence under the name on Home. */
+    lead: z.string(),
+    /** Fields listed as "Focus" on About. */
     focus: z.array(z.string()).min(1),
     city: z.string(),
     country: z.string(),
@@ -32,7 +34,8 @@ const profile = defineCollection({
     phone: z.string(),
     links: z.object({ linkedin: z.url(), github: z.url(), instagram: z.url() }),
     bio: z.array(z.string()).min(1),
-    chain: z.array(z.object({ stage: z.string(), label: z.string(), items: z.array(z.string()) })).length(3),
+    /** Short record on Home: label, one sentence, link. */
+    background: z.array(z.object({ label: z.string(), text: z.string(), href: z.string(), link: z.string() })).min(1),
   }),
 });
 
@@ -41,7 +44,6 @@ const experience = defineCollection({
   schema: z.object({
     type: z.enum(["work", "internship", "campus"]),
     role: z.string(),
-    short: z.string().optional(),
     org: z.string(),
     place: z.string(),
     start: month,
@@ -62,7 +64,7 @@ const education = defineCollection({
     end: monthOrPresent,
     summary: z.string(),
     points: z.array(z.string()).default([]),
-    callout: z.object({ label: z.string(), text: z.string() }).optional(),
+    thesis: z.string().optional(),
     link: z.object({ href: z.string(), label: z.string() }).optional(),
   }),
 });
@@ -72,9 +74,15 @@ const skills = defineCollection({
   schema: z.object({
     order: z.number().int(),
     name: z.string(),
-    blurb: z.string(),
-    color: z.enum(["sun", "signal", "leaf", "ink"]),
-    items: z.array(z.object({ name: z.string(), level: z.number().int().min(1).max(5) })),
+    items: z.array(
+      z.object({
+        name: z.string(),
+        /** What the skill means, for a reader outside the field. */
+        what: z.string(),
+        /** Where Devin used it: site paths to a project, role, degree or certificate. */
+        used: z.array(z.object({ label: z.string(), href: z.string() })).min(1),
+      }),
+    ),
   }),
 });
 
@@ -103,22 +111,25 @@ const projects = defineCollection({
       /** professional = client work at an employer; academic = thesis, coursework, side projects. */
       kind: z.enum(["professional", "academic"]),
       order: z.number().int(),
-      /** Shown in the "Selected work" grid on the home page. */
+      /** Shown under "Selected work" on the home page; the first one leads. */
       featured: z.boolean().default(false),
       context: z.string(),
       start: yearOrMonth,
       end: z.union([yearOrMonth, z.literal("present")]).optional(),
+      /** First sentence of the page and the text on lists. Plain words, no acronyms or software names. */
       blurb: z.string(),
       /** Devin's own part in the project, in one line. Shown as "My part". */
       role: z.string().optional(),
-      problem: z.string(),
-      approach: z.string(),
-      result: z.string(),
+      /** "In brief": the need, the work and the result, for readers outside the field. About 40 words each at most.
+          Method, validation and full terms go in the Markdown body ("Technical detail", ### headings). */
+      problem: z.string().max(320),
+      approach: z.string().max(320),
+      result: z.string().max(320),
       stack: z.array(z.string()),
       facts: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
       links: z.array(z.object({ label: z.string(), href: z.url() })).default([]),
-      /** Real figures. The first one is the cover on cards and the page header. */
-      figures: z.array(z.object({ src: image(), alt: z.string(), caption: z.string() })).default([]),
+      /** At least one. The first is the cover in lists and the lead figure of the page. */
+      figures: z.array(z.object({ src: image(), alt: z.string(), caption: z.string() })).min(1),
       /** Card crop of the cover: a CSS object-position (e.g. "30% 40%") and a zoom factor. Page headers always show the whole figure. */
       coverFocus: z.string().optional(),
       coverZoom: z.number().min(1).max(3).optional(),

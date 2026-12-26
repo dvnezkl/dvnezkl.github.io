@@ -19,17 +19,17 @@ export default defineConfig({
   trailingSlash: "ignore",
   prefetch: { prefetchAll: true, defaultStrategy: "hover" },
   integrations: [sitemap({ filter: (page) => !page.includes("/og-card") && !page.includes("/namecard/print") })],
-  // One typeface for the whole site (Geist, upright + italic); hierarchy comes from weight, size and colour.
+  // One typeface for the whole site (IBM Plex Sans, upright + italic); hierarchy comes from weight and size.
   fonts: [
     {
       provider: local,
-      name: "Geist",
+      name: "IBM Plex Sans",
       cssVariable: "--font-sans",
       fallbacks: ["system-ui", "sans-serif"],
       options: {
         variants: [
-          { src: [font("-variable/geist/files/geist-latin-wght-normal.woff2")], weight: "100 900", style: "normal" },
-          { src: [font("-variable/geist/files/geist-latin-wght-italic.woff2")], weight: "100 900", style: "italic" },
+          { src: [font("-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2")], weight: "100 700", style: "normal" },
+          { src: [font("-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-italic.woff2")], weight: "100 700", style: "italic" },
         ],
       },
     },

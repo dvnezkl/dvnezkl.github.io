@@ -25,8 +25,8 @@ Say in the work log which of these ran. If a tool is not available, say so; do n
 
 - **Subject first.** Devin is a power-system engineer. The system map is a **single-line diagram**: sources are generators, checks are breakers, the build is a bus, transformers convert (Astro build, LaTeX), GitHub Pages is the grid, PR checks are a protection relay. Reuse this vocabulary rather than generic boxes and arrows.
 - **Line legend** (same as the case-study figures on the site): solid ink for the power or content path, dashed sun `#c99400` for measurement, dashed signal `#1d5fc4` for command.
-- **Palette**: the site's tokens. Ink `#12161c`, muted text `#4c5866`, paper background `#f3f5f7`, line `#aeb8c3`, signal `#1d5fc4` with soft `#e1eaf8` (code, data in), sun-ink `#8a6300` with soft `#fbf1cf` (outputs), leaf `#0e8f7e` with soft `#d9f0ec` (checks, data files).
-- **Type**: Geist where it can load (draw.io), falling back to Helvetica or Arial; Mermaid keeps its default sans (see pitfalls). Sentence case. Bold title, muted detail line. No all-caps labels, no monospace micro-labels, no "→" decoration.
+- **Palette**: fixed for diagrams, so old and new figures match; the signal blue is also the site's accent. Ink `#12161c`, muted text `#4c5866`, paper background `#f3f5f7`, line `#aeb8c3`, signal `#1d5fc4` with soft `#e1eaf8` (code, data in), sun-ink `#8a6300` with soft `#fbf1cf` (outputs), leaf `#0e8f7e` with soft `#d9f0ec` (checks, data files).
+- **Type**: Helvetica or Arial; Mermaid keeps its default sans (see pitfalls). Sentence case. Bold title, muted detail line. No all-caps labels, no monospace micro-labels, no "→" decoration.
 - **Restraint**: one bold idea per diagram; everything else quiet. Labels sit beside symbols, never on top of lines. No edge labels where a legend can say it.
 - **Readable at 900 px**: GitHub shrinks wide images. Keep diagrams under about 1,000 px wide with 14 px text.
 

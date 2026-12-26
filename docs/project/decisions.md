@@ -57,6 +57,19 @@ One line per decision that still holds, with where the full reasoning lives. New
 
 R1 card crops (`coverFocus`, `coverZoom`) · R2 "My part" (`role`) · R3 theme filters · R4 Home rhythm (hero, selected work, about, demo) · R5 fewer eyebrows · R6 hero eyebrow is the location · R7 no second contact band on About · R8 no photo inside the degree entry · R9 labels at least 12 px · R10 less dead space · R11 no hidden section index · R12 off-white figure sheets in dark mode · R13 plain-language first sentences and `<abbr>` acronyms · R14 44 px touch targets on phones · R15 colour tokens · R16 lead figures never cropped · R17 no em dashes in readouts, no version in the footer. Details: [07 v5 plan](../website/07-v5-plan.md) §5.
 
+## Readers first (v6)
+
+Devin approved the 18 findings on 2026-12-26 and set the reader brief. Claude chose the details below while building.
+
+| # | Date | Decision | Why | Details |
+|---|---|---|---|---|
+| E1 | 2026-12-26 | Each page answers in plain words first; specialist detail sits below, complete and labelled | Readers are executives, board members, senior researchers and professors, technical and not (Devin) | [v6 plan](../website/09-readers-first-plan.md) §1 |
+| E2 | 2026-12-26 | Skills have no levels; each links to the work that shows it | The old levels were placeholders nobody had confirmed | [content model](../website/content-model.md#skills) |
+| E3 | 2026-12-26 | Home opens with what Devin does, not the list of fields he is learning (replaces D9's status line; the fields moved to About) | A first-time reader learns the job in one sentence | [v6 plan](../website/09-readers-first-plan.md) §2 |
+| E4 | 2026-12-26 | Search palette, career chart, clock, category colours, line art and scroll animation removed; filters only on Projects | They took attention and gave a short site no information | [v6 plan](../website/09-readers-first-plan.md) §3 |
+| E5 | 2026-12-26 | IBM Plex Sans, white and slate, one blue | Clear letterforms for units and product names; no longer looks like a hosting template | [design system](../website/design-system.md) |
+| E6 | 2026-12-26 | Every project has its own explanatory figure | Three academic projects shared generated line art that explained nothing | `design/figures/*.drawio` |
+
 ## Documentation
 
 | ID | Date | Decision | Why |

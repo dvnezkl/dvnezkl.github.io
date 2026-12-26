@@ -7,11 +7,11 @@ kind: professional
 order: 5
 context: Client project, plant model for grid studies
 start: "2026"
-blurb: Grid models of the limits that keep a large power plant's generators inside safe operation, written where the standard simulation library has none.
+blurb: "Models of the protective limits that keep a large power plant's generators inside their safe operating range."
 role: Developed the PSS/E RMS models (user-defined) and ran the basic functional tests for the user guide.
-problem: Grid studies of a plant are only as good as its dynamic models. On a gigawatt-class combined-cycle plant, three of the limiters that keep each generator inside its safe operating area had no PSS/E library model. The client also needed the same results in two PSS/E releases with different interfaces for user models.
-approach: We translated the manufacturer's drawings of the limiter logic into a model specification and wrote the three limiters as user-defined Fortran models, one source per PSS/E release. After every run, an automatic check rebuilds each block of that logic from the model outputs and compares the two releases.
-result: The three limiters now run in PSS/E for this plant and match the manufacturer's logic, with the same plant behaviour in PSS/E 33 and 36. The client received four package releases, each answering its feedback.
+problem: "A grid study is only as good as its plant models. Three of the limits that protect this plant's generators had no ready-made model, and the client needed the same results in two versions of the study software."
+approach: "We turned the manufacturer's drawings into a written specification, then into three new models. After every run, an automatic check rebuilds the logic from the results and compares the two versions."
+result: "The three limits match the manufacturer's logic, and the plant behaves the same in both software versions. The client received four releases, each answering its feedback."
 stack: [PSS/E, Fortran, Python]
 facts:
   - { label: Plant, value: "Gigawatt-class combined cycle, three gas and one steam turbine unit" }
@@ -28,15 +28,19 @@ figures:
     caption: Library models plus one user-defined limiter model on each of the four machines.
 ---
 
-## What we did
+### Challenge
+
+The three limiters had no PSS/E library model. PSS/E 33 and 36 also use different interfaces for user models, so each release needs its own source code.
+
+### Method
 
 1. **Specification.** The manufacturer's drawings of the exciter and limiter logic became a block-by-block model specification.
 2. **User models.** A volts-per-hertz (V/Hz) limiter for the gas turbine generators, and a V/Hz limiter and a stator current limiter for the steam turbine generator, written in Fortran and built as model libraries for PSS/E 33 and 36.
 3. **Plant model.** Generators, exciters, stabilisers, limiters, governors, step-up transformers and a grid equivalent.
-4. **Tests.** The client's test set on the whole plant: grid frequency ramps (rate of change of frequency, RoCoF), grid voltage steps, AVR reference steps and three-phase faults.
-5. **Packages.** Model libraries, case, dynamic data, one script per test and the reference results.
+4. **Packages.** Model libraries, case, dynamic data, one script per test and the reference results.
 
-## How we checked it
+### Validation
 
-- After each simulation, a script rebuilds every block of the manufacturer's logic from the model outputs at each time step and compares it with the model, and compares PSS/E 33 with PSS/E 36.
+- The client's test set ran on the whole plant: grid frequency ramps (rate of change of frequency, RoCoF), grid voltage steps, AVR reference steps and three-phase faults.
+- After each simulation, a script rebuilds every block of the manufacturer's logic from the model outputs at each time step and compares it with the model. It also compares PSS/E 33 with PSS/E 36.
 - Each release answered client feedback, for example letting the standard PSS/E commands move the voltage setpoint.

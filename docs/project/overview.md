@@ -28,6 +28,7 @@ The name card is part of the website build. The CV is built separately but is pu
 ## Status (2026-10-14)
 
 - Website v5 is live: 8 anonymised client case studies, theme filters, design revision R1 to R17. Audit 19/20, critique 25/32 ([v5 plan](../website/07-v5-plan.md) §2.4).
+- Website v6 (readers first: plain summaries, evidence-based skills, new design) was built on 2026-12-26; questions still open for Devin are in the plan ([v6 plan](../website/09-readers-first-plan.md)).
 - CV: Power System Engineer entry in STAR form, no locations, two pages.
 - Name card: live since [PR 8](https://github.com/dvnezkl/Personal-Profile-Portfolio/pull/8).
 - Not yet done: the private name scan on `main` (Devin's PC only, see [publishing rules](publishing-rules.md)).
