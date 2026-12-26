@@ -5,11 +5,11 @@ kind: professional
 order: 6
 context: Client projects, controller models for grid studies
 start: "2026"
-blurb: Grid models of the controller that makes a solar plant act as one power station, ported to the simulation tool grid operators use.
+blurb: "Models of the controller that makes a whole solar plant act as one power station, built for the software grid operators use."
 role: Developed the PSS/E RMS models (user-defined) and ran the basic functional tests for the user guide.
-problem: A power plant controller (PPC) sits at the point of connection (PoC) of a solar plant. It measures power, voltage and frequency there and sends setpoints to the inverters, so the whole plant meets the grid code. The controller manufacturer supplied detailed PSCAD models, but transmission system operators study the grid in PSS/E and need the same controller there.
-approach: Two projects on the same controller. First we ported it function by function from PSCAD into a PSS/E user-defined model for a PV plant with six inverter units. Later we compared a newer PSCAD release with the old one module by module and updated the model for a second plant.
-result: A PSS/E model that behaves like the PSCAD original in PSS/E 35 and 36, validated in 16 tests from the operator's list and documented in a 58-page user guide. The update lets the plant import power and drops a closed-source inverter model.
+problem: "The controller measures power, voltage and frequency where the plant meets the grid and tells every inverter what to do. Its manufacturer had a detailed model, but in different software from the one grid operators use."
+approach: "We rebuilt the controller function by function for one plant. Later we compared a newer release of the manufacturer's model with the old one and updated ours for a second plant."
+result: "The model behaves like the original in 16 tests from the operator's list and comes with a 58-page user guide. The update lets the plant import power as well as export it."
 stack: [PSS/E, PSCAD, Fortran, Python]
 facts:
   - { label: Plants, value: "Two PV plants of about 20 and 25 MVA" }
@@ -26,14 +26,18 @@ figures:
     caption: The aggregated test network used for the release update.
 ---
 
-## What we did
+### Challenge
 
-1. **Port to PSS/E.** We rebuilt the controller from the manufacturer's PSCAD model as a user-defined Fortran model compiled to one DLL. It covers active power setpoints and ramp limits, frequency response (FSM, LFSM-O and LFSM-U), synthetic inertia and frequency restoration reserve, reactive power, power factor, Q(V), Q(P) and voltage control, power oscillation damping (POD) and fault ride-through.
+A power plant controller (PPC) sits at the point of connection (PoC) and sends setpoints to the inverters, so the whole plant meets the grid code. The manufacturer supplied PSCAD models, while transmission system operators study the grid in PSS/E.
+
+### Method
+
+1. **Port to PSS/E.** We rebuilt the controller as a user-defined Fortran model compiled to one DLL. It covers active power setpoints and ramp limits, frequency response (FSM, LFSM-O and LFSM-U), synthetic inertia and frequency restoration reserve, reactive power, power factor, Q(V), Q(P) and voltage control, power oscillation damping (POD) and fault ride-through.
 2. **Test networks.** A detailed case with six PV units and their transformers, and an aggregated case with an adjustable grid source, where the short-circuit ratio (SCR) and X/R ratio set the grid strength.
-3. **Release update.** A script parsed both PSCAD releases and compared them module by module. We applied the four changes to the Fortran model and recorded each against the PSCAD source. The main change lets the plant import power as well as export it.
+3. **Release update.** A script parsed both PSCAD releases and compared them module by module. We applied the four changes to the Fortran model and recorded each against the PSCAD source.
 4. **Generic inverters.** The old test setup used an inverter DLL without source code. We replaced it with standard, documented generic converter models.
 
-## How we checked it
+### Validation
 
-- We ran the 16 validation tests in PSS/E 35 and 36. Both versions give the same plant response; only the measured frequency differs a little, because the two releases use different default frequency filters.
+- The 16 tests ran in PSS/E 35 and 36. Both versions give the same plant response. The measured frequency differs a little, because the two releases use different default frequency filters.
 - Python scripts run every control function and fault case, and step-by-step scripts let anyone repeat a test in the PSS/E interface. The manual runs match the automated runs exactly.

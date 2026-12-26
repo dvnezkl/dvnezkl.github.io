@@ -1,100 +1,79 @@
 ---
 import Base from "../../layouts/Base.astro";
 import PageHead from "../../components/PageHead.astro";
+import SectionHead from "../../components/SectionHead.astro";
 import ProjectCard from "../../components/ProjectCard.astro";
-import { getProjects, CATEGORY_LABEL, THEMES, TONE } from "../../lib/content";
+import { getProjects, CATEGORY_LABEL, THEMES } from "../../lib/content";
 
 const projects = await getProjects();
 const keysOf = (p: (typeof projects)[number]) => [p.data.category, ...p.data.also];
-const cats = THEMES.map((k) => ({ key: k, label: CATEGORY_LABEL[k], tone: TONE[k], n: projects.filter((p) => keysOf(p).includes(k)).length }));
+const cats = THEMES.map((k) => ({ key: k, label: CATEGORY_LABEL[k], n: projects.filter((p) => keysOf(p).includes(k)).length })).filter((c) => c.n > 0);
 const groups = [
-  { id: "client-work", title: "Client work", note: "Power system models and studies delivered for utilities, plant owners and manufacturers.", items: projects.filter((p) => p.data.kind === "professional") },
-  { id: "academic", title: "Academic and personal", note: "Thesis, capstone and lab projects from Universitas Indonesia.", items: projects.filter((p) => p.data.kind === "academic") },
+  { id: "client-work", title: "Client work", note: "Models and studies delivered for utilities, plant owners and manufacturers. Client names stay confidential.", items: projects.filter((p) => p.data.kind === "professional") },
+  { id: "academic", title: "Student projects", note: "Thesis, capstone and laboratory work at Universitas Indonesia.", items: projects.filter((p) => p.data.kind === "academic") },
 ].filter((g) => g.items.length > 0);
 ---
 
-<Base title="Projects" description="Projects by Devin Ezekiel Purba: power plant controllers, generator and synchronous condenser models, grid compliance studies and an AI fault locator, plus multi-agent reinforcement learning, IoT and computer-vision projects.">
-  <PageHead title="Projects" intro="Client studies in power systems, and the AI and IoT projects that led to them. Open one for the problem, approach, result and figures." art="circuit" />
+<Base title="Projects" description="Client studies in power system modelling, plant control and grid connection, and student projects in AI and connected devices, by Devin Ezekiel Purba.">
+  <PageHead title="Projects" intro="Studies of how power plants, data centers and power lines behave on the grid, and student projects in AI. Each page starts with a summary and ends with the technical detail." />
 
-  <section class="wrap" data-filterable>
+  <div class="wrap" data-filterable>
     <div class="bar">
-      <div class="chips" role="group" aria-label="Filter projects by theme">
-        <button class="chip" type="button" data-filter="all" aria-pressed="true">All{" "}<span class="count">{projects.length}</span></button>
+      <ul class="chips" aria-label="Filter projects by field">
+        <li>
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">
+            All <span class="count">{projects.length}</span>
+          </button>
+        </li>
         {
           cats.map((c) => (
-            <button class:list={["chip", c.tone]} type="button" data-filter={c.key} aria-pressed="false">
-              <i class="dot" aria-hidden="true" />
-              {c.label}{" "}<span class="count">{c.n}</span>
-            </button>
+            <li>
+              <button class="chip" type="button" data-filter={c.key} aria-pressed="false">
+                {c.label} <span class="count">{c.n}</span>
+              </button>
+            </li>
           ))
         }
-      </div>
-      <p class="label" aria-live="polite" data-shown>Showing {projects.length} of {projects.length}</p>
+      </ul>
+      <p class="visually-hidden" aria-live="polite" data-shown>Showing {projects.length} of {projects.length}</p>
     </div>
 
     {
       groups.map((g) => (
-        <section class="group" aria-labelledby={`h-${g.id}`}>
-          <h2 id={`h-${g.id}`}>{g.title}</h2>
-          <p class="note">{g.note}</p>
-          <ul class="grid">
+        <section class="group" aria-labelledby={g.id}>
+          <SectionHead title={g.title} id={g.id} note={g.note} />
+          <ul class="rows">
             {g.items.map((p) => (
-              <li data-kind={keysOf(p).join(" ")} class={TONE[p.data.category]}>
-                <ProjectCard entry={p} />
+              <li data-kind={keysOf(p).join(" ")}>
+                <ProjectCard entry={p} tools />
               </li>
             ))}
           </ul>
         </section>
       ))
     }
-  </section>
+  </div>
 </Base>
 
 <style>
-  .bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px 20px;
-    margin-bottom: 28px;
+  .group {
+    margin-top: clamp(32px, 5vw, 56px);
   }
-  .bar .label {
-    margin: 0;
+  /* A group with no match for the current filter disappears, heading included. */
+  .group:not(:has([data-kind]:not([hidden]))) {
+    display: none;
   }
-  .dot {
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    margin-right: 8px;
-    border-radius: 50%;
-    background: var(--c);
-  }
-  .grid {
+  .rows {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
-    gap: 20px;
   }
-  .grid li[hidden] {
-    display: none;
+  .rows > li {
+    padding-block: 26px;
+    border-top: 1px solid var(--line);
   }
-  .group + .group {
-    margin-top: clamp(40px, 6vw, 64px);
-  }
-  .group h2 {
-    font-size: var(--step-2);
-    margin: 0 0 4px;
-  }
-  .group .note {
-    margin: 0 0 20px;
-    color: var(--ink-2);
-  }
-  /* A filter can empty a group; hide its heading too. */
-  .group:not(:has(li:not([hidden]))) {
-    display: none;
+  .rows > li:first-child {
+    border-top-color: var(--ink);
   }
 </style>
 

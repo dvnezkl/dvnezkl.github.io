@@ -13,7 +13,7 @@ covers: [website/astro.config.mjs, website/package.json, cv/main.tex, .github/wo
 |---|---|---|
 | `website/` | Astro 7 site, also the name card | Node 22.12+ (CI uses 24). Own `README.md` for running and editing |
 | `website/src/data/*.yaml` | Profile, experience, education, skills, certificates | Validated by `src/content.config.ts` |
-| `website/src/content/projects/*.md` | One file per project; the file name is the URL slug | Front matter is the datasheet, the body is Markdown |
+| `website/src/content/projects/*.md` | One file per project; the file name is the URL slug | Front matter is the summary and key facts, the body is the technical detail |
 | `website/src/assets/` | Photos and project figures (PNG) | Resized to AVIF/WebP at build time |
 | `website/scripts/` | Figure guard, screenshots, measurements, OG image | Run with `node scripts/<name>.mjs` from `website/` |
 | `website/tests/site.spec.ts` | Playwright tests, desktop and phone | Against the built site (`astro preview`) |
@@ -32,7 +32,7 @@ Drawn as a single-line diagram, the drawing Devin works with every day: content 
 
 Two facts matter most:
 
-1. **Website, card and vCard share one source.** `profile.yaml` feeds the home hero, the About page, the footer, the name card, the print card, the vCard and the command palette. Change it once.
+1. **Website, card and vCard share one source.** `profile.yaml` feeds the home hero, the About page, the footer, the name card, the print card, and the vCard. Change it once.
 2. **The CV does not read the YAML.** It repeats many of the same facts in LaTeX. They must be kept in sync by hand: see [sources-of-truth.md](sources-of-truth.md).
 
 ## Build and deploy

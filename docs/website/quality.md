@@ -39,24 +39,25 @@ Two projects: `desktop` (1280 × 900) and `mobile` (Pixel 7). CI retries once.
 |---|---|
 | Content is in the HTML before JavaScript | H1 name; "Power System Engineer" on Experience (update when the job title changes); Open Graph image |
 | Home shows selected work, figures load | Featured cards and figure loading |
-| Case studies state the author's own part | "My part" when `role` is set |
-| Command palette (keyboard, desktop only) and search button | Ctrl K, navigation; the search button's name contains the visible "Ctrl K" (WCAG 2.5.3) |
+| Case studies state the author's own part once | "My part" when `role` is set |
+| Project summaries use plain words | No glossary acronym and no software name in the title sentence, the need, the work or the result, on all 11 pages (2026-12-26) |
+| Every skill points to work that exists | Each "used" link on Skills opens, and its anchor is on the page (2026-12-26) |
 | Theme choice survives navigation | `localStorage` theme across `ClientRouter` swaps |
-| Experience filters and career chart | Chips, Gantt bar opens the entry, and Enter on a bar moves focus to that entry |
+| Experience shows every role without a click | 7 records, no collapsed parts, `#teep-ntust` lands on its role |
 | Project theme filters | Client and academic work together, counts |
 | Closed phone menu does not block taps (phone only) | `pointer-events` fix from v5 step 10 |
-| No accessibility violations in open states | axe, light and dark, with the command palette open, the phone menu open (phone only), a project filter on, every role open plus a filter, and the name card QR open. The first-load scan never sees these states; one serious violation hid there (2026-11-02) |
-| Forced colours keep the chart and the pressed filter visible | Windows High Contrast emulation: Gantt bars differ from the chart background, dimmed bars keep an edge, the pressed chip differs from the others (2026-11-02) |
-| Filter chips read as label and count | The name is "Internship 2", not "Internship2" |
-| The phone menu comes next in the Tab order (phone only) | Tab after opening reaches the first menu link; Tab past the last link closes the menu and lands on Search (WCAG 2.4.3, 2.4.11) |
+| No accessibility violations in open states | axe, light and dark, with the phone menu open (phone only, header scanned), a project filter on and the name card QR open. The first-load scan never sees these states; one serious violation hid there (2026-11-02) |
+| Forced colours keep the pressed filter visible | Windows High Contrast emulation: the pressed chip differs from the others (2026-11-02) |
+| Filter chips read as label and count | The name is "AI 3", not "AI3" |
+| The phone menu comes next in the Tab order (phone only) | Tab after opening reaches the first menu link; Tab past the last link closes the menu and lands on the CV link (WCAG 2.4.3, 2.4.11) |
 | Project cards are headed links with short names | Each card has one `h3 a`, name 80 characters or less, on Home and Projects |
-| Motion that starts by itself stops within five seconds | With motion allowed, no running clock-driven animation lasts over 5 s (WCAG 2.2.2). Scroll-driven reveals and hover-only art are excluded |
+| Motion that starts by itself stops within five seconds | With motion allowed, no running clock-driven animation lasts over 5 s (WCAG 2.2.2).  |
 | `robots.txt` names the sitemap | 200 and a `Sitemap:` line |
 | Lead figures show the whole image | R16 |
-| The datasheet never covers the figures or the story (desktop) | Scrolls a project page at 1280 × 900 and 1920 × 1200 and fails on any overlap of the datasheet with other content (bug found 2026-10-14) |
+| Key facts never cover the summary or the figures (desktop) | No overlap at 1000, 1280 and 1920 px wide |
 | Pages fit a 320 px phone (phone only) | No sideways scroll on Home, Experience, a project page and the name card at 320 px; compares with 320, because a phone browser widens its layout viewport to fit wide content (bug found 2026-10-14) |
 | Zoomed card covers stay sharp (desktop) | Each cropped card cover loads a file at least as wide as it is drawn after `cover` and zoom (blur found 2026-10-14) |
-| Acronyms expanded once, at first use | R13 |
+| Acronyms expanded once, at first use | R13; whole acronyms only ("LVRT" was explained as "LV" until 2026-12-26) |
 | Home features four client case studies | `featured` and `order` |
 | Instrument trips, reports a nadir, settles | Demo behaviour; reduced-motion variant |
 | Contact card is a valid vCard | `/devin-ezekiel-purba.vcf` fields |
@@ -65,7 +66,7 @@ Two projects: `desktop` (1280 × 900) and `mobile` (Pixel 7). CI retries once.
 | Unknown pages show the 404 page | No `canonical` link on it (it pointed at `/404/`, an address that does not exist) |
 | Name card links and scannable QR | Contact links, WhatsApp URL, QR dialog, SVG download |
 
-Last result (2026-11-04, cloud session): 159 passed, 9 skipped. The skips are the device-specific tests on the other project, plus the CV PDF test on both projects, because only `main` builds compile the CV. With the CV in the build, expect 161 passed, 7 skipped.
+Last result (2026-12-26, Windows PC): 156 passed, 8 skipped. The skips are the device-specific tests on the other project, plus the CV PDF test on both projects, because only `main` builds compile the CV. With the CV in the build, expect 158 passed, 6 skipped. Faster on a PC with many cores: run `--shard=1/4` to `--shard=4/4` side by side (about 20 s).
 
 ## Scripts (`website/scripts/`)
 
@@ -83,16 +84,16 @@ Pages for `shots.mjs` and `measure.mjs` are comma-separated paths; use `home` fo
 
 | Check | Target | Last measured |
 |---|---|---|
-| Text under 12 px | 0 | 0 on every page (2026-11-04) |
-| Targets under 24 × 24 px | 0 | 0 (2026-11-04) |
+| Text under 12 px | 0 | 0 on every page (2026-12-26) |
+| Targets under 24 × 24 px | 0 | 0 (2026-12-26) |
 | Phone touch targets | 44 × 44 px with 8 px gaps | met |
-| Em dashes on the site | 0 | 0 (2026-11-04) |
+| Em dashes on the site | 0 | 0 (2026-12-26) |
 | JavaScript per page | ≤ 40 KB gzip | 11 to 14 KB as transferred, shared router included (Lighthouse, 2026-11-02) |
-| Accessibility bar | WCAG 2.2 AA | met in Chromium, light and dark, 20 pages and 5 open states (2026-11-04); real screen readers and real Windows High Contrast not yet checked |
-| Text contrast | 4.5:1 (3:1 for large text) | lowest rendered pair 4.97:1 (`--sun-ink` on `--paper`), see [design system](design-system.md#contrast-matrix) |
-| Graphics that carry meaning | 3:1 (WCAG 1.4.11) | Gantt bar edges 4.26:1 or more |
-| Lighthouse lab, mobile, median of 3 | LCP ≤ 2.5 s, CLS ≤ 0.1 | Home 0.90 s, Projects 1.80 s, Experience 0.91 s, a project page 1.58 s; CLS 0; TBT 0 ms; fonts 29 KB (2026-11-04, Lighthouse 13.6, local preview, simulated throttling, not field data) |
-| impeccable audit / critique | ≥ 18/20, ≥ 26/32 | 19/20, 25/32 (2026-10-14) |
+| Accessibility bar | WCAG 2.2 AA | met in Chromium, light and dark, 10 pages and 3 open states (2026-12-26); real screen readers and real Windows High Contrast not yet checked |
+| Text contrast | 4.5:1 (3:1 for large text) | lowest pair 5.56:1 (`--signal` on `--panel`), see [design system](design-system.md#contrast-matrix) |
+| Graphics that carry meaning | 3:1 (WCAG 1.4.11) | None depends on colour alone |
+| Lighthouse lab, mobile, median of 3 | LCP ≤ 2.5 s, CLS ≤ 0.1 | Home 0.90 s, Projects 1.80 s, Experience 0.91 s, a project page 1.58 s; CLS 0; TBT 0 ms; fonts 29 KB (v5, 2026-11-04, Lighthouse 13.6; not re-run on v6, local preview, simulated throttling, not field data) |
+| impeccable audit / critique | ≥ 18/20, ≥ 26/32 | 19/20, 25/32 (2026-10-14, v5; not re-run on v6) |
 
 ## CI
 

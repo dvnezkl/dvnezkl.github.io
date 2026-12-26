@@ -1,5 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { GLOSSARY } from "../src/lib/glossary";
 
 const pages = ["", "experience/", "education/", "projects/", "projects/sonodirect/", "projects/tw-fault-locator/", "skills/", "about/", "namecard/", "namecard/print/"];
 
@@ -7,20 +8,14 @@ const pages = ["", "experience/", "education/", "projects/", "projects/sonodirec
 // symbols, one-character text). Each kind below was resolved by sampling the rendered pixels in both themes
 // (accessibility audit, 2026-11-02). A node outside this list fails the test until someone measures it and adds it.
 const CONTRAST_REVIEWED: { within: string; why: string }[] = [
-  { within: ".schematic", why: "text inside the decorative ornament (aria-hidden): incidental, exempt from WCAG 1.4.3" },
-  { within: ".page-head, .hero, .project > .head", why: "text over the 7% drafting grid: 4.97:1 or more (caveat in --sun-ink), the rest 6.2:1 or more" },
-  { within: ".card", why: "card text next to the cover image: 5.43:1 or more" },
-  { within: "[aria-hidden='true']", why: "arrows and chart axis labels: 6.0:1 or more" },
-  { within: "[data-shown]", why: "'Showing n of m' on the page background: 6.64:1 or more" },
-  { within: ".photo .tag-label", why: "label on its dark plate over the photo: 11.6:1" },
-  { within: ".site-header", why: "header text on its 82% paper backdrop: 4.54:1 or more over the darkest content" },
-  { within: ".scale", why: "Skills legend text beside the pips: 6.64:1 or more" },
-  { within: ".cmdk .kbd", why: "key caps in the palette footer: 7.1:1 or more" },
-  { within: ".project .spec", why: "datasheet label on the panel beside the lead figure: 7.13:1 or more" },
+  { within: ".card .text", why: "the title link's transparent overlay covers the text; the pixels behind it are the plain page colour in both themes, 6.7:1 or more (2026-12-26)" },
+  { within: "[data-shown]", why: "visually hidden 'Showing n of m' for screen readers" },
 ];
 
-async function axeFindings(page: Page, impacts = ["minor", "moderate", "serious", "critical"]) {
-  const results = await new AxeBuilder({ page }).analyze();
+async function axeFindings(page: Page, within?: string) {
+  const impacts = ["minor", "moderate", "serious", "critical"];
+  const axe = new AxeBuilder({ page });
+  const results = await (within ? axe.include(within) : axe).analyze();
   const violations = results.violations.filter((v) => impacts.includes(v.impact ?? "")).map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`);
   const unreviewed: string[] = [];
   for (const n of results.incomplete.find((r) => r.id === "color-contrast")?.nodes ?? []) {
@@ -93,18 +88,10 @@ for (const path of pages) {
 }
 
 // States a first-load scan never sees (the scan above only checks pages as they load).
-const openStates: { name: string; path: string; phone?: boolean; open: (page: Page) => Promise<unknown> }[] = [
-  { name: "command palette open", path: "", open: (page) => page.locator("header [data-cmdk-open]").click() },
-  { name: "phone menu open", path: "skills/", phone: true, open: (page) => page.locator("[data-menu-toggle]").click() },
+const openStates: { name: string; path: string; phone?: boolean; within?: string; open: (page: Page) => Promise<unknown> }[] = [
+  // The page behind the open menu is half covered; the scans above check it uncovered.
+  { name: "phone menu open", path: "skills/", phone: true, within: ".site-header", open: (page) => page.locator("[data-menu-toggle]").click() },
   { name: "project filter applied", path: "projects/", open: (page) => page.locator('[data-filter="ai"]').click() },
-  {
-    name: "every role open and a filter applied",
-    path: "experience/",
-    open: async (page) => {
-      await page.locator("details:not([open]) > summary").evaluateAll((s) => s.forEach((el) => (el.parentElement as HTMLDetailsElement).open = true));
-      await page.locator('[data-filter="internship"]').click();
-    },
-  },
   { name: "name card QR open", path: "namecard/", open: (page) => page.getByRole("button", { name: "Show QR" }).click() },
 ];
 for (const state of openStates) {
@@ -115,38 +102,27 @@ for (const state of openStates) {
       await page.goto(state.path);
       await state.open(page);
       await page.waitForTimeout(450); // let open and filter transitions finish
-      const { violations, unreviewed } = await axeFindings(page);
+      const { violations, unreviewed } = await axeFindings(page, state.within);
       expect(violations, scheme).toEqual([]);
       expect(unreviewed, scheme).toEqual([]);
     }
   });
 }
 
-test("forced colours keep the career chart and the pressed filter visible", async ({ page }) => {
-  // Windows High Contrast paints author backgrounds as Canvas; the bars and the pressed state were lost (2026-11-02).
+test("forced colours keep the pressed filter visible", async ({ page }) => {
+  // Windows High Contrast paints author backgrounds as Canvas; the pressed state was lost (2026-11-02).
   await page.emulateMedia({ forcedColors: "active" });
-  await page.goto("experience/");
-  await page.locator('[data-filter="internship"]').click();
+  await page.goto("projects/");
+  await page.locator('[data-filter="ai"]').click();
   await page.waitForTimeout(350);
-  const v = await page.evaluate(() => {
-    const css = (sel: string) => getComputedStyle(document.querySelector(sel)!);
-    return {
-      chart: css(".gantt").backgroundColor,
-      bar: css(".gantt .bar:not([data-dim])").backgroundColor,
-      dimEdge: parseFloat(css(".gantt .bar[data-dim]").borderTopWidth),
-      pressed: css('.chip[aria-pressed="true"]').backgroundColor,
-      unpressed: css('.chip[aria-pressed="false"]').backgroundColor,
-    };
-  });
-  expect(v.bar).not.toBe(v.chart);
-  expect(v.dimEdge).toBeGreaterThan(0);
-  expect(v.pressed).not.toBe(v.unpressed);
+  const [pressed, unpressed] = await page.evaluate(() => ["true", "false"].map((v) => getComputedStyle(document.querySelector(`.chip[aria-pressed="${v}"]`)!).backgroundColor));
+  expect(pressed).not.toBe(unpressed);
 });
 
 test("filter chips read as label and count", async ({ page }) => {
-  await page.goto("experience/");
-  // The count used to join the label in the spoken name ("Internship2").
-  await expect(page.getByRole("button", { name: "Internship 2", exact: true })).toHaveCount(1);
+  await page.goto("projects/");
+  // The count used to join the label in the spoken name ("AI3").
+  await expect(page.getByRole("button", { name: "AI 3", exact: true })).toHaveCount(1);
 });
 
 test("the phone menu comes next in the Tab order and closes when focus moves on", async ({ page }, info) => {
@@ -162,7 +138,7 @@ test("the phone menu comes next in the Tab order and closes when focus moves on"
   for (let i = 1; i < links; i++) await page.keyboard.press("Tab");
   await page.keyboard.press("Tab");
   await expect(button).toHaveAttribute("aria-expanded", "false");
-  await expect(page.locator("header [data-cmdk-open]")).toBeFocused();
+  await expect(page.locator("header .cv")).toBeFocused();
 });
 
 test("project cards are headed links with short names", async ({ page }) => {
@@ -225,33 +201,40 @@ test("home shows selected work and project figures load", async ({ page }) => {
   }
 });
 
-test("case studies state the author's own part when it is known", async ({ page }) => {
+test("case studies state the author's own part once, when it is known", async ({ page }) => {
   await page.goto("projects/tw-fault-locator/");
-  await expect(page.locator(".head .role")).toContainText("My part:");
-  await expect(page.locator(".spec dt", { hasText: "My part" })).toHaveCount(1);
+  await expect(page.locator("dt", { hasText: "My part" })).toHaveCount(1);
   await page.goto("projects/sonodirect/");
-  await expect(page.locator(".head .role")).toHaveCount(0);
+  await expect(page.locator("dt", { hasText: "My part" })).toHaveCount(0);
 });
 
-test("command palette opens with the keyboard and navigates", async ({ page, isMobile }) => {
-  test.skip(isMobile, "keyboard shortcut is a desktop feature");
-  await page.goto("");
-  await page.keyboard.press("Control+k");
-  await expect(page.locator("[data-cmdk]")).toHaveAttribute("open", "");
-  await page.keyboard.type("sono");
-  await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/projects\/sonodirect\/$/);
-  await expect(page.locator("h1")).toHaveText("SonoDirect");
+test("project summaries use plain words, for readers outside the field", async ({ request }) => {
+  // The sentence under the title and the need, work and result carry no acronym from the glossary and no engineering
+  // software name; those belong in "Technical detail" (docs/website/content-model.md).
+  const list = await (await request.get("projects/")).text();
+  const slugs = [...new Set([...list.matchAll(/projects\/([a-z0-9-]+)\//g)].map((m) => m[1]))];
+  expect(slugs.length).toBeGreaterThanOrEqual(11);
+  const jargon = new RegExp(`\\b(${Object.keys(GLOSSARY).join("|")}|PSS/E|PSCAD|EMTDC|MATLAB|Simulink|PowerFactory|Fortran|TensorFlow)\\b`);
+  for (const slug of slugs) {
+    const html = await (await request.get(`projects/${slug}/`)).text();
+    const blurb = html.match(/<p class="blurb"[^>]*>(.*?)<\/p>/s)?.[1] ?? "";
+    const brief = html.match(/<h2 id="h-brief"[^>]*>.*?<\/dl>/s)?.[0].split("My part")[0] ?? "";
+    expect(brief, slug).toContain("The result");
+    const plain = `${blurb} ${brief}`.replace(/<[^>]+>/g, " ");
+    expect(plain.match(jargon)?.[0], slug).toBeUndefined();
+  }
 });
 
-test("search button opens the palette", async ({ page, isMobile }) => {
-  await page.goto("");
-  // The name contains the visible "Ctrl K" (WCAG 2.5.3 Label in Name); phones hide the key hint.
-  const name = isMobile ? "Search and quick actions" : "Search and quick actions Ctrl K";
-  await expect(page.getByRole("button", { name, exact: true })).toHaveCount(1);
-  await page.locator("header [data-cmdk-open]").click();
-  await expect(page.locator("[data-cmdk]")).toHaveAttribute("open", "");
-  await expect(page.locator("[data-cmdk-list] [role=option]").first()).toBeVisible();
+test("every skill points to work that exists", async ({ page, request }) => {
+  await page.goto("skills/");
+  const hrefs = await page.locator(".used a").evaluateAll((as) => [...new Set(as.map((a) => (a as HTMLAnchorElement).href))]);
+  expect(hrefs.length).toBeGreaterThan(10);
+  for (const href of hrefs) {
+    const { origin, pathname, hash } = new URL(href);
+    const res = await request.get(origin + pathname);
+    expect(res.status(), href).toBe(200);
+    if (hash) expect(await res.text(), href).toContain(`id="${hash.slice(1)}"`);
+  }
 });
 
 test("theme choice survives navigation", async ({ page }) => {
@@ -264,17 +247,13 @@ test("theme choice survives navigation", async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe(after);
 });
 
-test("experience filters and the career chart work", async ({ page }) => {
+test("experience shows every role without a click", async ({ page }) => {
   await page.goto("experience/");
-  await page.locator('[data-filter="internship"]').click();
-  await expect(page.locator("[data-shown]")).toHaveText("Showing 2 of 7");
-  await page.locator('[data-filter="all"]').click();
-  await page.locator('.bar[data-target="teep-ntust"]').click();
-  await expect(page.locator("#teep-ntust details")).toHaveAttribute("open", "");
-  // Focus lands on the opened role, not on the page body (2026-11-02).
-  await page.locator('.bar[data-target="teep-ntust"]').focus();
-  await page.keyboard.press("Enter");
-  await expect(page.locator("#teep-ntust summary")).toBeFocused();
+  await expect(page.locator(".records > li")).toHaveCount(7);
+  await expect(page.locator("details")).toHaveCount(0);
+  // Skills and Education link to single roles.
+  await page.goto("experience/#teep-ntust");
+  await expect(page.locator("#teep-ntust .title")).toBeInViewport();
 });
 
 test("project theme filters show client and academic work together", async ({ page }) => {
@@ -295,28 +274,19 @@ test("the closed phone menu does not block taps on the page", async ({ page }, i
   expect(hit).toBe(true);
 });
 
-test("the datasheet never covers the figures or the story", async ({ page }, info) => {
-  test.skip(info.project.name !== "desktop", "the datasheet sits beside the story only on wide screens");
-  // 1280 × 900: the datasheet scrolls with the page; 1920 × 1200: it is sticky while the story is read.
-  for (const size of [{ width: 1280, height: 900 }, { width: 1920, height: 1200 }]) {
+test("the key facts never cover the summary or the figures", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "the key facts sit beside the summary only on wide screens");
+  for (const size of [{ width: 1000, height: 900 }, { width: 1280, height: 900 }, { width: 1920, height: 1200 }]) {
     await page.setViewportSize(size);
     await page.goto("projects/pumped-storage-dfim-model/");
-    const worst = await page.evaluate(async () => {
-      const spec = document.querySelector(".spec")!;
-      const others = [...document.querySelectorAll(".lead, .story section, .prose > *, .figs h2, .figs figure, .pager a")];
-      let max = 0;
-      for (let y = 0; y < document.documentElement.scrollHeight; y += 150) {
-        window.scrollTo(0, y);
-        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-        const s = spec.getBoundingClientRect();
-        for (const o of others) {
+    const worst = await page.evaluate(() => {
+      const s = document.querySelector(".facts")!.getBoundingClientRect();
+      return Math.max(
+        ...[...document.querySelectorAll(".brief, .lead, .detail, .figs, .pager")].map((o) => {
           const r = o.getBoundingClientRect();
-          const w = Math.min(s.right, r.right) - Math.max(s.left, r.left);
-          const h = Math.min(s.bottom, r.bottom) - Math.max(s.top, r.top);
-          if (w > 0 && h > 0) max = Math.max(max, w * h);
-        }
-      }
-      return max;
+          return Math.max(0, Math.min(s.right, r.right) - Math.max(s.left, r.left)) * Math.max(0, Math.min(s.bottom, r.bottom) - Math.max(s.top, r.top));
+        }),
+      );
     });
     expect(worst, `overlap at ${size.width} × ${size.height}`).toBe(0);
   }
@@ -360,6 +330,11 @@ test("acronyms are expanded once, at first use", async ({ page }) => {
   await expect(page.locator('abbr:text-is("DFIM")')).toHaveAttribute("title", "doubly fed induction machine");
   expect(await page.locator("main").innerText()).toContain("PSS/E");
   await expect(page.locator('abbr:text-is("PSS")')).toHaveCount(0);
+  // Whole acronyms only: "LVRT" used to match "LV", and plurals keep their expansion.
+  await page.goto("projects/biogas-chp-plant-controller/");
+  await expect(page.locator('abbr:text-is("LVRT")')).toHaveAttribute("title", "low-voltage ride-through");
+  await page.goto("projects/datacenter-grid-compliance/");
+  await expect(page.locator('abbr:text-is("PSU")')).toHaveCount(1);
 });
 
 test("home features four client case studies", async ({ page }) => {
@@ -383,7 +358,7 @@ test("reduced motion: instrument is static and still answers a trip", async ({ b
   const context = await browser.newContext({ reducedMotion: "reduce" });
   const page = await context.newPage();
   await page.goto("");
-  await expect(page.locator("[data-status]")).toHaveText("■ STATIC");
+  await expect(page.locator("[data-status]")).toHaveText("Still image");
   await expect(page.locator("[data-run]")).toBeHidden();
   await page.locator("[data-trip]").click();
   await expect(page.locator("[data-nadir]")).toHaveText(/^49\.\d\d$/);
@@ -454,7 +429,7 @@ test("old project-site and /card/ links forward to the new pages", async ({ page
 test("unknown pages show the 404 page", async ({ page }) => {
   const res = await page.goto("no-such-page/");
   expect(res?.status()).toBe(404);
-  await expect(page.locator("h1")).toHaveText("This page isn't connected.");
+  await expect(page.locator("h1")).toHaveText("Page not found");
   // A canonical here pointed at /404/, an address that does not exist.
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
 });

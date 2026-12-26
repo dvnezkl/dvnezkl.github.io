@@ -1,7 +1,6 @@
-// Behaviour shared by every page: theme toggle, mobile menu, header state,
-// the Jakarta clock and toast messages. Runs on each `astro:page-load`.
+// Behaviour shared by every page: theme toggle, mobile menu, header state
+// and toast messages. Runs on each `astro:page-load`.
 
-let clockTimer: number | undefined;
 let pageListeners: AbortController | undefined;
 
 export function toast(message: string) {
@@ -28,19 +27,6 @@ export function toggleTheme() {
 function updateThemeLabel() {
   const dark = document.documentElement.dataset.theme === "dark";
   document.querySelectorAll("[data-theme-toggle]").forEach((b) => b.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme"));
-}
-
-function startClock() {
-  window.clearInterval(clockTimer);
-  const els = document.querySelectorAll<HTMLTimeElement>("[data-clock]");
-  if (!els.length) return;
-  const tick = () =>
-    els.forEach((el) => {
-      const tz = el.dataset.tz || "Asia/Jakarta";
-      el.textContent = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: tz }).format(new Date());
-    });
-  tick();
-  clockTimer = window.setInterval(tick, 15_000);
 }
 
 export function initShell() {
@@ -90,10 +76,4 @@ export function initShell() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true, signal });
   }
-
-  // Keyboard hint matches the platform
-  const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
-  document.querySelectorAll("[data-kbd]").forEach((k) => (k.textContent = mac ? "⌘ K" : "Ctrl K"));
-
-  startClock();
 }

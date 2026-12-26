@@ -22,7 +22,7 @@ cd website
 npm run check                 # astro check (types, content schemas) + figure metadata guard
 npm run build                 # 21 pages expected today
 npx astro preview --port 4321 &   # tests reuse a running preview
-npm test                      # Playwright, desktop and phone (159 passed, 9 skipped today; 161/7 when the build has the CV)
+npm test                      # Playwright, desktop and phone (156 passed, 8 skipped today; 158/6 when the build has the CV)
 node scripts/shots.mjs <scratch>/shots "home,projects/,projects/<slug>/"   # desktop light/dark + phone
 node scripts/measure.mjs      # no text < 12 px, no target < 24 px, uppercase labels, em dashes
 cd .. && node scripts/graph.mjs --check
@@ -62,7 +62,7 @@ Phone, email, links: `website/src/data/profile.yaml` and `cv/title.tex` (and `cv
 
 ## R-07 Add a certificate, skill or education entry
 
-`website/src/data/{certifications,skills,education}.yaml` and the matching `cv/{certification,skills,education}.tex`. Dates are `YYYY-MM`. Skill levels are 1 to 5.
+`website/src/data/{certifications,skills,education}.yaml` and the matching `cv/{certification,skills,education}.tex`. Dates are `YYYY-MM`. Each skill needs a `used` link to its evidence.
 
 ## R-08 Build and check the CV
 

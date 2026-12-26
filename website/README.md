@@ -22,8 +22,8 @@ All text lives in plain files. Change them and save; the build checks every fiel
 |---|---|
 | Name, headline, contact, bio, the fields in the home page status line (`focus`) | `src/data/profile.yaml` |
 | Jobs, internships, campus roles | `src/data/experience.yaml` |
-| Education timeline | `src/data/education.yaml` |
-| Skill domains and levels (1–5) | `src/data/skills.yaml` |
+| Education | `src/data/education.yaml` |
+| Skills, each with links to where it was used | `src/data/skills.yaml` |
 | Certificates | `src/data/certifications.yaml` |
 | Projects (one file each; the file name becomes the URL) | `src/content/projects/*.md` |
 | Project figures | `src/assets/projects/<project>/` (PNG; resized to AVIF/WebP automatically) |
@@ -57,7 +57,7 @@ Dates are `YYYY-MM`. Use `end: present` for something ongoing. Projects may also
    | `kind` | `professional` (client work, listed first) or `academic` |
    | `category`, `also` | Main theme chip, and any extra chips. Themes come from `src/lib/themes.ts`: `controllers` (Plant controllers), `machines` (Machine models), `grid` (Grid studies), `ai` (AI), `iot` (IoT). A new theme goes there, with its label, tone and domain |
    | `featured` | `true` puts it in "Selected work" on the home page (first four by `order`) |
-   | `role` | Your own part in one line. Shown as "My part" in the datasheet and under the blurb |
+   | `role` | Your own part in one line. Shown as "My part" under "In brief" |
    | `facts` | Short label/value pairs shown under "Key facts" |
    | `figures` | `src` (path to the image, relative to the `.md` file), `alt` (what the figure shows, for screen readers) and `caption` |
    | `coverFocus`, `coverZoom` | Optional card crop of the cover: a CSS `object-position` (for example `"20% 35%"`) and a zoom from 1 to 3. Cards only; the project page always shows the whole figure |
@@ -69,7 +69,7 @@ Dates are `YYYY-MM`. Use `end: present` for something ongoing. Projects may also
 
 ## Still to confirm
 
-- **Skill levels** in `skills.yaml` are self-assessed.
+- **Skills** have no levels; each one links to the project, role or certificate that shows it.
 - **Client project dates** show the start year only, by choice. All client work falls between 2025 and now; Devin will say if a year needs to change.
 
 ## Social preview image

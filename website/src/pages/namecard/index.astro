@@ -32,8 +32,8 @@ const links = [
       <header class="top">
         <Photo src={portrait} alt={`Portrait of ${p.name}`} widths={[160, 240]} sizes="96px" ratio="1" eager class="avatar" />
         <h1>{p.name}</h1>
-        <p class="role">{p.role} · {p.org}</p>
-        <p class="head">{p.headline}<span class="sep" aria-hidden="true"> · </span><span class="accent">{p.headlineAccent}</span></p>
+        <p class="role">{p.role}, {p.org}</p>
+        <p class="head">{p.headline}, {p.headlineAccent}</p>
       </header>
 
       <a class="btn primary save" href={url("devin-ezekiel-purba.vcf")} download><Icon name="vcard" />Save contact</a>
@@ -122,18 +122,15 @@ const links = [
     grid-template-columns: minmax(0, 1fr);
     place-items: center;
     padding: 24px 16px 40px;
-    background:
-      radial-gradient(ellipse 70% 50% at 50% 0%, var(--signal-soft), transparent 70%),
-      var(--paper);
+    background: var(--panel);
   }
   .card {
     width: min(100%, 420px);
     padding: 28px 22px 22px;
     border: 1px solid var(--line);
-    border-radius: var(--radius-l);
-    background: var(--panel);
+    border-radius: var(--radius);
+    background: var(--paper);
     box-shadow: var(--shadow);
-    animation: rise var(--t-page) var(--ease) both;
   }
   .top {
     text-align: center;
@@ -160,22 +157,6 @@ const links = [
     margin: 0;
     font-size: 0.9rem;
     font-weight: 500;
-  }
-  .head .accent {
-    color: var(--signal);
-  }
-  /* "Electrical Engineer · Control Systems" needs about 248 px on one line. On narrower cards the
-     accent takes its own line without the dot, instead of leaving "·" at a line end. */
-  .top {
-    container-type: inline-size;
-  }
-  @container (max-width: 255px) {
-    .head .sep {
-      display: none;
-    }
-    .head .accent {
-      display: block;
-    }
   }
   .save {
     width: 100%;
@@ -264,7 +245,7 @@ const links = [
     width: min(92vw, 400px);
     padding: 28px 24px 22px;
     border: 0;
-    border-radius: var(--radius-l);
+    border-radius: var(--radius);
     background: #fff;
     color: #12161c;
     text-align: center;

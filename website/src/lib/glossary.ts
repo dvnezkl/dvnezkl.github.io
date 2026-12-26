@@ -33,8 +33,9 @@ export const GLOSSARY: Record<string, string> = {
   UPS: "uninterruptible power supply",
 };
 
-// Whole words only; "PSS" inside "PSS/E" (a product name) is left alone.
-const PATTERN = new RegExp(`(?<![\w/])(${Object.keys(GLOSSARY).join("|")})(?![\w/])`, "g");
+// Whole words only, with an optional plural "s"; "PSS" inside "PSS/E" (a product name) is left alone.
+// String.raw keeps the backslash in \w: without it "LVRT" was explained as "LV".
+const PATTERN = new RegExp(String.raw`(?<![\w/])(${Object.keys(GLOSSARY).join("|")})(?=s?(?![\w/]))`, "g");
 
 /** Split text into plain strings and the first use of each glossary term not yet in `seen`. */
 export function splitAbbr(text: string, seen: Set<string>): (string | { term: string; title: string })[] {

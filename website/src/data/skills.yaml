@@ -1,45 +1,113 @@
-# Domains appear in "order". Self-assessed levels, 1 to 5: 1 Aware · 2 Familiar · 3 Proficient · 4 Advanced · 5 Expert.
-# PLACEHOLDER levels: confirm or adjust before publishing.
+# Skills page. Each skill says what it means in plain words ("what") and where Devin used it ("used").
+# No self-rated levels: the linked project, role or certificate is the evidence.
+# "used" links are site paths; a test checks that every one of them opens.
 - id: energy
   order: 1
-  name: Renewable energy & power systems
-  blurb: Modelling and controlling plants and grids.
-  color: sun
+  name: Power systems and renewable energy
   items:
-    - { name: "Power system dynamics (RMS/EMT)", level: 4 }
-    - { name: "Renewables, BESS & DER integration", level: 4 }
-    - { name: "Power plant control & grid codes", level: 4 }
-    - { name: "Power electronics", level: 3 }
+    - name: Power system dynamics
+      what: How a grid and its plants react in the seconds after a disturbance.
+      used:
+        - { label: Pumped storage plant, href: projects/pumped-storage-dfim-model/ }
+        - { label: Synchronous condenser, href: projects/synchronous-condenser-model/ }
+        - { label: Combined-cycle plant, href: projects/ccgt-excitation-limiters/ }
+    - name: Power plant control and grid codes
+      what: Making a plant follow the grid operator's rules.
+      used:
+        - { label: PV plant controllers, href: projects/pv-plant-controller-models/ }
+        - { label: Gas engine plant, href: projects/gas-engine-plant-model/ }
+        - { label: Biogas plant, href: projects/biogas-chp-plant-controller/ }
+    - name: Renewable energy, battery storage and distributed resources
+      what: Solar and battery units that act as one plant.
+      used:
+        - { label: Current role, href: experience/#lean-power }
+        - { label: PV plant controllers, href: projects/pv-plant-controller-models/ }
+    - name: Power electronics
+      what: Converters that connect machines and loads to the grid.
+      used:
+        - { label: Data center power supply, href: projects/datacenter-grid-compliance/ }
+        - { label: Pumped storage converter, href: projects/pumped-storage-dfim-model/ }
 
 - id: ai
   order: 2
-  name: AI & intelligent control
-  blurb: Learning systems that make decisions.
-  color: signal
+  name: AI and intelligent control
   items:
-    - { name: "Machine & deep learning", level: 4 }
-    - { name: "Reinforcement learning", level: 4 }
-    - { name: "Intelligent & optimal control", level: 3 }
-    - { name: "Digital twin", level: 3 }
+    - name: Machine learning and deep learning
+      what: Models that learn from measurements and simulations.
+      used:
+        - { label: Power line fault locator, href: projects/tw-fault-locator/ }
+        - { label: Ore smelting, href: experience/#up2m }
+        - { label: Room acoustics, href: projects/sonodirect/ }
+    - name: Reinforcement learning
+      what: Software that learns decisions by trial and error.
+      used:
+        - { label: Bachelor thesis, href: projects/marl-edge/ }
+        - { label: Certificate, href: skills/#certificates }
+    - name: Digital twins
+      what: A simulated copy of a real system, used to test ideas.
+      used:
+        - { label: Bachelor thesis, href: projects/marl-edge/ }
+    - name: Intelligent and optimal control
+      what: Control that adapts, or works towards the best outcome.
+      used:
+        - { label: Bachelor thesis, href: projects/marl-edge/ }
+        - { label: Degree, href: education/#ui-bachelor }
 
 - id: automation
   order: 3
-  name: Automation & digitalization
-  blurb: Making processes measurable and automatic.
-  color: leaf
+  name: Automation and data
   items:
-    - { name: "Control systems", level: 4 }
-    - { name: "Process automation (Python)", level: 4 }
-    - { name: "Data analysis", level: 4 }
-    - { name: "IoT & embedded (ESP32)", level: 3 }
+    - name: Control systems
+      what: Keeping a process at its target.
+      used:
+        - { label: Degree, href: education/#ui-bachelor }
+        - { label: Control laboratory, href: experience/#control-lab }
+    - name: Automation in Python
+      what: Scripts that run, check and report simulations.
+      used:
+        - { label: 163-case test bench, href: projects/synchronous-condenser-model/ }
+        - { label: Certificate, href: skills/#certificates }
+    - name: Data analysis
+      what: Finding what matters in large sets of measurements.
+      used:
+        - { label: Ore smelting, href: experience/#up2m }
+        - { label: Power line fault locator, href: projects/tw-fault-locator/ }
+    - name: Connected devices (IoT, ESP32)
+      what: Small boards that measure and send data.
+      used:
+        - { label: Room acoustics, href: projects/sonodirect/ }
 
 - id: tools
   order: 4
-  name: Tools & languages
-  blurb: What the work is built with.
-  color: ink
+  name: Software and languages
   items:
-    - { name: "PSS/E · PSCAD/EMTDC", level: 4 }
-    - { name: "Python", level: 4 }
-    - { name: "MATLAB/Simulink", level: 4 }
-    - { name: "C/C++ · Fortran", level: 3 }
+    - name: PSS/E
+      what: Grid simulation for transmission studies.
+      used:
+        - { label: Pumped storage plant, href: projects/pumped-storage-dfim-model/ }
+        - { label: Combined-cycle plant, href: projects/ccgt-excitation-limiters/ }
+        - { label: PV plant controllers, href: projects/pv-plant-controller-models/ }
+    - name: PSCAD/EMTDC
+      what: Detailed simulation of fast electrical events.
+      used:
+        - { label: Data center, href: projects/datacenter-grid-compliance/ }
+        - { label: Biogas plant, href: projects/biogas-chp-plant-controller/ }
+    - name: MATLAB/Simulink
+      what: Modelling and control design.
+      used:
+        - { label: Data center, href: projects/datacenter-grid-compliance/ }
+        - { label: Control laboratory, href: experience/#control-lab }
+    - name: Python
+      what: Automation, data and machine learning.
+      used:
+        - { label: 163-case test bench, href: projects/synchronous-condenser-model/ }
+        - { label: Power line fault locator, href: projects/tw-fault-locator/ }
+    - name: Fortran
+      what: Custom plant models that run inside PSS/E.
+      used:
+        - { label: Synchronous condenser, href: projects/synchronous-condenser-model/ }
+        - { label: Gas engine plant, href: projects/gas-engine-plant-model/ }
+    - name: C and C++
+      what: Software for 5G network research.
+      used:
+        - { label: Taiwan research exchange, href: experience/#teep-ntust }
