@@ -518,3 +518,4 @@ Research in `docs/card/01-research.md`, build notes in `docs/card/02-build.md` (
 - **Asked by Devin**: the header, page top and contact area stayed navy in the light theme. Each theme needs its own consistent palette.
 - **Changed**: bands are pale blue with navy text and copper in light, navy with apricot in dark. Main buttons, the current page and chosen items use the accent everywhere; links are blue. The phone browser bar follows the theme.
 - **Checks**: Playwright 168 passed and 8 skipped (Edge), with a new test for sections that do not match the theme; eight pages captured in both themes on desktop and phone, the main ones viewed.
+- **Then changed**: Devin found the copper in the light theme a poor fit. Light now uses navy blue for buttons, busbar, marker and chosen items, plum for the internship lane and slate for campus projects. Dark is unchanged.

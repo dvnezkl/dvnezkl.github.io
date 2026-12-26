@@ -76,7 +76,7 @@ Devin asked for a more eye-catching, interactive site, chose the readers of v6 a
 
 | # | Date | Decision | Why | Details |
 |---|---|---|---|---|
-| F1 | 2026-12-26 | Two palettes with the same roles, taken from the profile photo: navy text on white and pale blue with copper (light), near white on navy with apricot (dark). Replaces "one blue" in E5; IBM Plex Sans stays | v6 read as plain; cobalt and yellow did not suit the photo, and navy sections in the light theme looked inconsistent (Devin) | [design system](../website/design-system.md) |
+| F1 | 2026-12-26 | Two palettes with the same roles, taken from the profile photo: navy and blue on white and pale blue (light; a copper accent was tried and dropped), near white on navy with apricot (dark). Replaces "one blue" in E5; IBM Plex Sans stays | v6 read as plain; cobalt and yellow did not suit the photo, and navy sections in the light theme looked inconsistent (Devin) | [design system](../website/design-system.md) |
 | F2 | 2026-12-26 | Education, internships, campus roles and campus projects on one month chart (reverses the chart removal in E4). Experience keeps the current job | Devin asked for it; it shows what ran at the same time | [architecture](../website/architecture.md) |
 | F3 | 2026-12-26 | Projects on a selectable timeline by start year, not a Gantt chart | Client work shows a start year only (D8); bars would invent dates | [architecture](../website/architecture.md) |
 | F4 | 2026-12-26 | Light and dark follow the device; the button overrides | Devin asked for it | [design system](../website/design-system.md) |

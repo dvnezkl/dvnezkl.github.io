@@ -1,6 +1,6 @@
 /* ==========================================================================
    Design tokens, v7 (docs/website/design-system.md).
-   Two palettes with the same roles, taken from the profile photo: navy on pale blue with copper, and near white on navy with apricot. --sun and --leaf are the demo's data colours.
+   Two palettes with the same roles, taken from the profile photo: navy and blue on white, and near white on navy with apricot. --sun and --leaf are the demo's data colours.
    ========================================================================== */
 :root {
   --paper: #ffffff;
@@ -13,7 +13,7 @@
   --signal: #2b4680;
   --signal-ink: #ffffff;
   --signal-soft: #e8ecf6;
-  --mark: #96492a;
+  --mark: #233f82;
   --sun: #b07d00;
   --leaf: #0e8f7e;
   --leaf-ink: #0a6c5f;
@@ -28,14 +28,14 @@
   --band-line: rgb(28 39 71 / 0.18);
   --band-line-strong: rgb(28 39 71 / 0.55);
   /* Buttons, current page, chosen items. */
-  --accent: #96492a;
+  --accent: #233f82;
   --accent-ink: #ffffff;
 
   /* Timeline lanes. */
   --lane-edu: #34528f;
-  --lane-int: #a4532f;
+  --lane-int: #7d4a86;
   --lane-cam: #2a6d73;
-  --lane-prj: #69658a;
+  --lane-prj: #5a6478;
   --lane-ink: #ffffff;
   --rail: #1c2747;
 
