@@ -57,7 +57,7 @@ grep '"website/src/lib/url.ts"' docs/graph/graph.json   # raw lines, one node or
 | Edge type | Count | Meaning |
 |---|---|---|
 | `imports` | 140 | Code import (file or npm package) |
-| `links` | 135 | Doc links to a file or folder |
+| `links` | 137 | Doc links to a file or folder |
 | `documents` | 76 | Doc explains a file or folder (front matter covers) |
 | `built_from` | 32 | Output made from a source |
 | `affects` | 26 | Decision shaped a path |

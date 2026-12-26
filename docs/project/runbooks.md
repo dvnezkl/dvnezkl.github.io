@@ -111,3 +111,10 @@ Build with `SITE_URL=https://<domain>` (set in `website.yml`), add the domain to
 3. Merge with squash (the repository's convention). Merging deploys.
 4. Check the Website run on `main` (build and deploy jobs) and open the live site.
 5. Devin pulls `main` and runs the private name scan.
+
+## R-14 Preview a branch
+
+1. Devin runs the private name scan first: pushing makes the branch public.
+2. Push the branch, then `gh workflow run website.yml --ref <branch>`.
+3. The run compiles the CV, runs all tests and deploys a preview. The address is in the run summary, which is public.
+4. The live site changes only when `main` changes.
