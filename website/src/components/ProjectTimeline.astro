@@ -207,6 +207,9 @@ const keys = (p: CollectionEntry<"projects">) => [p.data.category, ...p.data.als
     border-radius: var(--radius);
     background: var(--figure-sheet);
   }
+  .sheet :global(.cover) {
+    grid-template-rows: minmax(0, 1fr);
+  }
   .sheet :global(.cover),
   .sheet :global(picture),
   .sheet :global(img) {

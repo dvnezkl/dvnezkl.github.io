@@ -278,6 +278,22 @@ test("campus timeline: the marker and the bars work by pointer and keyboard", as
   await expect(page.locator("[data-panel] h3")).toHaveText("Expert Project Assistant");
 });
 
+test("diagrams stay inside their frame in the busbar and the project timeline", async ({ page }) => {
+  for (const [path, pick] of [["", "[data-pick]"], ["projects/", "[data-tile]"]]) {
+    await page.goto(path);
+    for (const button of await page.locator(pick).all()) {
+      await button.click();
+      const spill = await page.locator(".sheet:visible").evaluate(async (sheet) => {
+        const img = sheet.querySelector("img")!;
+        await img.decode().catch(() => {});
+        const [s, i] = [sheet.getBoundingClientRect(), img.getBoundingClientRect()];
+        return Math.max(i.bottom - s.bottom, i.right - s.right, s.top - i.top, s.left - i.left);
+      });
+      expect(spill, await button.innerText()).toBeLessThanOrEqual(0);
+    }
+  }
+});
+
 test("project timeline: tiles, arrow keys and the field filter agree", async ({ page }) => {
   await page.goto("projects/");
   const shown = page.locator("[data-stage]:visible");
