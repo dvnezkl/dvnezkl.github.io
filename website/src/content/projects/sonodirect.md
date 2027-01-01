@@ -11,7 +11,7 @@ end: "2024-12"
 blurb: "A system that measures the sound in a room and predicts a better place for the speakers, made for small businesses."
 problem: "Small venues set up speakers by ear, which leaves uneven sound and distortion."
 approach: "Small microphone boards measure the room. A trained model predicts better speaker placement, and a web dashboard monitors and adjusts the setup."
-result: "In the project's tests: about 19% better acoustic accuracy, 12% less distortion and 23% faster setup."
+result: "A suggested speaker position that comes from measurements, shown on a web dashboard. The dashboard code is public."
 stack: [ESP32, MEMS microphones, Flutter, scikit-learn, TensorFlow]
 links:
   - { label: Source code, href: "https://github.com/dvnezkl/sonodirect-web-flutter" }

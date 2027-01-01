@@ -545,3 +545,10 @@ Research in `docs/card/01-research.md`, build notes in `docs/card/02-build.md` (
 - **Checks**: type check 0 errors, 21 pages, Playwright 174 passed and 8 skipped. Two new tests; the first one failed on the old code.
 - **Not checked**: a physical phone, Safari and Firefox.
 - **Left open**: the rest of the wait on Projects is the time its scripts take to arrive.
+
+## 2027-01-01 · Estimated percentages removed (branch `remove-estimated-numbers`)
+
+- **From Devin**: the percentages without a source were his own estimates.
+- **Changed on the site**: the results of SonoDirect and SCANOCR, and one line each in the lab assistant, project assistant and Taiwan exchange entries. Each line now says what was done. No new claims.
+- **Kept**: the fault locator's R², MAE and RMSE, which are model results on unseen faults, and the "N+" counts, which Devin has not commented on.
+- **Not changed**: the CV, which repeats these percentages and has more of them. Its new wording waits for Devin. `design/prototype/` is history and keeps the old text.

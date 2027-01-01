@@ -38,7 +38,7 @@ Copy before v6: main pages about 25/50, case studies about 36/50. The October de
 | 2 | "Honest bands instead of fake percentages" | Deleted | Done |
 | 3 | Slogan "Let's build cleaner, smarter energy systems" on 17 of 19 pages | Plain contact line | Done |
 | 4 | Hero says "Learning across" plus seven fields | One sentence on what he does and why it matters; the fields moved to About | Done |
-| 5 | Percentages and "N+" counts without a source | Waits for Devin (§4) | Open |
+| 5 | Percentages and "N+" counts without a source | Percentages removed from the site (Devin: they were estimates). Counts and the CV wait for Devin (§4) | Part done, 2027-01-01 |
 | 6 | One neural-network drawing for unrelated projects | One explanatory diagram per academic project | Done |
 | 7 | Generic goal paragraph; Home repeats About word for word | Goal kept, padding removed; Home has its own text | Done |
 | 8 | Five of eight summaries open with "A grid model" | Each opens with the plant or the need | Done |
@@ -63,7 +63,7 @@ A technical report that a board can read: white page, dark ink, one blue taken f
 
 ## 4. Questions for Devin
 
-1. **Numbers (finding 5).** Where do these come from: "100% on-time sessions", "+18% efficiency", "15% power reduction", SonoDirect 19%, 12% and 23%, SCANOCR 90% and 25%, and the "N+" counts in Experience? Each one either gets its basis in a few words ("measured in ...") or goes.
+1. **Numbers (finding 5).** Where do these come from: "100% on-time sessions", "+18% efficiency", "15% power reduction", SonoDirect 19%, 12% and 23%, SCANOCR 90% and 25%, and the "N+" counts in Experience? Each one either gets its basis in a few words ("measured in ...") or goes. **Answer, 2027-01-01:** the percentages were estimates, so they left the site (decision F6). The "N+" counts are still open.
 2. **Goal.** One concrete grid problem he wants to work on, in his own words.
 3. **SCANOCR role.** The public repository lists his part as the main menu, convert, save-as and OCR back end. May the page say so?
 

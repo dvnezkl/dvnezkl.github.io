@@ -24,7 +24,8 @@ The repository is **public** and `main` deploys a public site. These rules apply
 - **Approximate ratings only**, for every plant: "about 160 MVA", "gigawatt-class", "50 MW-class".
 - **No internal algorithms**: describe methods at block level. No thresholds, gains, layer sizes or controller logic.
 - Textbook methods may be named (for example the Clarke transform).
-- Test counts, accuracy metrics and software versions are fine.
+- Test counts, accuracy metrics and software versions are fine when they were measured.
+- **No estimated results.** A percentage or an improvement needs a measurement behind it. Without one, say what was done and leave the number out (Devin, 2027-01-01, decision F6).
 - Keep everything as general as possible.
 
 ## 3. Dates (D8)
