@@ -1,5 +1,7 @@
 ---
 title: Gas Engine Power Plant Model
+short: Gas engines
+symbol: engine
 category: controllers
 coverFocus: "0% 0%"
 coverZoom: 1.72

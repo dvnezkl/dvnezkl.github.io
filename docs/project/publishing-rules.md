@@ -15,6 +15,7 @@ The repository is **public** and `main` deploys a public site. These rules apply
 |---|---|
 | Client, intermediary, plant, vendor, grid operator or market body names | General terms: "the client", "the grid operator", "the TSO's requirements", "the applicable grid code" |
 | Places of projects (country, region, city, site) and anything that implies one (for example a national market operator's name) | Devin's own city (Jakarta) on the site and CV |
+| Terms that belong to one region's grid code; the number of units of a rare plant type; an industry client together with its process equipment | "The applicable grid code", "over- and under-frequency response", "several units", "an industrial smelting process" |
 | Project codes, internal model names, file or folder names from client work | Generic model descriptions ("a user-defined PSS/E model") |
 | The employer inside a case study | The employer in job history: Experience, the About "Role" line, the CV, the name card and vCard (D5, 2026-10-14) |
 

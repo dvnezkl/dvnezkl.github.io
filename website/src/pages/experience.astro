@@ -1,53 +1,48 @@
 ---
 import Base from "../layouts/Base.astro";
 import PageHead from "../components/PageHead.astro";
-import SectionHead from "../components/SectionHead.astro";
 import Records from "../components/Records.astro";
 import { getExperience } from "../lib/content";
+import { getCampusYears } from "../lib/timeline";
 import { formatDuration, formatRange } from "../lib/dates";
+import { url } from "../lib/url";
 
-const experience = await getExperience();
-const groups = ([
-  ["work", "Work"],
-  ["internship", "Internships"],
-  ["campus", "Campus roles"],
-] as const).map(([type, title]) => ({
-  type,
-  title,
-  items: experience
-    .filter((e) => e.type === type)
-    .map((e) => ({
-      id: e.id,
-      dates: formatRange(e.start, e.end),
-      duration: formatDuration(e.start, e.end),
-      title: e.role,
-      place: `${e.org}, ${e.place}`,
-      summary: e.summary,
-      points: e.points,
-      tools: e.tags,
-    })),
-}));
+// Roles from the campus years are on Education, in the timeline.
+const moved = (await getCampusYears()).lanes.flatMap((l) => l.items.map((i) => i.id));
+const items = (await getExperience())
+  .filter((e) => !moved.includes(e.id))
+  .map((e) => ({
+    id: e.id,
+    dates: formatRange(e.start, e.end),
+    duration: formatDuration(e.start, e.end),
+    title: e.role,
+    place: `${e.org}, ${e.place}`,
+    summary: e.summary,
+    points: e.points,
+    tools: e.tags,
+  }));
 ---
 
-<Base title="Experience" description="Devin Ezekiel Purba's jobs, internships and campus roles, from power plant models and grid studies to 5G research in Taiwan.">
-  <PageHead
-    title="Experience"
-    intro="I work as a power system engineer. Before that I did two internships, one of them on a research exchange in Taiwan, and taught in the university control laboratory."
-  />
-  {
-    groups.map((g) => (
-      <section class="section" aria-labelledby={`g-${g.type}`}>
-        <div class="wrap">
-          <SectionHead title={g.title} id={`g-${g.type}`} />
-          <Records items={g.items} />
-        </div>
-      </section>
-    ))
-  }
+<Base title="Experience" description="Devin Ezekiel Purba's work as a power system engineer: power plant models, plant control and grid studies.">
+  <PageHead title="Experience" intro="I work as a power system engineer. My internships and campus roles are on the education timeline." />
+  <div class="wrap">
+    <Records items={items} heading="h2" />
+    <p class="more">
+      <a class="btn" href={url("projects/")}>See the project timeline</a>
+      <a class="btn" href={url("education/")}>See internships and campus roles</a>
+    </p>
+  </div>
+  <script is:inline define:vars={{ moved, to: url("education/") }}>
+    // Links to roles that moved to Education, such as /experience/#teep-ntust.
+    if (moved.includes(location.hash.slice(1))) location.replace(to + location.hash);
+  </script>
 </Base>
 
 <style>
-  .section:first-of-type {
-    padding-top: 0;
+  .more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 8px 0 0;
   }
 </style>

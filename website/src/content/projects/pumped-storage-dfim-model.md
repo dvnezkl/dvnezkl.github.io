@@ -1,11 +1,12 @@
 ---
 title: Adjustable Speed Pumped Storage Model
+short: Pumped storage
+symbol: hydro
 category: machines
 coverFocus: "0% 24.9%"
 coverZoom: 1.57
 kind: professional
 order: 2
-featured: true
 context: Client project, plant model for grid studies
 start: "2025"
 blurb: "Models of a hydropower plant that stores energy by pumping water uphill, with units that change speed to control power fast."
@@ -21,7 +22,7 @@ facts:
   - { label: Tests, value: "Nine, each in generating and pumping mode" }
 figures:
   - src: ../../assets/projects/pumped-storage-dfim-model/plant-overview.png
-    alt: Pumped storage plant from upper to lower reservoir with one unit in detail, pump-turbine, doubly fed induction machine, rotor-side and grid-side converters and unit controller, connected through a step-up transformer to the grid; three more units in outline.
+    alt: Pumped storage plant from upper to lower reservoir with one unit in detail, pump-turbine, doubly fed induction machine, rotor-side and grid-side converters and unit controller, connected through a step-up transformer to the grid; the other units in outline.
     caption: One unit in detail, from the waterway to the grid connection.
   - src: ../../assets/projects/pumped-storage-dfim-model/model-structure.png
     alt: Two block chains side by side, the PSS/E type 3 wind turbine models and the pumped storage user model. Pitch control and aerodynamics are replaced by governor and hydraulics; electrical control and converter follow the same approach.
@@ -40,7 +41,7 @@ An adjustable speed unit runs on a doubly fed induction machine (DFIM) whose rot
 1. **Reference data.** The control structure and settings came from the manufacturer's control diagrams, with the machine and turbine data.
 2. **EMT models.** A simplified PSCAD model gave the first benchmarks. A detailed one with the full back-to-back converter became the reference.
 3. **RMS model.** One user-defined model per unit, written in Fortran and compiled as one DLL for PSS/E 33 and 35. It follows the type 3 wind turbine (WT3) approach for the machine and its electrical control, and swaps the wind parts for the governor, the waterway and the rotor inertia.
-4. **Functions.** Active power and speed control, reactive power and voltage control, frequency sensitive mode (FSM) and limited frequency sensitive mode (LFSM), in both generating and pumping.
+4. **Functions.** Active power and speed control, reactive power and voltage control, and frequency response, in both generating and pumping.
 5. **Simplifications.** As in WT3, a current source stands in for the rotor converter. The grid side converter and the phase-locked loop are left out.
 
 ### Validation

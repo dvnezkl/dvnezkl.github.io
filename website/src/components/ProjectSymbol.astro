@@ -1,0 +1,21 @@
+---
+import { SYMBOLS, type SymbolName } from "../lib/symbols";
+
+/** Decorative line symbol of a project; the label beside it carries the name. */
+interface Props {
+  name: SymbolName;
+}
+const { name } = Astro.props;
+---
+
+<svg viewBox="0 0 40 40" aria-hidden="true" set:html={SYMBOLS[name]} />
+
+<style>
+  svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+</style>

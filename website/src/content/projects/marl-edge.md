@@ -1,5 +1,7 @@
 ---
 title: Multi-Agent Reinforcement Learning for Edge Computing
+short: Bachelor thesis
+symbol: agents
 category: ai
 kind: academic
 order: 20

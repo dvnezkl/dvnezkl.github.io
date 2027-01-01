@@ -1,5 +1,7 @@
 ---
 title: Power Plant Controller Models for PV Plants
+short: Solar plants
+symbol: solar
 category: controllers
 kind: professional
 order: 6
@@ -32,7 +34,7 @@ A power plant controller (PPC) sits at the point of connection (PoC) and sends s
 
 ### Method
 
-1. **Port to PSS/E.** We rebuilt the controller as a user-defined Fortran model compiled to one DLL. It covers active power setpoints and ramp limits, frequency response (FSM, LFSM-O and LFSM-U), synthetic inertia and frequency restoration reserve, reactive power, power factor, Q(V), Q(P) and voltage control, power oscillation damping (POD) and fault ride-through.
+1. **Port to PSS/E.** We rebuilt the controller as a user-defined Fortran model compiled to one DLL. It covers active power setpoints and ramp limits, response to over- and under-frequency, synthetic inertia, secondary frequency control, reactive power, power factor, Q(V), Q(P) and voltage control, power oscillation damping (POD) and fault ride-through.
 2. **Test networks.** A detailed case with six PV units and their transformers, and an aggregated case with an adjustable grid source, where the short-circuit ratio (SCR) and X/R ratio set the grid strength.
 3. **Release update.** A script parsed both PSCAD releases and compared them module by module. We applied the four changes to the Fortran model and recorded each against the PSCAD source.
 4. **Generic inverters.** The old test setup used an inverter DLL without source code. We replaced it with standard, documented generic converter models.

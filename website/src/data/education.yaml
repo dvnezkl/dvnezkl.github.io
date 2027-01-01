@@ -2,6 +2,7 @@
 - id: ui-bachelor
   kind: degree
   title: B.Eng. Electrical Engineering
+  short: B.Eng. Electrical Engineering
   place: Universitas Indonesia, Depok
   start: "2021-08"
   end: "2025-07"
@@ -14,6 +15,7 @@
 - id: coursera-ai
   kind: courses
   title: Online specialisations in AI
+  short: Online specialisations in AI
   place: DeepLearning.AI, IBM, Google and University of Alberta, on Coursera
   start: "2023-07"
   end: "2024-10"
@@ -35,5 +37,5 @@
   end: "2024-08"
   summary: Fully funded research exchange on using AI to save energy in 5G mobile networks.
   link:
-    href: experience/#teep-ntust
+    href: education/#teep-ntust
     label: Read about the research work

@@ -1,5 +1,7 @@
 ---
 title: Biogas CHP Plant Controller Model
+short: Biogas plant
+symbol: biogas
 category: controllers
 coverFocus: "1.6% 0%"
 coverZoom: 1.42
@@ -37,5 +39,5 @@ figures:
 
 ### Validation
 
-- Eight tests in PSS/E and PSCAD, following the market operator's model guidelines: steps in active power, reactive power and power factor; over- and under-frequency P(f) droop; over- and under-voltage Q(V) droop; and low-voltage ride-through (LVRT) for a three-phase fault at the point of connection.
+- Eight tests in PSS/E and PSCAD, following the grid operator's model guidelines: steps in active power, reactive power and power factor; over- and under-frequency P(f) droop; over- and under-voltage Q(V) droop; and low-voltage ride-through (LVRT) for a three-phase fault at the point of connection.
 - The PSS/E model tracks every setpoint and droop characteristic of the PSCAD model. The one expected difference is the active power overshoot after the fault, which comes from the RMS simulation.

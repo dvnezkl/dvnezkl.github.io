@@ -1,4 +1,4 @@
-// Full-page screenshots of the built site for design review (desktop light/dark, phone).
+// Full-page screenshots of the built site for design review (desktop and phone, light and dark).
 // Needs `npm run build` and a running `npx astro preview` (port 4321).
 //
 //   node scripts/shots.mjs <outDir> [pages]
@@ -14,6 +14,7 @@ const variants = [
   { tag: "desktop-light", viewport: { width: 1440, height: 900 }, colorScheme: "light" },
   { tag: "desktop-dark", viewport: { width: 1440, height: 900 }, colorScheme: "dark" },
   { tag: "phone-light", viewport: { width: 390, height: 844 }, colorScheme: "light", isMobile: true, hasTouch: true },
+  { tag: "phone-dark", viewport: { width: 390, height: 844 }, colorScheme: "dark", isMobile: true, hasTouch: true },
 ];
 
 mkdirSync(out, { recursive: true });

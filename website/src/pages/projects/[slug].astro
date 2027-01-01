@@ -44,7 +44,7 @@ const facts = [
 
 <Base title={p.title} description={`${p.title}: ${p.blurb}`}>
   <article>
-    <header class="head">
+    <header class="head band">
       <div class="wrap">
         <nav class="crumbs" aria-label="Breadcrumb">
           <a href={url("projects/")}>Projects</a>
@@ -172,6 +172,7 @@ const facts = [
 
 <style>
   .head {
+    margin-bottom: clamp(28px, 4vw, 48px);
     padding-block: clamp(24px, 4vw, 44px) clamp(28px, 4vw, 44px);
   }
   .crumbs {

@@ -27,6 +27,7 @@ One line per decision that still holds, with where the full reasoning lives. New
 | A12 | 2026-11-04 | Accessibility bar is WCAG 2.2 AA: axe with no violations of any impact in light and dark (tightens A8), reviewed list for axe's "incomplete" contrast checks, open states scanned too. Forced colours are supported with system colour keywords inside `@media (forced-colors: active)`, the one exception to tokens-only; `forced-color-adjust: none` only on pressed states | Audit 2026-11-02: failing chip counts hid in axe's "incomplete" list; the career chart and pressed states vanished in Windows High Contrast | [design system](../website/design-system.md#forced-colours-windows-high-contrast), [work log](../website/03-work-log.md) 2026-11-04 |
 | A13 | 2026-11-04 | Project cards: an `h3` title holds the only link, stretched over the card; category, year, blurb and stack are plain text | Card link names ran to 280 characters and 11 projects had no headings; Devin chose this over keeping one big link | [website architecture](../website/architecture.md#components), work log 2026-11-04 |
 | A14 | 2026-11-04 | Motion that starts by itself stops within 5 s (live dot, header ornaments); longer motion needs a Pause control | WCAG 2.2.2; Devin chose stopping over removing the motion | [design system](../website/design-system.md#motion), work log 2026-11-04 |
+| A15 | 2026-12-26 | A manual Website run on a branch deploys a Vercel preview. Only `main` goes live (A4 stands) | Devin reviews on a real phone before a merge | [runbook R-14](runbooks.md#r-14-preview-a-branch) |
 
 ## Name card
 
@@ -69,6 +70,18 @@ Devin approved the 18 findings on 2026-12-26 and set the reader brief. Claude ch
 | E4 | 2026-12-26 | Search palette, career chart, clock, category colours, line art and scroll animation removed; filters only on Projects | They took attention and gave a short site no information | [v6 plan](../website/09-readers-first-plan.md) §3 |
 | E5 | 2026-12-26 | IBM Plex Sans, white and slate, one blue | Clear letterforms for units and product names; no longer looks like a hosting template | [design system](../website/design-system.md) |
 | E6 | 2026-12-26 | Every project has its own explanatory figure | Three academic projects shared generated line art that explained nothing | `design/figures/*.drawio` |
+
+## Navy and timelines (v7)
+
+Devin asked for a more eye-catching, interactive site, chose the readers of v6 again, and approved the design and its palette on 2026-12-26.
+
+| # | Date | Decision | Why | Details |
+|---|---|---|---|---|
+| F1 | 2026-12-26 | Two palettes with the same roles, taken from the profile photo: navy and blue on white and pale blue (light), near white and light blue on navy (dark). Copper and apricot accents were tried and dropped. Replaces "one blue" in E5; IBM Plex Sans stays | v6 read as plain; cobalt and yellow did not suit the photo, and navy sections in the light theme looked inconsistent (Devin) | [design system](../website/design-system.md) |
+| F2 | 2026-12-26 | Education, internships, campus roles and campus projects on one month chart (reverses the chart removal in E4). Experience keeps the current job | Devin asked for it; it shows what ran at the same time | [architecture](../website/architecture.md) |
+| F3 | 2026-12-26 | Projects on a selectable timeline by start year, not a Gantt chart | Client work shows a start year only (D8); bars would invent dates | [architecture](../website/architecture.md) |
+| F4 | 2026-12-26 | Light and dark follow the device; the button overrides | Devin asked for it | [design system](../website/design-system.md) |
+| F5 | 2026-12-26 | Wording that hints at a region, a plant or a client is general, on the site, in figures and in the CV | A check of all public text found hints although no names were left (Devin approved the change) | [publishing rules](publishing-rules.md) §1 |
 
 ## Documentation
 

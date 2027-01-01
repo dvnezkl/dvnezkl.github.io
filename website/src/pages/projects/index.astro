@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import PageHead from "../../components/PageHead.astro";
 import SectionHead from "../../components/SectionHead.astro";
+import ProjectTimeline from "../../components/ProjectTimeline.astro";
 import ProjectCard from "../../components/ProjectCard.astro";
 import { getProjects, CATEGORY_LABEL, THEMES } from "../../lib/content";
 
@@ -15,9 +16,8 @@ const groups = [
 ---
 
 <Base title="Projects" description="Client studies in power system modelling, plant control and grid connection, and student projects in AI and connected devices, by Devin Ezekiel Purba.">
-  <PageHead title="Projects" intro="Studies of how power plants, data centers and power lines behave on the grid, and student projects in AI. Each page starts with a summary and ends with the technical detail." />
-
-  <div class="wrap" data-filterable>
+  <div data-filterable>
+  <PageHead title="Projects" intro="Studies of how power plants, data centers and power lines behave on the grid, and student projects in AI. Choose one on the timeline, or filter by field.">
     <div class="bar">
       <ul class="chips" aria-label="Filter projects by field">
         <li>
@@ -37,7 +37,10 @@ const groups = [
       </ul>
       <p class="visually-hidden" aria-live="polite" data-shown>Showing {projects.length} of {projects.length}</p>
     </div>
+  </PageHead>
 
+  <div class="wrap">
+    <ProjectTimeline projects={projects} />
     {
       groups.map((g) => (
         <section class="group" aria-labelledby={g.id}>
@@ -53,9 +56,25 @@ const groups = [
       ))
     }
   </div>
+  </div>
 </Base>
 
 <style>
+  .bar {
+    margin-top: 22px;
+  }
+  @media (max-width: 639px) {
+    .bar .chips {
+      flex-wrap: nowrap;
+      margin-inline: calc(-1 * var(--gutter));
+      padding-inline: var(--gutter);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .bar li {
+      flex: none;
+    }
+  }
   .group {
     margin-top: clamp(32px, 5vw, 56px);
   }

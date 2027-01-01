@@ -12,11 +12,14 @@ export function toast(message: string) {
   el.dataset.timer = String(window.setTimeout(() => el.classList.remove("show"), 2200));
 }
 
+/** Choosing the theme the device already uses clears the saved choice, so the site follows the device again. */
 export function toggleTheme() {
+  const device = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
   document.documentElement.dataset.theme = next;
   try {
-    localStorage.setItem("theme", next);
+    if (next === device) localStorage.removeItem("theme");
+    else localStorage.setItem("theme", next);
   } catch {
     /* storage blocked: the choice lasts for this page view only */
   }
@@ -36,6 +39,7 @@ export function initShell() {
   const { signal } = pageListeners;
 
   updateThemeLabel();
+  document.addEventListener("themechange", updateThemeLabel, { signal });
   document.querySelectorAll("[data-theme-toggle]").forEach((b) => b.addEventListener("click", toggleTheme));
 
   // Mobile menu

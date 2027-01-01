@@ -49,25 +49,35 @@ const ogImage = new URL(url(image), Astro.site);
     <meta property="profile:first_name" content={profile.givenNames} />
     <meta property="profile:last_name" content={profile.familyName} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#151d26" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#dae1f0" />
     <link rel="icon" href={url("favicon.svg")} type="image/svg+xml" />
     <link rel="sitemap" href={url("sitemap-index.xml")} />
     <!-- Preload the upright face only: italic is rare and loads on demand. -->
     <Font cssVariable="--font-sans" preload={[{ style: "normal" }]} />
     <script is:inline>
-      // Set the theme before first paint, and again after each client-side navigation.
+      // Set the theme before first paint. No saved choice means: follow the device, live.
       (function () {
+        // The phone browser's own bar matches the header (--field-deep).
+        function bar() {
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.content = document.documentElement.dataset.theme === "dark" ? "#151e3a" : "#dae1f0";
+        }
         function apply() {
           var t = null;
           try { t = localStorage.getItem("theme"); } catch (e) {}
           if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
           document.documentElement.dataset.theme = t;
+          bar();
         }
         apply();
         if (!window.__themeHooked) {
           window.__themeHooked = true;
           document.addEventListener("astro:after-swap", apply);
+          document.addEventListener("themechange", bar);
+          matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function () {
+            apply();
+            document.dispatchEvent(new CustomEvent("themechange"));
+          });
         }
       })();
     </script>

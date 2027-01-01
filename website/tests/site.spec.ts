@@ -9,6 +9,7 @@ const pages = ["", "experience/", "education/", "projects/", "projects/sonodirec
 // (accessibility audit, 2026-11-02). A node outside this list fails the test until someone measures it and adds it.
 const CONTRAST_REVIEWED: { within: string; why: string }[] = [
   { within: ".card .text", why: "the title link's transparent overlay covers the text; the pixels behind it are the plain page colour in both themes, 6.7:1 or more (2026-12-26)" },
+  { within: "[data-rail]", why: "tiles and years scrolled out of the rail on phones; ink-2 and ink on the page colour, 7.3:1 or more in both themes (2026-12-26)" },
   { within: "[data-shown]", why: "visually hidden 'Showing n of m' for screen readers" },
 ];
 
@@ -92,6 +93,7 @@ const openStates: { name: string; path: string; phone?: boolean; within?: string
   // The page behind the open menu is half covered; the scans above check it uncovered.
   { name: "phone menu open", path: "skills/", phone: true, within: ".site-header", open: (page) => page.locator("[data-menu-toggle]").click() },
   { name: "project filter applied", path: "projects/", open: (page) => page.locator('[data-filter="ai"]').click() },
+  { name: "campus entry chosen", path: "education/", open: (page) => page.locator('[data-row="sonodirect"]').click() },
   { name: "name card QR open", path: "namecard/", open: (page) => page.getByRole("button", { name: "Show QR" }).click() },
 ];
 for (const state of openStates) {
@@ -142,7 +144,7 @@ test("the phone menu comes next in the Tab order and closes when focus moves on"
 });
 
 test("project cards are headed links with short names", async ({ page }) => {
-  for (const path of ["", "projects/"]) {
+  for (const path of ["projects/"]) {
     await page.goto(path);
     const cards = page.locator(".card");
     expect(await cards.count()).toBeGreaterThanOrEqual(4);
@@ -158,7 +160,7 @@ test("project cards are headed links with short names", async ({ page }) => {
 test("motion that starts by itself stops within five seconds", async ({ page }) => {
   // WCAG 2.2.2: the live dot and the header ornaments used to loop forever (2026-11-04).
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  for (const path of ["", "experience/", "projects/sonodirect/", "skills/"]) {
+  for (const path of ["", "education/", "projects/", "projects/sonodirect/", "skills/"]) {
     await page.goto(path);
     const endless = await page.evaluate(() =>
       document
@@ -186,12 +188,12 @@ test("content is in the HTML before any JavaScript runs", async ({ request }) =>
   expect(exp).toContain('property="og:image"');
 });
 
-test("home shows selected work and project figures load", async ({ page }) => {
+test("a busbar branch on home opens its project, and project figures load", async ({ page }) => {
   await page.goto("");
-  const cards = page.locator(`section[aria-labelledby="s-work"] .card`);
-  expect(await cards.count()).toBeGreaterThanOrEqual(1);
-  await cards.first().click();
-  await expect(page).toHaveURL(/\/projects\/[^/]+\/$/);
+  await page.locator('[data-pick="synchronous-condenser-model"]').click();
+  await expect(page.locator("[data-oneline] [data-panel]:visible")).toHaveCount(1);
+  await page.locator("[data-oneline] [data-panel]:visible .btn").click();
+  await expect(page).toHaveURL(/\/projects\/synchronous-condenser-model\/$/);
   const imgs = page.locator(".lead img, .figs img");
   expect(await imgs.count()).toBeGreaterThanOrEqual(1);
   for (const img of await imgs.all()) {
@@ -247,13 +249,99 @@ test("theme choice survives navigation", async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe(after);
 });
 
-test("experience shows every role without a click", async ({ page }) => {
+test("every role and degree is readable without a click", async ({ page }) => {
   await page.goto("experience/");
-  await expect(page.locator(".records > li")).toHaveCount(7);
+  await expect(page.locator(".records > li")).toHaveCount(1);
+  await page.goto("education/");
+  await expect(page.locator(".records > li")).toHaveCount(11);
+  await expect(page.locator("[data-row]")).toHaveCount(11);
   await expect(page.locator("details")).toHaveCount(0);
-  // Skills and Education link to single roles.
+  // Skills link to single roles, and old links to roles on Experience forward.
   await page.goto("experience/#teep-ntust");
+  await expect(page).toHaveURL(/\/education\/#teep-ntust$/);
   await expect(page.locator("#teep-ntust .title")).toBeInViewport();
+});
+
+test("campus timeline: the marker and the bars work by pointer and keyboard", async ({ page }) => {
+  await page.goto("education/");
+  const now = page.locator("[data-now]");
+  await page.locator('[data-row="teep-ntust"]').click();
+  await expect(page.locator("[data-panel] h3")).toHaveText("Research Intern, Taiwan Experience Education Program");
+  await expect(now).toContainText("June 2024");
+  await page.locator("[data-scrub]").focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(now).toContainText("July 2024");
+  await page.keyboard.press("Home");
+  await expect(now).toContainText("August 2021");
+  await expect(now).toContainText("1 entry");
+  await page.locator('[data-step="1"]').click();
+  await expect(page.locator("[data-panel] h3")).toHaveText("Expert Project Assistant");
+});
+
+test("diagrams stay inside their frame in the busbar and the project timeline", async ({ page }) => {
+  for (const [path, pick] of [["", "[data-pick]"], ["projects/", "[data-tile]"]]) {
+    await page.goto(path);
+    for (const button of await page.locator(pick).all()) {
+      await button.click();
+      const spill = await page.locator(".sheet:visible").evaluate(async (sheet) => {
+        const img = sheet.querySelector("img")!;
+        await img.decode().catch(() => {});
+        const [s, i] = [sheet.getBoundingClientRect(), img.getBoundingClientRect()];
+        return Math.max(i.bottom - s.bottom, i.right - s.right, s.top - i.top, s.left - i.left);
+      });
+      expect(spill, await button.innerText()).toBeLessThanOrEqual(0);
+    }
+  }
+});
+
+test("project timeline: tiles, arrow keys and the field filter agree", async ({ page }) => {
+  await page.goto("projects/");
+  const shown = page.locator("[data-stage]:visible");
+  await expect(shown).toHaveCount(1);
+  await page.locator('[data-tile="pumped-storage-dfim-model"]').click();
+  await expect(shown).toHaveAttribute("data-stage", "pumped-storage-dfim-model");
+  await page.keyboard.press("ArrowRight");
+  await expect(shown).toHaveAttribute("data-stage", "tw-fault-locator");
+  await page.locator('[data-filter="controllers"]').click();
+  await expect(page.locator("[data-tile]:enabled")).toHaveCount(3);
+  await expect(shown).toHaveAttribute("data-stage", "biogas-chp-plant-controller");
+});
+
+for (const scheme of ["light", "dark"] as const) {
+  test(`every section is ${scheme} in the ${scheme} theme`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: scheme });
+    for (const path of ["", "experience/", "education/", "projects/", "projects/tw-fault-locator/", "skills/", "about/"]) {
+      await page.goto(path);
+      const wrong = await page.evaluate((dark) => {
+        return ["body", ".site-header", ".band", ".site-footer"].flatMap((sel) =>
+          [...document.querySelectorAll(sel)].filter((el) => {
+            const [r, g, b] = getComputedStyle(el).backgroundColor.match(/[\d.]+/g)!.map(Number);
+            return (0.2126 * r + 0.7152 * g + 0.0722 * b < 128) !== dark;
+          }).map((el) => el.className || el.tagName),
+        );
+      }, scheme === "dark");
+      expect(wrong, path).toEqual([]);
+    }
+  });
+}
+
+test("the theme follows the device until the reader chooses, and can return to it", async ({ page }) => {
+  const theme = () => page.evaluate(() => document.documentElement.dataset.theme);
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("");
+  expect(await theme()).toBe("light");
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expect.poll(theme).toBe("dark");
+  await expect(page.locator("[data-theme-toggle]")).toHaveAttribute("aria-label", "Switch to light theme");
+  // A choice holds while the device changes.
+  await page.locator("[data-theme-toggle]").click();
+  expect(await theme()).toBe("light");
+  await page.reload();
+  expect(await theme()).toBe("light");
+  // Going back to the device's theme clears the choice.
+  await page.locator("[data-theme-toggle]").click();
+  await page.emulateMedia({ colorScheme: "light" });
+  await expect.poll(theme).toBe("light");
 });
 
 test("project theme filters show client and academic work together", async ({ page }) => {
@@ -337,9 +425,9 @@ test("acronyms are expanded once, at first use", async ({ page }) => {
   await expect(page.locator('abbr:text-is("PSU")')).toHaveCount(1);
 });
 
-test("home features four client case studies", async ({ page }) => {
+test("home shows every client case study on the busbar", async ({ page }) => {
   await page.goto("");
-  await expect(page.locator(".work > li")).toHaveCount(4);
+  await expect(page.locator("[data-pick]")).toHaveCount(8);
 });
 
 test("instrument trips, reports a nadir and settles with the controller on", async ({ page }) => {
@@ -400,7 +488,7 @@ test("pages fit a 320 px phone without sideways scroll", async ({ page }, info) 
   test.skip(info.project.name !== "mobile", "phone widths only");
   // The name card once grew to its longest contact row (bug found 2026-10-14).
   await page.setViewportSize({ width: 320, height: 700 });
-  for (const path of ["", "experience/", "projects/tw-fault-locator/", "namecard/"]) {
+  for (const path of ["", "experience/", "education/", "projects/", "projects/tw-fault-locator/", "namecard/"]) {
     await page.goto(path);
     // Compare with 320, not innerWidth: a phone browser widens its layout viewport to fit the content.
     expect(await page.evaluate(() => document.documentElement.scrollWidth), `/${path}`).toBeLessThanOrEqual(320);
@@ -421,7 +509,7 @@ test("old project-site and /card/ links forward to the new pages", async ({ page
     await expect(page.locator("h1")).toHaveCount(1);
   }
   await page.goto("Personal-Profile-Portfolio/experience/#teep-ntust");
-  await expect(page).toHaveURL(/\/experience\/#teep-ntust$/);
+  await expect(page).toHaveURL(/\/education\/#teep-ntust$/);
   const vcf = await request.get("Personal-Profile-Portfolio/devin-ezekiel-purba.vcf");
   expect(await vcf.text()).toContain("BEGIN:VCARD");
 });

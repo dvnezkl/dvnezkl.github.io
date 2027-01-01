@@ -14,7 +14,7 @@ const route = routeOf(Astro.url.pathname);
 const isActive = (href: string) => route === `/${href}` || route.startsWith(`/${href}`);
 ---
 
-<header class="site-header" transition:name="header" transition:animate="none" data-header>
+<header class="site-header band deep" transition:name="header" transition:animate="none" data-header>
   <div class="wrap bar">
     <a class="brand" href={url()} aria-label="Devin Ezekiel Purba, home">
       <svg class="gen" viewBox="0 0 32 32" aria-hidden="true">
@@ -113,20 +113,9 @@ const isActive = (href: string) => route === `/${href}` || route.startsWith(`/${
     color: var(--ink);
   }
   .nav-links a[aria-current="page"] {
-    color: var(--ink);
-  }
-  .nav-links a::after {
-    content: "";
-    position: absolute;
-    left: 12px;
-    right: 12px;
-    bottom: 2px;
-    height: 2px;
-    background: var(--signal);
-    transform: scaleX(0);
-  }
-  .nav-links a[aria-current="page"]::after {
-    transform: scaleX(1);
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 600;
   }
   .tools {
     display: flex;
@@ -232,18 +221,8 @@ const isActive = (href: string) => route === `/${href}` || route.startsWith(`/${
       transition-delay: 0s;
     }
     .nav-links a {
-      padding: 14px 4px;
+      padding: 12px;
       font-size: 1.15rem;
-      border-bottom: 1px solid var(--line);
-      border-radius: 0;
-    }
-    .nav-links a[aria-current="page"]::after {
-      left: 0;
-      right: auto;
-      top: 14px;
-      bottom: 14px;
-      width: 2px;
-      height: auto;
     }
     .tools {
       margin-left: auto;

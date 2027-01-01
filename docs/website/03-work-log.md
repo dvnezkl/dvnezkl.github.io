@@ -183,7 +183,7 @@ Research in `docs/card/01-research.md`, build notes in `docs/card/02-build.md` (
 ## 2026-10-11 · Step 14: Client work kept anonymous
 - Rule from Devin: client case studies name no client, employer or project, and no location.
 - Fault locator: dropped the client and country, and the employer from the context line; the body now says "the utility". Removed the development-path figure, because the client name is drawn into it.
-- Data center: "European Network Code on Demand Connection" is now "the grid code for demand connection".
+- Data center: the grid code is named in general terms.
 - Removed the `client` field from the project schema and page, so a name cannot slip back in; the README states the rule.
 - Every new figure is checked for drawn-in names before it is added.
 
@@ -501,3 +501,30 @@ Research in `docs/card/01-research.md`, build notes in `docs/card/02-build.md` (
   - screenshots of 19 pages in light, dark and phone captured, and the main ones viewed.
 - **Not checked**: the private name scan (Devin runs it), Lighthouse and the impeccable scores on v6, screen readers, Firefox and Safari. The style guide's `frontend-design` and `design-critique` skills were not run; the renders were critiqued by eye with the `taste-skill` rules.
 - **Left open**: the unsourced numbers, the goal sentence and the SCANOCR role ([plan §4](09-readers-first-plan.md)). The CV was not touched.
+
+## 2026-12-26 · v7: navy, busbar and timelines (branch `design-navy-timelines`)
+
+- **Asked by Devin**: more eye-catching and interactive, with timelines for the campus years and the projects; colours that suit the profile photo; good on phones; light and dark that follow the device. Design shown and approved before the build. Decisions F1 to F4 in [decisions](../project/decisions.md).
+- **Home**: navy hero with a larger photo; the eight client projects as branches of a busbar; a small campus chart in Background. "Selected work" and the `featured` field are gone.
+- **Education**: month chart from August 2021 to September 2025 with a marker, "Play the years" and a detail panel. The full list stands below it. Internships and campus roles moved here from Experience; old links forward.
+- **Projects**: tiles by start year with need, work and result below; filters dim tiles that do not match.
+- **Themes**: the site follows the device live; the button overrides it and can return to automatic. Link preview image redrawn in navy.
+- **Checks**: check 0 errors, 21 pages, Playwright 164 passed and 8 skipped (run in Edge); screenshots of nine pages in both themes on desktop and phone viewed.
+- **Not checked**: a physical phone, screen readers, Firefox and Safari, Lighthouse, the private name scan (Devin runs it). The printed name card keeps its v6 blue.
+- **Left open**: the unsourced numbers (now also in the timeline panel), the goal sentence and the SCANOCR role. The CV was not touched.
+
+## 2026-12-26 · v7: one palette per theme (branch `design-navy-timelines`)
+
+- **Asked by Devin**: the header, page top and contact area stayed navy in the light theme. Each theme needs its own consistent palette.
+- **Changed**: bands are pale blue with navy text and copper in light, navy with apricot in dark. Main buttons, the current page and chosen items use the accent everywhere; links are blue. The phone browser bar follows the theme.
+- **Checks**: Playwright 168 passed and 8 skipped (Edge), with a new test for sections that do not match the theme; eight pages captured in both themes on desktop and phone, the main ones viewed.
+- **Then changed**: Devin found the copper in the light theme a poor fit. Light now uses navy blue for buttons, busbar, marker and chosen items, plum for the internship lane and slate for campus projects. Dark follows the same roles: light blue in place of apricot, and lighter plum and slate. Link preview image redrawn to match.
+- **Fixed**: diagrams spilled below their frame on the Home busbar; a new test covers every busbar branch and project tile. Playwright 170 passed and 8 skipped. The frequency demo test failed once while three jobs ran together, then passed 16 of 16 alone.
+
+## 2026-12-26 · Names and confidentiality check (branch `design-navy-timelines`)
+
+- **Checked**: all text, 18 figures at readable size, image and PDF metadata, commit messages and pull requests. No client, plant or vendor names in the current files.
+- **Made general**: grid-code terms, the unit count of the pumped storage plant, and the smelting project, on the site and in the CV. Two pumped storage figures edited to match.
+- **CV**: also corrected "gigawatt-class unit" to "gigawatt-class plant", as on the site. Two pages.
+- **Name scan**: Devin ran it on this branch and reported it clean.
+- **Preview**: a manual Website run on a branch now deploys a Vercel preview (decision A15, [runbook R-14](../project/runbooks.md#r-14-preview-a-branch)).

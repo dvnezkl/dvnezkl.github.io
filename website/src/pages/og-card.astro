@@ -10,7 +10,7 @@ const p = await getProfile();
 ---
 
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="robots" content="noindex" />
@@ -18,7 +18,7 @@ const p = await getProfile();
     <Font cssVariable="--font-sans" />
   </head>
   <body>
-    <div class="card">
+    <div class="card band">
       <div class="left">
         <h1>{p.name}</h1>
         <p class="hl">{p.headline}, {p.headlineAccent}</p>
@@ -47,6 +47,8 @@ const p = await getProfile();
     gap: 40px;
     align-items: center;
     padding: 0 64px;
+    border-bottom: 14px solid var(--accent);
+    box-sizing: border-box;
   }
   h1 {
     font-size: 84px;

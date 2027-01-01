@@ -1,11 +1,12 @@
 ---
 title: Synchronous Condenser Model and Automated Test Bench
+short: Synchronous condenser
+symbol: machine
 category: machines
 coverFocus: "5.2% 86.9%"
 coverZoom: 1.22
 kind: professional
 order: 3
-featured: true
 context: Client project, model for grid connection
 start: "2026"
 blurb: "A model of a spinning machine that steadies the grid's voltage without producing power, checked against the manufacturer's model in 163 automated tests."

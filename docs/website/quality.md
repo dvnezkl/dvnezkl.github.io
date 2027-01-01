@@ -43,7 +43,11 @@ Two projects: `desktop` (1280 × 900) and `mobile` (Pixel 7). CI retries once.
 | Project summaries use plain words | No glossary acronym and no software name in the title sentence, the need, the work or the result, on all 11 pages (2026-12-26) |
 | Every skill points to work that exists | Each "used" link on Skills opens, and its anchor is on the page (2026-12-26) |
 | Theme choice survives navigation | `localStorage` theme across `ClientRouter` swaps |
-| Experience shows every role without a click | 7 records, no collapsed parts, `#teep-ntust` lands on its role |
+| Every role and degree is readable without a click | 1 record on Experience, 11 on Education; old `/experience/#role` links forward |
+| Campus timeline, project timeline | Pointer and keyboard; the field filter dims tiles that do not match |
+| Theme follows the device | Live change, override, return to automatic |
+| Every section matches the theme | Background brightness of page, header, bands and footer on seven pages |
+| Diagrams stay inside their frame | Every busbar branch and project tile |
 | Project theme filters | Client and academic work together, counts |
 | Closed phone menu does not block taps (phone only) | `pointer-events` fix from v5 step 10 |
 | No accessibility violations in open states | axe, light and dark, with the phone menu open (phone only, header scanned), a project filter on and the name card QR open. The first-load scan never sees these states; one serious violation hid there (2026-11-02) |
@@ -58,7 +62,7 @@ Two projects: `desktop` (1280 × 900) and `mobile` (Pixel 7). CI retries once.
 | Pages fit a 320 px phone (phone only) | No sideways scroll on Home, Experience, a project page and the name card at 320 px; compares with 320, because a phone browser widens its layout viewport to fit wide content (bug found 2026-10-14) |
 | Zoomed card covers stay sharp (desktop) | Each cropped card cover loads a file at least as wide as it is drawn after `cover` and zoom (blur found 2026-10-14) |
 | Acronyms expanded once, at first use | R13; whole acronyms only ("LVRT" was explained as "LV" until 2026-12-26) |
-| Home features four client case studies | `featured` and `order` |
+| Home shows every client case study on the busbar | 8 branches; a branch opens its project |
 | Instrument trips, reports a nadir, settles | Demo behaviour; reduced-motion variant |
 | Contact card is a valid vCard | `/devin-ezekiel-purba.vcf` fields |
 | CV download name, and the CV and its old address serve a PDF | Download CV links on Home and About point to `/CV_Devin_Ezekiel_Purba.pdf` with `download`; when the build has the CV (`main` only), that file, `/cv.pdf` and `/Personal-Profile-Portfolio/cv.pdf` return a PDF (2026-10-21) |
@@ -66,7 +70,7 @@ Two projects: `desktop` (1280 × 900) and `mobile` (Pixel 7). CI retries once.
 | Unknown pages show the 404 page | No `canonical` link on it (it pointed at `/404/`, an address that does not exist) |
 | Name card links and scannable QR | Contact links, WhatsApp URL, QR dialog, SVG download |
 
-Last result (2026-12-26, Windows PC): 156 passed, 8 skipped. The skips are the device-specific tests on the other project, plus the CV PDF test on both projects, because only `main` builds compile the CV. With the CV in the build, expect 158 passed, 6 skipped. Faster on a PC with many cores: run `--shard=1/4` to `--shard=4/4` side by side (about 20 s).
+Last result (2026-12-26, Windows PC): 170 passed, 8 skipped. The skips are the device-specific tests on the other project, plus the CV PDF test on both projects, because only `main` builds compile the CV. With the CV in the build, expect 158 passed, 6 skipped. Faster on a PC with many cores: run `--shard=1/4` to `--shard=4/4` side by side (about 20 s).
 
 ## Scripts (`website/scripts/`)
 

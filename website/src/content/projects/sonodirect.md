@@ -1,5 +1,7 @@
 ---
 title: SonoDirect
+short: SonoDirect
+symbol: speaker
 category: iot
 kind: academic
 order: 21

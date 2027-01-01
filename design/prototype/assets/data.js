@@ -80,9 +80,9 @@ window.PROFILE = {
     {
       type: "work", role: "Expert Project Assistant", org: "UP2M DTE FTUI", place: "Depok",
       start: "Oct 2024", end: "Dec 2024",
-      summary: "ML optimisation for ore smelting.",
+      summary: "ML optimisation for a smelting process.",
       points: [
-        "ML-based optimisation model for an Indonesian mining company: +18% efficiency in Rotary Kiln and Electric Furnace operations.",
+        "ML-based optimisation model for an industrial smelting process: +18% efficiency in furnace operations.",
         "Analysed 100+ process variables for a real-time decision-support framework.",
       ],
       tags: ["TensorFlow", "scikit-learn", "Pandas"],

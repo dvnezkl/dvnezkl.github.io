@@ -1,0 +1,350 @@
+---
+import { Picture } from "astro:assets";
+import Icon from "./Icon.astro";
+import graduation from "../assets/photos/graduation-wide.jpg";
+import { getCampusYears } from "../lib/timeline";
+
+/**
+ * Gantt chart of the campus years. The month marker shows what ran at the same time; a bar opens its entry.
+ * The entry's text is copied from the list with the same ids further down the page, so it exists once.
+ */
+const { lanes, first, last, months, place } = await getCampusYears();
+const [y0, y1] = [first, last].map((d) => Number(d.slice(0, 4)));
+const years = Array.from({ length: y1 - y0 }, (_, i) => y0 + 1 + i);
+---
+
+<noscript><style is:inline>[data-campus] { display: none !important; }</style></noscript>
+<section class="tl" aria-labelledby="h-chart" data-campus data-first={first} data-months={months}>
+  <h2 id="h-chart" class="visually-hidden">Timeline</h2>
+  <div class="gantt">
+    <div class="now">
+      <p class="num" data-now></p>
+      <button class="btn play" type="button" data-play><Icon name="play" size={16} /><span>Play the years</span></button>
+    </div>
+    <div class="axis num" aria-hidden="true">
+      {years.map((y) => <span style={`left:${place(`${y}-01`, `${y}-01`).left}%`}>{y}</span>)}
+    </div>
+    <input type="range" min="0" max={months - 1} step="1" value="0" aria-label="Month" data-scrub />
+    <div class="plot" data-plot>
+      <div class="cursor" aria-hidden="true" data-cursor></div>
+      {
+        lanes.map((l) => (
+          <div role="group" aria-label={l.name} style={`--c:var(--lane-${l.key})`}>
+            <p class="lane">
+              <span>{l.name}</span>
+            </p>
+            {l.items.map((it) => {
+              const at = place(it.start, it.end);
+              return (
+                <button type="button" class="row" aria-pressed="false" data-row={it.id} data-start={it.start} data-end={it.end} data-left={at.left} data-width={at.width}>
+                  <span class="b" style={`left:${at.left}%;width:${at.width}%`} />
+                  <span class="t">{it.short}</span>
+                  <span class="visually-hidden">, {it.dates}</span>
+                </button>
+              );
+            })}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+  <aside class="panel" aria-label="Selected entry" data-panel>
+    <div class="pic" data-pic></div>
+    <div class="body" data-body></div>
+    <div class="step">
+      <button class="btn" type="button" data-step="-1">Previous</button>
+      <button class="btn" type="button" data-step="1">Next</button>
+    </div>
+  </aside>
+  <template data-pic-for="ui-bachelor">
+    <Picture src={graduation} alt="Devin in a graduation gown beside the large #UI Graduation sign at Universitas Indonesia" formats={["avif", "webp"]} widths={[480, 800]} sizes="(min-width: 960px) 380px, 100vw" />
+  </template>
+  {
+    lanes.flatMap((l) => l.items).map((it) =>
+      it.figure ? (
+        <template data-pic-for={it.id}>
+          <Picture class="fig" src={it.figure.src} alt={it.figure.alt} formats={["avif", "webp"]} widths={[480, 800]} sizes="(min-width: 960px) 380px, 100vw" />
+        </template>
+      ) : null,
+    )
+  }
+  <p class="visually-hidden" aria-live="polite" data-say></p>
+</section>
+
+<style>
+  .tl {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    gap: 36px;
+    align-items: start;
+  }
+  .now {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    min-height: 60px;
+  }
+  .now p {
+    margin: 0;
+    line-height: 1.35;
+    font-size: 0.95rem;
+    color: var(--ink-2);
+  }
+  .now p :global(b) {
+    display: block;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .play {
+    flex: none;
+  }
+  .axis {
+    position: relative;
+    height: 26px;
+    margin-top: 6px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: var(--ink-2);
+  }
+  .axis span {
+    position: absolute;
+    height: 26px;
+    padding-left: 6px;
+    border-left: 1px solid var(--line-strong);
+  }
+  /* The thumb is 28 px wide; the track sticks out by half of it so the thumb centre meets the axis ends. */
+  input {
+    appearance: none;
+    position: relative;
+    z-index: 3;
+    display: block;
+    width: calc(100% + 28px);
+    height: 32px;
+    margin: 0 -14px;
+    background: none;
+    cursor: ew-resize;
+    touch-action: pan-y;
+  }
+  input::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--rail);
+  }
+  input::-moz-range-track {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--rail);
+  }
+  input::-webkit-slider-thumb {
+    appearance: none;
+    width: 28px;
+    height: 28px;
+    margin-top: -11px;
+    border-radius: 50%;
+    border: 3px solid var(--mark);
+    background: var(--accent);
+  }
+  input::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 3px solid var(--mark);
+    background: var(--accent);
+  }
+  .plot {
+    position: relative;
+  }
+  .cursor {
+    position: absolute;
+    top: -6px;
+    bottom: 0;
+    width: 3px;
+    margin-left: -1.5px;
+    background: var(--mark);
+  }
+  .lane {
+    position: relative;
+    margin: 11px 0 2px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--c);
+  }
+  .lane span {
+    padding-right: 8px;
+    background: var(--paper);
+  }
+  .plot > div:nth-child(2) .lane {
+    margin-top: 0;
+  }
+  .row {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+  }
+  .b {
+    position: absolute;
+    top: 2px;
+    height: 30px;
+    border-radius: 4px;
+    background: var(--c);
+    transition:
+      background-color var(--t-ui) var(--ease),
+      box-shadow var(--t-ui) var(--ease);
+  }
+  .t {
+    position: absolute;
+    top: 2px;
+    height: 30px;
+    padding-inline: 9px;
+    font-size: 0.95rem;
+    line-height: 30px;
+    white-space: nowrap;
+    background: var(--paper);
+  }
+  .t.in {
+    background: none;
+    color: var(--lane-ink);
+    font-weight: 600;
+  }
+  .row.off .b {
+    background: color-mix(in srgb, var(--c) 28%, var(--paper));
+  }
+  .row.off .t.in {
+    color: var(--ink);
+  }
+  .row:hover .b {
+    box-shadow:
+      0 0 0 2px var(--paper),
+      0 0 0 4px var(--c);
+  }
+  .row[aria-pressed="true"] .b {
+    box-shadow:
+      0 0 0 2px var(--paper),
+      0 0 0 5px var(--mark);
+  }
+  .row[aria-pressed="true"] .t {
+    font-weight: 700;
+  }
+  .panel {
+    position: sticky;
+    top: calc(var(--header-h) + 16px);
+    z-index: 2;
+    min-height: 420px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel);
+  }
+  .pic :global(img) {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: var(--figure-sheet);
+  }
+  .pic :global(img.fig) {
+    padding: 10px;
+    object-fit: contain;
+  }
+  .body {
+    padding: 20px 22px 0;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  .body :global(.when) {
+    margin: 0 0 6px;
+    font-size: 0.95rem;
+    color: var(--ink-2);
+  }
+  .body :global(h3) {
+    font-size: 1.3rem;
+    line-height: 1.2;
+  }
+  .body :global(p) {
+    margin: 8px 0 0;
+  }
+  .body :global(.place),
+  .body :global(.tools) {
+    font-size: 0.95rem;
+    color: var(--ink-2);
+  }
+  .body :global(ul) {
+    margin: 10px 0 0;
+    padding-left: 1.1em;
+  }
+  .body :global(li + li) {
+    margin-top: 6px;
+  }
+  .body :global(a) {
+    display: inline-block;
+    padding-block: 10px;
+  }
+  .step {
+    display: flex;
+    gap: 10px;
+    padding: 18px 22px 22px;
+  }
+  .step .btn {
+    --_bg: transparent;
+  }
+  @media (max-width: 959px) {
+    .tl {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    /* The script moves the panel under the chosen row. */
+    .panel {
+      position: relative;
+      top: auto;
+      min-height: 0;
+      margin: 8px 0 14px;
+    }
+  }
+  @media (max-width: 600px) {
+    .row {
+      height: 52px;
+    }
+    .t,
+    .t.in {
+      height: 22px;
+      padding: 0 3px;
+      line-height: 22px;
+      background: var(--paper);
+      color: var(--ink);
+      font-weight: 400;
+    }
+    .b {
+      top: 26px;
+      height: 18px;
+    }
+    .step .btn {
+      flex: 1;
+      justify-content: center;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .play {
+      display: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .b,
+    .cursor {
+      forced-color-adjust: none;
+    }
+    .row[aria-pressed="true"] .t {
+      text-decoration: underline;
+    }
+  }
+</style>
+
+<script>
+  import { initCampus } from "../scripts/campus";
+  document.addEventListener("astro:page-load", initCampus);
+</script>

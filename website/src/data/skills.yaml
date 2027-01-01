@@ -36,7 +36,7 @@
       what: Models that learn from measurements and simulations.
       used:
         - { label: Power line fault locator, href: projects/tw-fault-locator/ }
-        - { label: Ore smelting, href: experience/#up2m }
+        - { label: Smelting process, href: education/#up2m }
         - { label: Room acoustics, href: projects/sonodirect/ }
     - name: Reinforcement learning
       what: Software that learns decisions by trial and error.
@@ -61,7 +61,7 @@
       what: Keeping a process at its target.
       used:
         - { label: Degree, href: education/#ui-bachelor }
-        - { label: Control laboratory, href: experience/#control-lab }
+        - { label: Control laboratory, href: education/#control-lab }
     - name: Automation in Python
       what: Scripts that run, check and report simulations.
       used:
@@ -70,7 +70,7 @@
     - name: Data analysis
       what: Finding what matters in large sets of measurements.
       used:
-        - { label: Ore smelting, href: experience/#up2m }
+        - { label: Smelting process, href: education/#up2m }
         - { label: Power line fault locator, href: projects/tw-fault-locator/ }
     - name: Connected devices (IoT, ESP32)
       what: Small boards that measure and send data.
@@ -96,7 +96,7 @@
       what: Modelling and control design.
       used:
         - { label: Data center, href: projects/datacenter-grid-compliance/ }
-        - { label: Control laboratory, href: experience/#control-lab }
+        - { label: Control laboratory, href: education/#control-lab }
     - name: Python
       what: Automation, data and machine learning.
       used:
@@ -110,4 +110,4 @@
     - name: C and C++
       what: Software for 5G network research.
       used:
-        - { label: Taiwan research exchange, href: experience/#teep-ntust }
+        - { label: Taiwan research exchange, href: education/#teep-ntust }
