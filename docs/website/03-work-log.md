@@ -551,4 +551,6 @@ Research in `docs/card/01-research.md`, build notes in `docs/card/02-build.md` (
 - **From Devin**: the percentages without a source were his own estimates.
 - **Changed on the site**: the results of SonoDirect and SCANOCR, and one line each in the lab assistant, project assistant and Taiwan exchange entries. Each line now says what was done. No new claims.
 - **Kept**: the fault locator's R², MAE and RMSE, which are model results on unseen faults, and the "N+" counts, which Devin has not commented on.
-- **Not changed**: the CV, which repeats these percentages and has more of them. Its new wording waits for Devin. `design/prototype/` is history and keeps the old text.
+- **CV**: 20 bullets lost their estimates. Devin approved the wording from a before-and-after list. Both variants compile to two pages; a page break keeps the Taiwan exchange heading with its bullets.
+- **Checks**: type check 0 errors, 21 pages, Playwright 174 passed and 8 skipped; the contact email and the section names extract from both CV files.
+- **Not changed**: `design/prototype/` is history and keeps the old text.
