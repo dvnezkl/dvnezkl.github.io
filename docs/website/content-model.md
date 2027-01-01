@@ -32,7 +32,8 @@ All content is plain files, validated by Zod schemas in `website/src/content.con
 | `org`, `place` | string | The employer is allowed here (job history) |
 | `start`, `end` | month, month or `present` | |
 | `summary` | string | One line |
-| `points` | list | Short bullets; the CV has the long STAR form |
+| `points` | list, optional | Short bullets; the CV has the long STAR form |
+| `areas` | list, optional | For a long role, instead of `points`: `label` (plain words), `text`, `projects` (ids of related project files). An unknown id stops the build |
 | `tags` | list | Tools only: software, languages, libraries |
 
 ## education

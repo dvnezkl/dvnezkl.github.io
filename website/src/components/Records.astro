@@ -13,6 +13,8 @@ export interface RecordItem {
   place: string;
   summary: string;
   points?: string[];
+  /** Points of a long role: a plain label, the detail, and the projects it relates to. */
+  areas?: { label: string; text: string; links: { href: string; label: string }[] }[];
   /** Thesis title, shown after "Thesis:". */
   thesis?: string;
   /** Software and methods, printed as one line of text. */
@@ -48,6 +50,22 @@ const { items, heading: Heading = "h3" } = Astro.props;
             <ul>
               {it.points.map((pt) => (
                 <li>{pt}</li>
+              ))}
+            </ul>
+          )}
+          {it.areas && it.areas.length > 0 && (
+            <ul class="areas">
+              {it.areas.map((a) => (
+                <li>
+                  <strong>{a.label}</strong>
+                  <span>{a.text}</span>
+                  <span class="rel">
+                    Related {a.links.length > 1 ? "projects" : "project"}:
+                    {a.links.map((l) => (
+                      <a href={url(l.href)}>{l.label}</a>
+                    ))}
+                  </span>
+                </li>
               ))}
             </ul>
           )}
@@ -118,6 +136,28 @@ const { items, heading: Heading = "h3" } = Astro.props;
   .what ul li::marker {
     color: var(--ink-2);
   }
+  .what .areas {
+    margin-top: 18px;
+    padding: 0;
+    list-style: none;
+  }
+  .what .areas li + li {
+    margin-top: 18px;
+  }
+  .areas strong,
+  .areas span {
+    display: block;
+  }
+  .areas .rel {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 14px;
+    margin-top: 2px;
+    color: var(--ink-2);
+  }
+  .rel a {
+    padding-block: 2px;
+  }
   .what > .tools {
     font-size: 0.95rem;
     color: var(--ink-2);
@@ -125,7 +165,7 @@ const { items, heading: Heading = "h3" } = Astro.props;
   @media (max-width: 759px) {
     .records > li {
       grid-template-columns: minmax(0, 1fr);
-      padding-block: 22px;
+      padding-block: 16px;
     }
     .when span {
       display: inline;

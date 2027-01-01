@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import ProjectCover from "./ProjectCover.astro";
+import ProjectSymbol from "./ProjectSymbol.astro";
 import { CATEGORY_LABEL } from "../lib/content";
 import { formatRange } from "../lib/dates";
 import { url } from "../lib/url";
@@ -21,6 +22,7 @@ const sizes = variant === "lead" ? "(min-width: 860px) 640px, 100vw" : "(min-wid
   <span class="fig">
     <ProjectCover figure={p.figures[0]} sizes={sizes} focus={p.coverFocus} zoom={p.coverZoom} decorative />
   </span>
+  <span class="sym"><ProjectSymbol name={p.symbol} /></span>
   <div class="text">
     <h3 class="title">
       <a href={url(`projects/${entry.id}/`)}>{p.title}</a>
@@ -51,6 +53,9 @@ const sizes = variant === "lead" ? "(min-width: 860px) 640px, 100vw" : "(min-wid
     border: 1px solid var(--line);
     border-radius: var(--radius);
     transition: border-color var(--t-ui) var(--ease);
+  }
+  .sym {
+    display: none;
   }
   .card:hover .fig {
     border-color: var(--signal);
@@ -103,9 +108,17 @@ const sizes = variant === "lead" ? "(min-width: 860px) 640px, 100vw" : "(min-wid
     }
   }
   @media (max-width: 639px) {
-    .card {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 14px;
+    /* On phones the symbol stands in for the figure: diagrams are too small to read there, and the list gets short. */
+    .card.row {
+      grid-template-columns: 40px minmax(0, 1fr);
+      gap: 16px;
+    }
+    .row .fig {
+      display: none;
+    }
+    .row .sym {
+      display: block;
+      color: var(--signal);
     }
   }
 </style>

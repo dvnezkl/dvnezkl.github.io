@@ -1,0 +1,44 @@
+---
+/** Link at the end of a main page to the next one, so a reader can go on without the menu. */
+import { PAGES } from "../lib/nav";
+import { routeOf, url } from "../lib/url";
+
+const route = routeOf(Astro.url.pathname);
+const next = PAGES[PAGES.findIndex((p) => `/${p.href}` === route) + 1];
+---
+
+<nav class="wrap next-page" aria-label="Next page">
+  <a href={url(next.href)}>
+    <span class="label">Next page</span>
+    <span class="t">{next.label}</span>
+    <span class="hint">{next.hint}</span>
+  </a>
+</nav>
+
+<style>
+  .next-page {
+    margin-top: clamp(32px, 5vw, 56px);
+  }
+  a {
+    display: block;
+    padding-block: 18px;
+    border-top: 1px solid var(--ink);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  span {
+    display: block;
+  }
+  .t {
+    margin-top: 2px;
+    font-size: var(--step-1);
+    font-weight: 600;
+    color: var(--signal);
+  }
+  a:hover .t {
+    text-decoration: underline;
+  }
+  .hint {
+    color: var(--ink-2);
+  }
+</style>

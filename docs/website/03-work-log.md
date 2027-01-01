@@ -562,3 +562,16 @@ Research in `docs/card/01-research.md`, build notes in `docs/card/02-build.md` (
 - **Test fixed**: the instrument test failed once on a slow PC (49.44 Hz, limit 49.5). The instrument trips once by itself, and the test's own trip landed in that swing. A second trip 50 to 250 ms after the first reads 49.43 to 49.49 Hz. The test now waits for the first swing to settle. The site's code is unchanged.
 - **Checks**: type check 0 errors, 21 pages. Full Playwright run: 173 passed, 8 skipped, and the instrument test failed as above. After the fix it passed 10 times out of 10. An earlier full run lost 10 tests to browsers that took over 30 s to start; those tests passed in the next run.
 - **CV**: the SCANOCR entry now matches the page. One bullet names the back-end work and the team of four, and the UI/UX bullet is gone. Devin approved both changes. Both variants compile to two pages.
+
+## 2027-01-01 · An easier path through the profile (branch `easy-path-for-visitors`)
+
+- **From Devin**: a visitor must go through the profile and background with ease. The concrete career goal waits.
+- **Found** by reading the live site as a first-time visitor: Home never named the job title, Experience showed one job, and two main pages ended without a way on.
+- **Home**: job, degree and number of projects stand under the name. They are read from the data files, and the employer's name stays off the page. The four background lines now come before the campus chart.
+- **Opening line, from Devin**: "build" alone was too narrow. It now says research, study, build and develop. `og.jpg` has the new line.
+- **Experience**: the current job has five labelled parts with links to all eight client projects. The technical text is unchanged. "Earlier roles" lists six roles, one line each, linked to Education.
+- **Next page**: Experience, Projects, Education and Skills end with a link to the next page. The menu and the footer use the same order, so Projects now comes before Education.
+- **Phone lists**: Projects went from 9.9 to 7.1 screens, with symbols in place of figures. Education went from 8.4 to 7.6; campus projects keep their summary and link there. The degree stands above the online courses.
+- **Trade-off**: Experience is longer, 2.8 to 4.4 phone screens, because it now has the earlier roles.
+- **Checks**: type check 0 errors, 21 pages, Playwright 180 passed and 8 skipped. Three new tests cover the facts on the first screen, the earlier roles with the project links, and the next-page links. Screens viewed on desktop and phone, light and dark.
+- **Decision**: F7.

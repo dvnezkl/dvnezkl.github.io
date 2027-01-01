@@ -302,11 +302,42 @@ test("theme choice survives navigation", async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe(after);
 });
 
+test("the first screen says the job, the degree and the number of projects", async ({ page }) => {
+  await page.goto("");
+  await expect(page.locator(".hero .facts dt")).toHaveText(["Job", "Degree", "Projects"]);
+  await expect(page.locator(".hero .facts")).toBeInViewport({ ratio: 1 });
+  await expect(page.locator(".hero .actions")).toBeInViewport({ ratio: 1 });
+});
+
+test("experience lists the earlier roles and links the current job to its projects", async ({ page, request }) => {
+  await page.goto("experience/");
+  const hrefs = (sel: string) => page.locator(sel).evaluateAll((els) => els.map((a) => (a as HTMLAnchorElement).href));
+  const roles = await hrefs(".earlier li a");
+  expect(roles).toHaveLength(6);
+  const education = await (await request.get("education/")).text();
+  for (const href of roles) expect(education, href).toContain(`id="${new URL(href).hash.slice(1)}"`);
+  // Every client project belongs to one part of the job.
+  const projects = await hrefs(".areas .rel a");
+  expect(new Set(projects).size).toBe(8);
+  for (const href of projects) expect((await request.get(href)).status(), href).toBe(200);
+});
+
+test("main pages lead to the next one in the order of the menu", async ({ page }) => {
+  await page.goto("experience/");
+  const menu = await page.locator(".nav-links a").evaluateAll((els) => els.slice(0, 5).map((a) => new URL((a as HTMLAnchorElement).href).pathname));
+  for (const path of menu.slice(1)) {
+    await page.locator(".next-page a").click();
+    await expect(page).toHaveURL((u) => u.pathname === path);
+  }
+  await expect(page.locator(".next-page")).toHaveCount(0);
+});
+
 test("every role and degree is readable without a click", async ({ page }) => {
   await page.goto("experience/");
   await expect(page.locator(".records > li")).toHaveCount(1);
   await page.goto("education/");
   await expect(page.locator(".records > li")).toHaveCount(11);
+  await expect(page.locator(".records > li").first()).toHaveAttribute("id", "ui-bachelor");
   await expect(page.locator("[data-row]")).toHaveCount(11);
   await expect(page.locator("details")).toHaveCount(0);
   // Skills link to single roles, and old links to roles on Experience forward.

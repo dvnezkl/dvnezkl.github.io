@@ -31,11 +31,11 @@ grep '"website/src/lib/url.ts"' docs/graph/graph.json   # raw lines, one node or
 | `asset` | 23 |
 | `dir` | 21 |
 | `decision` | 15 |
-| `component` | 14 |
+| `component` | 15 |
 | `content` | 11 |
 | `page` | 11 |
 | `rule` | 10 |
-| `lib` | 9 |
+| `lib` | 10 |
 | `latex` | 8 |
 | `config` | 7 |
 | `tool` | 7 |
@@ -56,7 +56,7 @@ grep '"website/src/lib/url.ts"' docs/graph/graph.json   # raw lines, one node or
 
 | Edge type | Count | Meaning |
 |---|---|---|
-| `imports` | 140 | Code import (file or npm package) |
+| `imports` | 150 | Code import (file or npm package) |
 | `links` | 137 | Doc links to a file or folder |
 | `documents` | 77 | Doc explains a file or folder (front matter covers) |
 | `built_from` | 32 | Output made from a source |
@@ -65,7 +65,7 @@ grep '"website/src/lib/url.ts"' docs/graph/graph.json   # raw lines, one node or
 | `explained_in` | 25 | Rule or decision is explained in a doc |
 | `renders` | 24 | Page or endpoint produces a route |
 | `uses_asset` | 23 | Uses an image |
-| `reads` | 18 | Code reads a content collection |
+| `reads` | 21 | Code reads a content collection |
 | `tests` | 17 | Test visits a route |
 | `loads` | 16 | Collection loads a data or content file |
 | `feeds` | 11 | Project file supplies a project route |
@@ -77,7 +77,7 @@ grep '"website/src/lib/url.ts"' docs/graph/graph.json   # raw lines, one node or
 
 ## Coverage
 
-89 of 89 code, data, config and CI files are explained by a reference doc (front matter `covers`). `--check` fails on any file that is not.
+91 of 91 code, data, config and CI files are explained by a reference doc (front matter `covers`). `--check` fails on any file that is not.
 
 ## Products and outputs
 
@@ -145,7 +145,7 @@ flowchart LR
   collections -->|5| data
   collections -->|6| schema
   components -->|1| assets
-  components -->|17| lib
+  components -->|21| lib
   components -->|7| packages
   components -->|3| scripts
   content -->|18| assets
@@ -158,8 +158,8 @@ flowchart LR
   lib -->|3| collections
   lib -->|4| packages
   pages -->|4| assets
-  pages -->|13| collections
-  pages -->|23| components
+  pages -->|16| collections
+  pages -->|28| components
   pages -->|10| layouts
   pages -->|30| lib
   pages -->|5| packages

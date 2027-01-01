@@ -44,173 +44,185 @@ flowchart LR
     n32["Header.astro"]:::code
     n33["Icon.astro"]:::code
     n34["Instrument.astro"]:::code
-    n35["OneLine.astro"]:::code
-    n36["PageHead.astro"]:::code
-    n37["Photo.astro"]:::code
-    n38["ProjectCard.astro"]:::code
-    n39["ProjectCover.astro"]:::code
-    n40["ProjectSymbol.astro"]:::code
-    n41["ProjectTimeline.astro"]:::code
-    n42["Records.astro"]:::code
-    n43["SectionHead.astro"]:::code
+    n35["NextPage.astro"]:::code
+    n36["OneLine.astro"]:::code
+    n37["PageHead.astro"]:::code
+    n38["Photo.astro"]:::code
+    n39["ProjectCard.astro"]:::code
+    n40["ProjectCover.astro"]:::code
+    n41["ProjectSymbol.astro"]:::code
+    n42["ProjectTimeline.astro"]:::code
+    n43["Records.astro"]:::code
+    n44["SectionHead.astro"]:::code
   end
   subgraph lib
-    n44["content.ts"]:::code
-    n45["dates.ts"]:::code
-    n46["glossary.ts"]:::code
-    n47["qr.ts"]:::code
-    n48["symbols.ts"]:::code
-    n49["themes.ts"]:::code
-    n50["timeline.ts"]:::code
-    n51["transitions.ts"]:::code
-    n52["url.ts"]:::code
+    n45["content.ts"]:::code
+    n46["dates.ts"]:::code
+    n47["glossary.ts"]:::code
+    n48["nav.ts"]:::code
+    n49["qr.ts"]:::code
+    n50["symbols.ts"]:::code
+    n51["themes.ts"]:::code
+    n52["timeline.ts"]:::code
+    n53["transitions.ts"]:::code
+    n54["url.ts"]:::code
   end
   subgraph scripts
-    n53["campus.ts"]:::code
-    n54["filters.ts"]:::code
-    n55["instrument.ts"]:::code
-    n56["project-timeline.ts"]:::code
-    n57["shell.ts"]:::code
+    n55["campus.ts"]:::code
+    n56["filters.ts"]:::code
+    n57["instrument.ts"]:::code
+    n58["project-timeline.ts"]:::code
+    n59["shell.ts"]:::code
   end
   subgraph styles
-    n58["global.css"]:::code
+    n60["global.css"]:::code
   end
-  n59["content.config.ts"]:::data
-  n60[("certifications.yaml")]:::data
-  n61[("education.yaml")]:::data
-  n62[("experience.yaml")]:::data
-  n63[("profile.yaml")]:::data
-  n64[("skills.yaml")]:::data
-  n65[("projects/*.md")]:::data
+  n61["content.config.ts"]:::data
+  n62[("certifications.yaml")]:::data
+  n63[("education.yaml")]:::data
+  n64[("experience.yaml")]:::data
+  n65[("profile.yaml")]:::data
+  n66[("skills.yaml")]:::data
+  n67[("projects/*.md")]:::data
   n30 --> n33
-  n30 --> n50
-  n30 --> n53
+  n30 --> n52
+  n30 --> n55
   n31 --> n33
-  n31 --> n44
   n31 --> n45
-  n31 --> n52
+  n31 --> n46
+  n31 --> n48
+  n31 --> n54
   n32 --> n33
-  n32 --> n44
-  n32 --> n52
+  n32 --> n45
+  n32 --> n48
+  n32 --> n54
   n34 --> n33
-  n34 --> n55
-  n35 --> n39
-  n35 --> n40
-  n35 --> n44
-  n35 --> n45
-  n35 --> n52
-  n38 --> n39
-  n38 --> n44
-  n38 --> n45
-  n38 --> n52
-  n40 --> n48
-  n41 --> n39
-  n41 --> n40
-  n41 --> n44
-  n41 --> n45
-  n41 --> n52
-  n41 --> n56
-  n42 --> n52
-  n59 --> n48
-  n59 --> n49
-  n28 --> n44
-  n28 --> n52
-  n28 --> n58
+  n34 --> n57
+  n35 --> n48
+  n35 --> n54
+  n36 --> n40
+  n36 --> n41
+  n36 --> n45
+  n36 --> n46
+  n36 --> n54
+  n39 --> n40
+  n39 --> n41
+  n39 --> n45
+  n39 --> n46
+  n39 --> n54
+  n41 --> n50
+  n42 --> n40
+  n42 --> n41
+  n42 --> n45
+  n42 --> n46
+  n42 --> n54
+  n42 --> n58
+  n43 --> n54
+  n61 --> n50
+  n61 --> n51
+  n28 --> n45
+  n28 --> n54
+  n28 --> n60
   n29 --> n31
   n29 --> n32
-  n29 --> n44
-  n29 --> n51
-  n29 --> n52
-  n29 --> n57
-  n29 --> n58
-  n44 --> n45
-  n44 --> n49
-  n47 --> n52
-  n50 --> n44
-  n50 --> n45
+  n29 --> n45
+  n29 --> n53
+  n29 --> n54
+  n29 --> n59
+  n29 --> n60
+  n45 --> n46
+  n45 --> n51
+  n49 --> n54
+  n52 --> n45
+  n52 --> n46
   n14 --> n29
-  n14 --> n52
+  n14 --> n54
   n15 --> n33
-  n15 --> n36
   n15 --> n37
+  n15 --> n38
   n15 --> n29
-  n15 --> n44
   n15 --> n45
-  n15 --> n52
-  n15 --> n57
-  n16 --> n44
-  n16 --> n52
+  n15 --> n46
+  n15 --> n54
+  n15 --> n59
+  n16 --> n45
+  n16 --> n54
   n17 --> n30
-  n17 --> n36
-  n17 --> n42
+  n17 --> n35
+  n17 --> n37
   n17 --> n43
+  n17 --> n44
   n17 --> n29
-  n17 --> n50
-  n18 --> n36
-  n18 --> n42
-  n18 --> n29
+  n17 --> n52
+  n18 --> n35
+  n18 --> n37
+  n18 --> n43
   n18 --> n44
+  n18 --> n29
   n18 --> n45
-  n18 --> n50
+  n18 --> n46
   n18 --> n52
+  n18 --> n54
   n19 --> n33
   n19 --> n34
-  n19 --> n35
-  n19 --> n37
-  n19 --> n43
-  n19 --> n29
+  n19 --> n36
+  n19 --> n38
   n19 --> n44
-  n19 --> n50
+  n19 --> n29
+  n19 --> n45
   n19 --> n52
-  n20 --> n47
+  n19 --> n54
+  n20 --> n49
   n21 --> n33
-  n21 --> n37
+  n21 --> n38
   n21 --> n28
-  n21 --> n44
-  n21 --> n47
-  n21 --> n52
+  n21 --> n45
+  n21 --> n49
+  n21 --> n54
   n22 --> n28
-  n22 --> n44
-  n22 --> n47
-  n23 --> n44
-  n23 --> n58
-  n24 --> n39
+  n22 --> n45
+  n22 --> n49
+  n23 --> n45
+  n23 --> n60
+  n24 --> n40
   n24 --> n29
-  n24 --> n44
   n24 --> n45
   n24 --> n46
-  n24 --> n52
-  n25 --> n36
-  n25 --> n38
-  n25 --> n41
-  n25 --> n43
-  n25 --> n29
+  n24 --> n47
+  n24 --> n54
+  n25 --> n35
+  n25 --> n37
+  n25 --> n39
+  n25 --> n42
   n25 --> n44
-  n25 --> n54
-  n26 --> n52
-  n27 --> n36
-  n27 --> n43
-  n27 --> n29
+  n25 --> n29
+  n25 --> n45
+  n25 --> n56
+  n26 --> n54
+  n27 --> n35
+  n27 --> n37
   n27 --> n44
+  n27 --> n29
   n27 --> n45
-  n27 --> n52
-  n28 -.-> n59
-  n29 -.-> n59
-  n50 -.-> n59
-  n15 -.-> n59
-  n16 -.-> n59
-  n18 -.-> n59
-  n19 -.-> n59
-  n21 -.-> n59
-  n22 -.-> n59
-  n23 -.-> n59
-  n24 -.-> n59
-  n25 -.-> n59
-  n27 -.-> n59
-  n59 -.-> n60
-  n59 -.-> n61
-  n59 -.-> n62
-  n59 -.-> n63
-  n59 -.-> n64
-  n59 -.-> n65
+  n27 --> n46
+  n27 --> n54
+  n28 -.-> n61
+  n29 -.-> n61
+  n52 -.-> n61
+  n15 -.-> n61
+  n16 -.-> n61
+  n18 -.-> n61
+  n19 -.-> n61
+  n21 -.-> n61
+  n22 -.-> n61
+  n23 -.-> n61
+  n24 -.-> n61
+  n25 -.-> n61
+  n27 -.-> n61
+  n61 -.-> n62
+  n61 -.-> n63
+  n61 -.-> n64
+  n61 -.-> n65
+  n61 -.-> n66
+  n61 -.-> n67
 ```

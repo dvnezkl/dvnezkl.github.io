@@ -94,6 +94,7 @@ Motion that starts by itself stops within 5 s (WCAG 2.2.2 Pause, Stop, Hide; dec
 
 ## Responsive and touch
 
+- On phones, the project list shows symbols in place of figures, and the Education list leaves out the points of campus projects, which have their own pages.
 - Phone layout below 860 px (`max-width: 859px`) and on coarse pointers.
 - Under `(pointer: coarse)`: header tools, filter chips and footer links get at least 44 × 44 px hit areas with 8 px gaps (R14). Nothing under 24 × 24 px anywhere.
 - No horizontal overflow at any width, down to 320 px. Tests and `shots.mjs` check it. A grid that centres a card needs `minmax(0, 1fr)` columns, or the card grows to its longest unbroken line.
