@@ -41,7 +41,7 @@
   summary: Taught and supported control engineering labs.
   points:
     - Guided 150+ students in control engineering labs.
-    - Standardised lab protocols, achieving 100% on-time sessions.
+    - Standardised the lab protocols.
     - Trained 40+ students in MATLAB.
   tags: [MATLAB]
 
@@ -55,7 +55,7 @@
   end: "2024-12"
   summary: Machine learning to make an industrial smelting process more efficient.
   points:
-    - "ML-based optimisation model for an industrial smelting process: +18% efficiency in furnace operations."
+    - ML-based optimisation model to make the furnace operations more efficient.
     - Analysed 100+ process variables for a real-time decision-support framework.
   tags: [TensorFlow, scikit-learn, Pandas]
 
@@ -69,7 +69,7 @@
   end: "2024-08"
   summary: Research on cutting the energy use of 5G mobile networks.
   points:
-    - Energy-saving algorithms for 5G Open RAN, 15% power reduction in simulation and lab tests.
+    - Energy-saving algorithms for 5G Open RAN, tested in simulation and in the lab.
     - Python and C++ on srsRAN and OSC SMO with Docker, Kubernetes and ClearML.
   tags: [Python, C++, Docker, Kubernetes]
 

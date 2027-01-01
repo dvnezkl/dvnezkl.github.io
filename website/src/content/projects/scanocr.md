@@ -11,7 +11,7 @@ end: "2023-09"
 blurb: "A desktop app that scans paper documents in real time and turns them into digital text."
 problem: "Copying data from paper documents by hand is slow and error-prone."
 approach: "The app finds the page in the picture, flattens it and reads the words."
-result: "Over 90% recognition accuracy and about 25% fewer data-entry errors in testing."
+result: "The words on a paper page become digital text, without typing them again. The code is public."
 stack: [Python, OpenCV, Tesseract OCR, PyQt5]
 links:
   - { label: Source code, href: "https://github.com/alexandermaxim8/SCANOCR" }
