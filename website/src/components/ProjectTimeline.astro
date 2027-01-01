@@ -293,5 +293,5 @@ const keys = (p: CollectionEntry<"projects">) => [p.data.category, ...p.data.als
 
 <script>
   import { initProjectTimeline } from "../scripts/project-timeline";
-  document.addEventListener("astro:page-load", initProjectTimeline);
+  window.onPage(initProjectTimeline);
 </script>

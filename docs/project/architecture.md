@@ -69,4 +69,4 @@ Since 2026-10-21 the site is hosted on Vercel at the root, <https://dvnezkl.verc
 
 ## Runtime behaviour
 
-The site is static HTML with small plain-TypeScript scripts (about 9 to 11 KB of JavaScript per page). No UI framework runs in the browser. Page transitions use Astro's `ClientRouter`, so every script re-initialises on `astro:page-load`. Details: [website architecture](../website/architecture.md).
+The site is static HTML with small plain-TypeScript scripts (about 9 to 11 KB of JavaScript per page). No UI framework runs in the browser. Page transitions use Astro's `ClientRouter`, so every script starts through `onPage`, once per page view. Details: [website architecture](../website/architecture.md).

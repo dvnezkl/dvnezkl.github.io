@@ -98,5 +98,5 @@ const groups = [
 
 <script>
   import { initFilterablePage } from "../../scripts/filters";
-  document.addEventListener("astro:page-load", initFilterablePage);
+  window.onPage(initFilterablePage);
 </script>

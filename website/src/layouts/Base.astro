@@ -81,6 +81,22 @@ const ogImage = new URL(url(image), Astro.site);
         }
       })();
     </script>
+    <script is:inline>
+      // onPage(start) runs `start` once per page view: now, and again after each move to another page.
+      // Waiting for `astro:page-load` alone made early taps do nothing, because on a first visit it
+      // waits for the whole page, images included. Inline, so no control waits for one more file.
+      window.onPage = window.onPage || function (start) {
+        var startedFor;
+        function run() {
+          // Each page view has its own body element, also after a client-side move.
+          if (startedFor === document.body) return;
+          startedFor = document.body;
+          start();
+        }
+        run();
+        document.addEventListener("astro:page-load", run);
+      };
+    </script>
     <ClientRouter />
   </head>
   <body>
@@ -135,5 +151,5 @@ const ogImage = new URL(url(image), Astro.site);
 
 <script>
   import { initShell } from "../scripts/shell";
-  document.addEventListener("astro:page-load", initShell);
+  window.onPage(initShell);
 </script>

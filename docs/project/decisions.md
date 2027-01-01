@@ -28,6 +28,7 @@ One line per decision that still holds, with where the full reasoning lives. New
 | A13 | 2026-11-04 | Project cards: an `h3` title holds the only link, stretched over the card; category, year, blurb and stack are plain text | Card link names ran to 280 characters and 11 projects had no headings; Devin chose this over keeping one big link | [website architecture](../website/architecture.md#components), work log 2026-11-04 |
 | A14 | 2026-11-04 | Motion that starts by itself stops within 5 s (live dot, header ornaments); longer motion needs a Pause control | WCAG 2.2.2; Devin chose stopping over removing the motion | [design system](../website/design-system.md#motion), work log 2026-11-04 |
 | A15 | 2026-12-26 | A manual Website run on a branch deploys a Vercel preview. Only `main` goes live (A4 stands) | Devin reviews on a real phone before a merge | [runbook R-14](runbooks.md#r-14-preview-a-branch) |
+| A16 | 2027-01-01 | Controls start when the HTML is parsed, through an inline `window.onPage` in `Base.astro`, instead of on `astro:page-load` | On a first visit that event waits for the whole page to load, so early taps did nothing. A shared module and a single "ready" event were measured and dropped: both gave back most of the time | [website architecture](../website/architecture.md#client-scripts-srcscripts), work log 2027-01-01 |
 
 ## Name card
 

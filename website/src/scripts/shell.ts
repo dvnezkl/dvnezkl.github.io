@@ -1,5 +1,5 @@
 // Behaviour shared by every page: theme toggle, mobile menu, header state
-// and toast messages. Runs on each `astro:page-load`.
+// and toast messages. Runs once per page view (`onPage` in Base.astro).
 
 let pageListeners: AbortController | undefined;
 

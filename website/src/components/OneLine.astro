@@ -246,7 +246,7 @@ const { projects } = Astro.props;
 </style>
 
 <script>
-  document.addEventListener("astro:page-load", () => {
+  window.onPage(() => {
     const root = document.querySelector<HTMLElement>("[data-oneline]");
     if (!root) return;
     const buttons = [...root.querySelectorAll<HTMLButtonElement>("[data-pick]")];

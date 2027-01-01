@@ -63,6 +63,8 @@ Two projects: `desktop` (1280 × 900) and `mobile` (Pixel 7). CI retries once.
 | Zoomed card covers stay sharp (desktop) | Each cropped card cover loads a file at least as wide as it is drawn after `cover` and zoom (blur found 2026-10-14) |
 | Acronyms expanded once, at first use | R13; whole acronyms only ("LVRT" was explained as "LV" until 2026-12-26) |
 | Home shows every client case study on the busbar | 8 branches; a branch opens its project |
+| Controls answer before the page has finished loading | Busbar, project tiles, campus bars, theme button and phone menu work while the load event is held back (2027-01-01) |
+| Controls start once per page view | Two rounds of moving between pages; a control started twice would skip a project or switch the theme back |
 | Instrument trips, reports a nadir, settles | Demo behaviour; reduced-motion variant |
 | Contact card is a valid vCard | `/devin-ezekiel-purba.vcf` fields |
 | CV download name, and the CV and its old address serve a PDF | Download CV links on Home and About point to `/CV_Devin_Ezekiel_Purba.pdf` with `download`; when the build has the CV (`main` only), that file, `/cv.pdf` and `/Personal-Profile-Portfolio/cv.pdf` return a PDF (2026-10-21) |
@@ -70,7 +72,7 @@ Two projects: `desktop` (1280 × 900) and `mobile` (Pixel 7). CI retries once.
 | Unknown pages show the 404 page | No `canonical` link on it (it pointed at `/404/`, an address that does not exist) |
 | Name card links and scannable QR | Contact links, WhatsApp URL, QR dialog, SVG download |
 
-Last result (2026-12-26, Windows PC): 170 passed, 8 skipped. The skips are the device-specific tests on the other project, plus the CV PDF test on both projects, because only `main` builds compile the CV. With the CV in the build, expect 158 passed, 6 skipped. Faster on a PC with many cores: run `--shard=1/4` to `--shard=4/4` side by side (about 20 s).
+Last result (2027-01-01, Windows PC): 174 passed, 8 skipped. The skips are the device-specific tests on the other project, plus the CV PDF test on both projects, because only `main` builds compile the CV. With the CV in the build, expect 176 passed, 6 skipped. Faster on a PC with many cores: run `--shard=1/4` to `--shard=4/4` side by side (about 20 s).
 
 ## Scripts (`website/scripts/`)
 

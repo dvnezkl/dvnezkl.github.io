@@ -208,7 +208,7 @@ const focus = focusList.charAt(0).toUpperCase() + focusList.slice(1);
 
 <script>
   import { toast } from "../scripts/shell";
-  document.addEventListener("astro:page-load", () => {
+  window.onPage(() => {
     document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((b) =>
       b.addEventListener("click", async () => {
         const text = b.dataset.copy ?? "";
