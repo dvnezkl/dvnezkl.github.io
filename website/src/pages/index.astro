@@ -20,7 +20,7 @@ const degree = (await getEducation()).find((e) => e.kind === "degree")!;
 const facts = [
   { label: "Job", text: `${job.role} in ${profile.city}, since ${job.start.slice(0, 4)}` },
   { label: "Degree", text: `${degree.title}, ${degree.place.split(",")[0]}` },
-  { label: "Projects", text: `${clients.length} for clients, ${projects.length - clients.length} at university` },
+  { label: "Projects", text: `${clients.length} in industry, ${projects.length - clients.length} at university` },
 ];
 ---
 
