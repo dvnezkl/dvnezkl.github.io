@@ -10,7 +10,7 @@
   role: Power System Engineer
   org: Lean Power Solutions Indonesia
   # The one sentence under the name on Home. Plain words: a reader outside engineering must follow it.
-  lead: I build computer models of power plants, so grid operators can check how a plant behaves before it connects.
+  lead: I research and study how power plants behave on the grid, and I build and develop the computer models and tools that test them before they connect.
   # Shown as "Focus" on About.
   focus: [power systems, control systems, power electronics, machine learning, intelligent systems, cyber-physical energy systems, digitalisation, digital twins]
   city: Jakarta

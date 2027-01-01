@@ -2,6 +2,7 @@
 import Icon from "./Icon.astro";
 import { url } from "../lib/url";
 import { CV_FILE } from "../lib/content";
+import { PAGES } from "../lib/nav";
 import { BUILD_DATE } from "../lib/dates";
 import type { CollectionEntry } from "astro:content";
 
@@ -35,11 +36,7 @@ const updated = BUILD_DATE.toLocaleDateString("en-GB", { day: "2-digit", month: 
         <p class="label">Pages</p>
         <ul>
           <li><a href={url()}>Home</a></li>
-          <li><a href={url("experience/")}>Experience</a></li>
-          <li><a href={url("education/")}>Education</a></li>
-          <li><a href={url("projects/")}>Projects</a></li>
-          <li><a href={url("skills/")}>Skills</a></li>
-          <li><a href={url("about/")}>About</a></li>
+          {PAGES.map((p) => <li><a href={url(p.href)}>{p.label}</a></li>)}
         </ul>
       </nav>
       <div>

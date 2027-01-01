@@ -84,6 +84,7 @@ Devin asked for a more eye-catching, interactive site, chose the readers of v6 a
 | F4 | 2026-12-26 | Light and dark follow the device; the button overrides | Devin asked for it | [design system](../website/design-system.md) |
 | F5 | 2026-12-26 | Wording that hints at a region, a plant or a client is general, on the site, in figures and in the CV | A check of all public text found hints although no names were left (Devin approved the change) | [publishing rules](publishing-rules.md) §1 |
 | F6 | 2027-01-01 | No estimated percentages on the site or in the CV. The sentence says what was done and leaves the number out | Devin confirmed that the percentages in the academic projects, internships and campus roles were his own estimates; some read as test results | [publishing rules](publishing-rules.md) §2 |
+| F7 | 2027-01-01 | A visitor finds the background without searching: job, degree and project count on the first screen; earlier roles listed on Experience (F2 keeps their details on Education); each main page links to the next; menu order is Experience, Projects, Education, Skills, About | Devin: a reader must go through the profile and background with ease. The job title was missing on Home, and Experience showed one job only | [architecture](../website/architecture.md) |
 
 ## Documentation
 

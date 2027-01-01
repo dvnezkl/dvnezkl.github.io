@@ -1,14 +1,25 @@
 ---
 import Base from "../layouts/Base.astro";
 import PageHead from "../components/PageHead.astro";
+import SectionHead from "../components/SectionHead.astro";
 import Records from "../components/Records.astro";
-import { getExperience } from "../lib/content";
+import NextPage from "../components/NextPage.astro";
+import { getExperience, getProjects } from "../lib/content";
 import { getCampusYears } from "../lib/timeline";
 import { formatDuration, formatRange } from "../lib/dates";
 import { url } from "../lib/url";
 
-// Roles from the campus years are on Education, in the timeline.
-const moved = (await getCampusYears()).lanes.flatMap((l) => l.items.map((i) => i.id));
+// Roles from the campus years have their details on Education, in the timeline. Here they get one line each.
+const { lanes } = await getCampusYears();
+const moved = lanes.flatMap((l) => l.items.map((i) => i.id));
+const earlier = lanes.filter((l) => l.key === "int" || l.key === "cam").map((l) => ({ ...l, items: [...l.items].reverse() }));
+
+const projects = await getProjects();
+const projectLink = (id: string) => {
+  const p = projects.find((x) => x.id === id);
+  if (!p) throw new Error(`experience.yaml: no project "${id}"`);
+  return { href: `projects/${id}/`, label: p.data.short };
+};
 const items = (await getExperience())
   .filter((e) => !moved.includes(e.id))
   .map((e) => ({
@@ -19,19 +30,36 @@ const items = (await getExperience())
     place: `${e.org}, ${e.place}`,
     summary: e.summary,
     points: e.points,
+    areas: e.areas.map((a) => ({ label: a.label, text: a.text, links: a.projects.map(projectLink) })),
     tools: e.tags,
   }));
 ---
 
 <Base title="Experience" description="Devin Ezekiel Purba's work as a power system engineer: power plant models, plant control and grid studies.">
-  <PageHead title="Experience" intro="I work as a power system engineer. My internships and campus roles are on the education timeline." />
+  <PageHead title="Experience" intro="I work as a power system engineer. My earlier internships and campus roles are listed below it." />
   <div class="wrap">
     <Records items={items} heading="h2" />
-    <p class="more">
-      <a class="btn" href={url("projects/")}>See the project timeline</a>
-      <a class="btn" href={url("education/")}>See internships and campus roles</a>
-    </p>
   </div>
+  <section class="wrap earlier" aria-labelledby="h-earlier">
+    <SectionHead title="Earlier roles" id="h-earlier" note="From my campus years. Each name opens the details on the Education page." />
+    {
+      earlier.map((l) => (
+        <>
+          <h3>{l.name}</h3>
+          <ul>
+            {l.items.map((r) => (
+              <li>
+                <span class="when num">{r.dates}</span>
+                <a href={url(`education/#${r.id}`)}>{r.title}</a>
+                <span class="place">{r.place}</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      ))
+    }
+  </section>
+  <NextPage />
   <script is:inline define:vars={{ moved, to: url("education/") }}>
     // Links to roles that moved to Education, such as /experience/#teep-ntust.
     if (moved.includes(location.hash.slice(1))) location.replace(to + location.hash);
@@ -39,10 +67,40 @@ const items = (await getExperience())
 </Base>
 
 <style>
-  .more {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin: 8px 0 0;
+  .earlier {
+    padding-top: clamp(24px, 4vw, 48px);
+  }
+  h3 {
+    margin: 24px 0 10px;
+    font-size: var(--step-1);
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+  li {
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2px 32px;
+    align-items: baseline;
+    padding-block: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  a {
+    padding-block: 2px;
+    font-weight: 600;
+  }
+  .when {
+    font-size: 0.95rem;
+  }
+  .place {
+    color: var(--ink-2);
+  }
+  @media (max-width: 759px) {
+    li {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 </style>

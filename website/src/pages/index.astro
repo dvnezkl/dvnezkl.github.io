@@ -6,7 +6,7 @@ import SectionHead from "../components/SectionHead.astro";
 import Instrument from "../components/Instrument.astro";
 import OneLine from "../components/OneLine.astro";
 import portrait from "../assets/photos/portrait.jpg";
-import { getProfile, getProjects, CV_FILE } from "../lib/content";
+import { getEducation, getExperience, getProfile, getProjects, CV_FILE } from "../lib/content";
 import { getCampusYears } from "../lib/timeline";
 import { url } from "../lib/url";
 
@@ -14,6 +14,14 @@ const profile = await getProfile();
 const projects = await getProjects();
 const clients = projects.filter((p) => p.data.kind === "professional").sort((a, b) => a.data.start.localeCompare(b.data.start) || a.data.order - b.data.order);
 const campus = await getCampusYears();
+const job = (await getExperience()).find((e) => e.end === "present")!;
+const degree = (await getEducation()).find((e) => e.kind === "degree")!;
+// Who, from where and how much, before any scrolling. The employer's name stays on Experience (publishing rules).
+const facts = [
+  { label: "Job", text: `${job.role} in ${profile.city}, since ${job.start.slice(0, 4)}` },
+  { label: "Degree", text: `${degree.title}, ${degree.place.split(",")[0]}` },
+  { label: "Projects", text: `${clients.length} for clients, ${projects.length - clients.length} at university` },
+];
 ---
 
 <Base description={`${profile.name}, ${profile.headline}, ${profile.headlineAccent}, ${profile.city}. ${profile.lead}`}>
@@ -23,6 +31,16 @@ const campus = await getCampusYears();
         <h1 id="hero-name">{profile.name}</h1>
         <p class="headline">{profile.headline}, {profile.headlineAccent}</p>
         <p class="lead">{profile.lead}</p>
+        <dl class="facts">
+          {
+            facts.map((f) => (
+              <div>
+                <dt>{f.label}</dt>
+                <dd>{f.text}</dd>
+              </div>
+            ))
+          }
+        </dl>
         <div class="actions">
           <a class="btn primary" href={url(CV_FILE)} download><Icon name="download" />Download CV</a>
           <a class="btn" href={url("about/#contact")}><Icon name="mail" />Get in touch</a>
@@ -37,6 +55,19 @@ const campus = await getCampusYears();
   <section class="section" aria-labelledby="s-background">
     <div class="wrap">
       <SectionHead title="Background" id="s-background" />
+      <dl class="background">
+        {
+          profile.background.map((b) => (
+            <div>
+              <dt>{b.label}</dt>
+              <dd>{b.text}</dd>
+              <dd class="go">
+                <a href={url(b.href)}>{b.link}</a>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
       <div class="campus">
         <a class="mini" href={url("education/")}>
           <span class="visually-hidden">Open the timeline of education and campus years</span>
@@ -51,19 +82,6 @@ const campus = await getCampusYears();
           <a class="btn" href={url("education/")}>Open the timeline</a>
         </div>
       </div>
-      <dl class="background">
-        {
-          profile.background.map((b) => (
-            <div>
-              <dt>{b.label}</dt>
-              <dd>{b.text}</dd>
-              <dd class="go">
-                <a href={url(b.href)}>{b.link}</a>
-              </dd>
-            </div>
-          ))
-        }
-      </dl>
     </div>
   </section>
 
@@ -105,11 +123,26 @@ const campus = await getCampusYears();
     font-size: clamp(1.2rem, 1.1rem + 0.6vw, 1.5rem);
     line-height: 1.45;
   }
+  .facts {
+    margin: 20px 0 0;
+  }
+  .facts > div {
+    display: grid;
+    grid-template-columns: 5.5em minmax(0, 1fr);
+    gap: 0 12px;
+    padding-block: 3px;
+  }
+  .facts dt {
+    font-weight: 600;
+  }
+  .facts dd {
+    margin: 0;
+  }
   .actions {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    margin-top: 28px;
+    margin-top: 24px;
   }
   .hero :global(.portrait) {
     --ratio: 1;
@@ -119,7 +152,7 @@ const campus = await getCampusYears();
     grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
     gap: clamp(20px, 4vw, 56px);
     align-items: center;
-    margin-bottom: 40px;
+    margin-top: 40px;
   }
   .campus h3 {
     font-size: 1.35rem;
@@ -177,7 +210,7 @@ const campus = await getCampusYears();
     }
     /* On phones the photo fills the width above the name. */
     .hero :global(.portrait) {
-      --ratio: 6 / 5;
+      --ratio: 3 / 2;
       order: -1;
       margin-inline: calc(-1 * var(--gutter));
     }
@@ -188,6 +221,16 @@ const campus = await getCampusYears();
     }
     .hero :global(.portrait img) {
       object-position: 50% 12%;
+    }
+    /* Name, sentence, facts and buttons all fit on the first phone screen. */
+    .lead {
+      margin-top: 14px;
+    }
+    .facts {
+      margin-top: 14px;
+    }
+    .actions {
+      margin-top: 18px;
     }
     .actions .btn {
       flex: 1;

@@ -52,7 +52,9 @@ const experience = defineCollection({
     start: month,
     end: monthOrPresent,
     summary: z.string(),
-    points: z.array(z.string()),
+    points: z.array(z.string()).default([]),
+    /** For a long role, instead of points: a plain label, the detail, and ids of the projects it relates to. */
+    areas: z.array(z.object({ label: z.string(), text: z.string(), projects: z.array(z.string()).min(1) })).default([]),
     tags: z.array(z.string()).default([]),
   }),
 });

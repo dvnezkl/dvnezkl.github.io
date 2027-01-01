@@ -8,12 +8,22 @@
   start: "2025-09"
   end: present
   summary: Models and control of conventional and renewable power plants, used to check how a plant behaves on the grid.
-  points:
-    - Models of combined-cycle generators and synchronous condensers with their excitation limiters (over-excitation, under-excitation, stator current, V/Hz), stabilisers, governors, active and reactive power controllers, remote terminal units and plant controllers.
-    - A user-defined plant controller for hybrid solar and battery plants with several units and grid-following control, for both stability (RMS) and transient (EMT) simulation.
-    - RMS and EMT models of gas engine, combined-cycle, gas turbine, steam turbine and pumped storage plants, and models of two-winding transformers with on-load tap changers.
-    - Model acceptance studies against the grid operator's connection requirements, with load flow, short circuit and capability curve studies.
-    - An impedance-scanning interface for PSCAD, Python automation and an AI-based fault locator.
+  areas:
+    - label: Power plant models
+      text: RMS and EMT models of gas engine, combined-cycle, gas turbine, steam turbine and pumped storage plants, and models of two-winding transformers with on-load tap changers.
+      projects: [gas-engine-plant-model, pumped-storage-dfim-model]
+    - label: Generator limits and control
+      text: Models of combined-cycle generators and synchronous condensers with their excitation limiters (over-excitation, under-excitation, stator current, V/Hz), stabilisers, governors, active and reactive power controllers, remote terminal units and plant controllers.
+      projects: [ccgt-excitation-limiters, synchronous-condenser-model]
+    - label: Plant controllers
+      text: A user-defined plant controller for hybrid solar and battery plants with several units and grid-following control, for both stability (RMS) and transient (EMT) simulation.
+      projects: [pv-plant-controller-models, biogas-chp-plant-controller]
+    - label: Grid connection studies
+      text: Model acceptance studies against the grid operator's connection requirements, with load flow, short circuit and capability curve studies.
+      projects: [datacenter-grid-compliance]
+    - label: Tools and AI
+      text: An impedance-scanning interface for PSCAD, Python automation and an AI-based fault locator.
+      projects: [tw-fault-locator]
   tags: [PSS/E, PSCAD/EMTDC, MATLAB/Simulink, Fortran, Python]
 
 - id: kse

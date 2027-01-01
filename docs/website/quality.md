@@ -72,7 +72,7 @@ Two projects: `desktop` (1280 × 900) and `mobile` (Pixel 7). CI retries once.
 | Unknown pages show the 404 page | No `canonical` link on it (it pointed at `/404/`, an address that does not exist) |
 | Name card links and scannable QR | Contact links, WhatsApp URL, QR dialog, SVG download |
 
-Last result (2027-01-01, Windows PC): 174 passed, 8 skipped. The skips are the device-specific tests on the other project, plus the CV PDF test on both projects, because only `main` builds compile the CV. With the CV in the build, expect 176 passed, 6 skipped. Faster on a PC with many cores: run `--shard=1/4` to `--shard=4/4` side by side (about 20 s).
+Last result (2027-01-01, Windows PC): 180 passed, 8 skipped. The skips are the device-specific tests on the other project, plus the CV PDF test on both projects, because only `main` builds compile the CV. With the CV in the build, expect 182 passed, 6 skipped. Faster on a PC with many cores: run `--shard=1/4` to `--shard=4/4` side by side (about 20 s).
 
 ## Scripts (`website/scripts/`)
 

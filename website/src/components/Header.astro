@@ -1,15 +1,9 @@
 ---
 import Icon from "./Icon.astro";
 import { CV_FILE } from "../lib/content";
+import { PAGES } from "../lib/nav";
 import { url, routeOf } from "../lib/url";
 
-const items = [
-  { href: "experience/", label: "Experience" },
-  { href: "education/", label: "Education" },
-  { href: "projects/", label: "Projects" },
-  { href: "skills/", label: "Skills" },
-  { href: "about/", label: "About" },
-];
 const route = routeOf(Astro.url.pathname);
 const isActive = (href: string) => route === `/${href}` || route.startsWith(`/${href}`);
 ---
@@ -33,7 +27,7 @@ const isActive = (href: string) => route === `/${href}` || route.startsWith(`/${
       </button>
       <ul class="nav-links" id="nav-links" data-nav>
         {
-          items.map((item) => (
+          PAGES.map((item) => (
             <li>
               <a href={url(item.href)} aria-current={isActive(item.href) ? "page" : undefined}>
                 {item.label}
