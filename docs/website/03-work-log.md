@@ -575,3 +575,8 @@ Research in `docs/card/01-research.md`, build notes in `docs/card/02-build.md` (
 - **Trade-off**: Experience is longer, 2.8 to 4.4 phone screens, because it now has the earlier roles.
 - **Checks**: type check 0 errors, 21 pages, Playwright 180 passed and 8 skipped. Three new tests cover the facts on the first screen, the earlier roles with the project links, and the next-page links. Screens viewed on desktop and phone, light and dark.
 - **Decision**: F7.
+
+## 2027-01-01 · About page matches the opening line (branch `about-wider-wording`)
+
+- **Approved by Devin**: the first paragraph on About says research, study, build and develop, like the opening line on Home. Before, it said "build" alone.
+- **Checks**: type check 0 errors, 21 pages, Playwright 180 passed and 8 skipped. Page viewed on desktop and phone.
