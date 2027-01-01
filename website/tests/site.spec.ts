@@ -204,8 +204,10 @@ test("a busbar branch on home opens its project, and project figures load", asyn
 });
 
 test("case studies state the author's own part once, when it is known", async ({ page }) => {
-  await page.goto("projects/tw-fault-locator/");
-  await expect(page.locator("dt", { hasText: "My part" })).toHaveCount(1);
+  for (const path of ["projects/tw-fault-locator/", "projects/scanocr/"]) {
+    await page.goto(path);
+    await expect(page.locator("dt", { hasText: "My part" }), path).toHaveCount(1);
+  }
   await page.goto("projects/sonodirect/");
   await expect(page.locator("dt", { hasText: "My part" })).toHaveCount(0);
 });
@@ -486,6 +488,8 @@ test("instrument trips, reports a nadir and settles with the controller on", asy
   await page.locator('[data-ctl="on"]').click();
   await expect(page.locator('[data-ctl="on"]')).toHaveAttribute("aria-pressed", "true");
   await page.locator("[data-instrument]").scrollIntoViewIfNeeded();
+  // The instrument trips once by itself. A second trip during that swing goes lower, so let it settle first.
+  await expect(page.locator("[data-settle]")).toHaveText(/^\d+\.\d$/, { timeout: 10_000 });
   await page.locator("[data-trip]").click();
   await expect(page.locator("[data-settle]")).toHaveText(/^\d+\.\d$/, { timeout: 10_000 });
   const nadir = Number(await page.locator("[data-nadir]").textContent());

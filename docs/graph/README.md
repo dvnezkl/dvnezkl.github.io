@@ -66,8 +66,8 @@ grep '"website/src/lib/url.ts"' docs/graph/graph.json   # raw lines, one node or
 | `renders` | 24 | Page or endpoint produces a route |
 | `uses_asset` | 23 | Uses an image |
 | `reads` | 18 | Code reads a content collection |
+| `tests` | 17 | Test visits a route |
 | `loads` | 16 | Collection loads a data or content file |
-| `tests` | 16 | Test visits a route |
 | `feeds` | 11 | Project file supplies a project route |
 | `syncs_with` | 11 | Same facts in two files that do not read each other |
 | `superseded_by` | 9 | History doc replaced by a reference doc |

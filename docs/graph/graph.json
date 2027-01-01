@@ -821,6 +821,7 @@
     {"from":"website/tests/site.spec.ts","to":"route:/projects/biogas-chp-plant-controller/","type":"tests"},
     {"from":"website/tests/site.spec.ts","to":"route:/projects/datacenter-grid-compliance/","type":"tests"},
     {"from":"website/tests/site.spec.ts","to":"route:/projects/pumped-storage-dfim-model/","type":"tests"},
+    {"from":"website/tests/site.spec.ts","to":"route:/projects/scanocr/","type":"tests"},
     {"from":"website/tests/site.spec.ts","to":"route:/projects/sonodirect/","type":"tests"},
     {"from":"website/tests/site.spec.ts","to":"route:/projects/tw-fault-locator/","type":"tests"},
     {"from":"website/tests/site.spec.ts","to":"route:/robots.txt","type":"tests"},
