@@ -561,4 +561,4 @@ Research in `docs/card/01-research.md`, build notes in `docs/card/02-build.md` (
 - **From Devin**: the "N+" counts are real and stay. This closes finding 5 of the [v6 plan](09-readers-first-plan.md).
 - **Test fixed**: the instrument test failed once on a slow PC (49.44 Hz, limit 49.5). The instrument trips once by itself, and the test's own trip landed in that swing. A second trip 50 to 250 ms after the first reads 49.43 to 49.49 Hz. The test now waits for the first swing to settle. The site's code is unchanged.
 - **Checks**: type check 0 errors, 21 pages. Full Playwright run: 173 passed, 8 skipped, and the instrument test failed as above. After the fix it passed 10 times out of 10. An earlier full run lost 10 tests to browsers that took over 30 s to start; those tests passed in the next run.
-- **Left open**: bring the CV entry for this project in line with the page.
+- **CV**: the SCANOCR entry now matches the page. One bullet names the back-end work and the team of four, and the UI/UX bullet is gone. Devin approved both changes. Both variants compile to two pages.
