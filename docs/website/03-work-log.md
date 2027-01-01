@@ -528,3 +528,20 @@ Research in `docs/card/01-research.md`, build notes in `docs/card/02-build.md` (
 - **CV**: also corrected "gigawatt-class unit" to "gigawatt-class plant", as on the site. Two pages.
 - **Name scan**: Devin ran it on this branch and reported it clean.
 - **Preview**: a manual Website run on a branch now deploys a Vercel preview (decision A15, [runbook R-14](../project/runbooks.md#r-14-preview-a-branch)).
+
+## 2027-01-01 · Controls answer sooner (branch `fix-early-taps`)
+
+- **Found** while checking v7 in BrowserOS neo: a tap soon after a page appeared did nothing. Every control waited for `astro:page-load`, which on a first visit fires after the whole page has loaded.
+- **Changed**: each script starts when the HTML is parsed, through an inline `onPage` in `Base.astro`. It still runs once after each move between pages. Decision A16.
+- **Measured** on a phone-size screen in Chromium, local build without compression, median of 3, slow 4G at 1.6 Mbit/s and 150 ms delay, 3G at 400 kbit/s and 400 ms. The wait is the time from the page appearing to the first working tap:
+
+  | Page | Slow 4G before | Slow 4G after | 3G before | 3G after |
+  |---|---:|---:|---:|---:|
+  | Home | 234 ms | 79 ms | 1,891 ms | 769 ms |
+  | Projects | 634 ms | 352 ms | 3,699 ms | 2,763 ms |
+  | Education | 179 ms | 108 ms | 1,444 ms | 814 ms |
+
+- **Tried and dropped**: a shared module (three inline scripts became downloads) and one "page ready" event (it waited for every script, with no gain on slow 4G).
+- **Checks**: type check 0 errors, 21 pages, Playwright 174 passed and 8 skipped. Two new tests; the first one failed on the old code.
+- **Not checked**: a physical phone, Safari and Firefox.
+- **Left open**: the rest of the wait on Projects is the time its scripts take to arrive.

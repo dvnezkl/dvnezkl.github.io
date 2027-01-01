@@ -239,6 +239,57 @@ test("every skill points to work that exists", async ({ page, request }) => {
   }
 });
 
+test("controls answer before the page has finished loading", async ({ page }, info) => {
+  // They used to wait for the window's load event, so early taps did nothing on a slow connection (2027-01-01).
+  // One extra image that never arrives holds that event back on every page.
+  await page.route("**/held-back.png", () => {});
+  await page.route((url) => url.pathname.endsWith("/"), async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({ response, body: (await response.text()).replace("</body>", '<img src="/held-back.png" alt="" /></body>') });
+  });
+  const html = page.locator("html");
+  for (const [path, control, result] of [
+    ["", '[data-pick="tw-fault-locator"]', '[data-panel="tw-fault-locator"]'],
+    ["projects/", '[data-tile="tw-fault-locator"]', '[data-stage="tw-fault-locator"]'],
+    ["education/", '[data-row="sonodirect"]', '[data-row="sonodirect"][aria-pressed="true"]'],
+  ]) {
+    await page.goto(path, { waitUntil: "domcontentloaded" });
+    await page.locator(control).click();
+    await expect(page.locator(result), `/${path}`).toBeVisible({ timeout: 2000 });
+    const before = await html.getAttribute("data-theme");
+    await page.locator("[data-theme-toggle]:visible").first().click();
+    await expect(html).not.toHaveAttribute("data-theme", before!, { timeout: 2000 });
+    if (info.project.name === "mobile") {
+      await page.locator("[data-menu-toggle]").click();
+      await expect(page.locator("[data-nav]")).toHaveAttribute("data-open", "", { timeout: 2000 });
+    }
+    // The page must still be loading here, or this test proves nothing.
+    expect(await page.evaluate(() => document.readyState), `/${path}`).toBe("interactive");
+  }
+});
+
+test("controls start once per page, also after moving between pages", async ({ page }, info) => {
+  const shown = page.locator("[data-stage]:visible");
+  const html = page.locator("html");
+  const open = async (name: string) => {
+    if (info.project.name === "mobile") await page.locator("[data-menu-toggle]").click();
+    await page.locator("[data-nav]").getByRole("link", { name, exact: true }).click();
+    await expect(page.locator("h1")).toContainText(name);
+  };
+  await page.goto("");
+  for (const visit of ["first visit", "second visit"]) {
+    await open("Projects");
+    // A control started twice would skip a project or switch the theme back.
+    await page.locator('[data-tile="pumped-storage-dfim-model"]').click();
+    await shown.locator('[data-go="1"]').click();
+    await expect(shown, visit).toHaveAttribute("data-stage", "tw-fault-locator");
+    const before = await html.getAttribute("data-theme");
+    await page.locator("[data-theme-toggle]:visible").first().click();
+    await expect(html, visit).not.toHaveAttribute("data-theme", before!);
+    await open("Skills");
+  }
+});
+
 test("theme choice survives navigation", async ({ page }) => {
   await page.goto("");
   const before = await page.evaluate(() => document.documentElement.dataset.theme);

@@ -346,5 +346,5 @@ const years = Array.from({ length: y1 - y0 }, (_, i) => y0 + 1 + i);
 
 <script>
   import { initCampus } from "../scripts/campus";
-  document.addEventListener("astro:page-load", initCampus);
+  window.onPage(initCampus);
 </script>

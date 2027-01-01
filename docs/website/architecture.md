@@ -2,7 +2,7 @@
 title: Website architecture
 aliases: [Website architecture]
 type: reference
-covers: [website/src/pages/, website/src/layouts/, website/src/components/, website/src/lib/, website/src/scripts/, website/src/styles/global.css, website/astro.config.mjs, website/tsconfig.json]
+covers: [website/src/env.d.ts, website/src/pages/, website/src/layouts/, website/src/components/, website/src/lib/, website/src/scripts/, website/src/styles/global.css, website/astro.config.mjs, website/tsconfig.json]
 ---
 
 # Website architecture
@@ -72,7 +72,9 @@ Astro 7 static site with TypeScript. Every page is pre-rendered at build time; t
 
 ## Client scripts (`src/scripts/`)
 
-All run on `astro:page-load`, so they work after client-side navigation, and they drop their listeners on the next navigation.
+All start through `window.onPage(start)`, defined inline in `Base.astro` (type in `src/env.d.ts`). It runs `start` as soon as the HTML is parsed, and once more after each client-side move. Scripts drop their listeners on the next navigation.
+
+Do not wait for `astro:page-load` alone: on a first visit it fires after the whole page has loaded (scripts, fonts and the images at the top), so early taps do nothing. Keep `onPage` inline too. As an imported module it turned three inline scripts into extra downloads and lost most of the gain (decision A16).
 
 | Script | Loaded by | Does |
 |---|---|---|
@@ -92,5 +94,5 @@ All run on `astro:page-load`, so they work after client-side navigation, and the
 
 - Links: always `url("path/")` from `lib/url.ts`.
 - Colours: tokens only (`var(--signal)` and so on), never literals, except the print and name-card pages.
-- New interactive behaviour: a plain TS module in `src/scripts/`, started on `astro:page-load`, cleaned up with an `AbortController`.
+- New interactive behaviour: a plain TS module in `src/scripts/`, started with `window.onPage(...)`, cleaned up with an `AbortController`.
 - Respect `prefers-reduced-motion` in every animation.

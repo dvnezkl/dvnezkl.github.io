@@ -207,7 +207,7 @@ import Icon from "./Icon.astro";
 <script>
   import { initInstrument } from "../scripts/instrument";
   let cleanup: (() => void) | undefined;
-  document.addEventListener("astro:page-load", () => {
+  window.onPage(() => {
     cleanup?.();
     cleanup = undefined;
     const root = document.querySelector<HTMLElement>("[data-instrument]");

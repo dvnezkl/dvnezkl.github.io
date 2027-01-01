@@ -37,8 +37,8 @@ grep '"website/src/lib/url.ts"' docs/graph/graph.json   # raw lines, one node or
 | `rule` | 10 |
 | `lib` | 9 |
 | `latex` | 8 |
+| `config` | 7 |
 | `tool` | 7 |
-| `config` | 6 |
 | `collection` | 6 |
 | `package` | 5 |
 | `data` | 5 |
@@ -58,7 +58,7 @@ grep '"website/src/lib/url.ts"' docs/graph/graph.json   # raw lines, one node or
 |---|---|---|
 | `imports` | 140 | Code import (file or npm package) |
 | `links` | 137 | Doc links to a file or folder |
-| `documents` | 76 | Doc explains a file or folder (front matter covers) |
+| `documents` | 77 | Doc explains a file or folder (front matter covers) |
 | `built_from` | 32 | Output made from a source |
 | `affects` | 26 | Decision shaped a path |
 | `governs` | 26 | Rule applies to a path |
@@ -77,7 +77,7 @@ grep '"website/src/lib/url.ts"' docs/graph/graph.json   # raw lines, one node or
 
 ## Coverage
 
-88 of 88 code, data, config and CI files are explained by a reference doc (front matter `covers`). `--check` fails on any file that is not.
+89 of 89 code, data, config and CI files are explained by a reference doc (front matter `covers`). `--check` fails on any file that is not.
 
 ## Products and outputs
 
@@ -189,7 +189,7 @@ File by file: [modules.md](modules.md) (large). In Obsidian, [portfolio.canvas](
 | [docs/project/runbooks.md](../project/runbooks.md) | runbook | `cv/`, `scripts/graph.mjs`, `website/README.md`, `website/scripts/`, `website/src/content/projects/`, `website/src/data/` |
 | [docs/project/sources-of-truth.md](../project/sources-of-truth.md) | reference | `cv/certification.tex`, `cv/config.sty`, `cv/education.tex`, `cv/professional_experience.tex`, `cv/projects.tex`, `cv/skills.tex`, `cv/title.tex`, `website/public/og.jpg`, `website/src/content/projects/`, `website/src/data/` |
 | [docs/README.md](../README.md) | index | `docs/` |
-| [docs/website/architecture.md](../website/architecture.md) | reference | `website/astro.config.mjs`, `website/src/components/`, `website/src/layouts/`, `website/src/lib/`, `website/src/pages/`, `website/src/scripts/`, `website/src/styles/global.css`, `website/tsconfig.json` |
+| [docs/website/architecture.md](../website/architecture.md) | reference | `website/astro.config.mjs`, `website/src/components/`, `website/src/env.d.ts`, `website/src/layouts/`, `website/src/lib/`, `website/src/pages/`, `website/src/scripts/`, `website/src/styles/global.css`, `website/tsconfig.json` |
 | [docs/website/content-model.md](../website/content-model.md) | reference | `website/src/content.config.ts`, `website/src/content/projects/`, `website/src/data/`, `website/src/lib/content.ts`, `website/src/lib/glossary.ts`, `website/src/lib/themes.ts` |
 | [docs/website/design-system.md](../website/design-system.md) | reference | `website/astro.config.mjs`, `website/src/lib/themes.ts`, `website/src/lib/transitions.ts`, `website/src/styles/global.css` |
 | [docs/website/quality.md](../website/quality.md) | reference | `.github/workflows/website.yml`, `website/playwright.config.ts`, `website/scripts/figures.mjs`, `website/scripts/legacy-paths.mjs`, `website/scripts/make-og.mjs`, `website/scripts/measure.mjs`, `website/scripts/shots.mjs`, `website/tests/site.spec.ts` |
