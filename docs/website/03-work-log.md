@@ -580,3 +580,8 @@ Research in `docs/card/01-research.md`, build notes in `docs/card/02-build.md` (
 
 - **Approved by Devin**: the first paragraph on About says research, study, build and develop, like the opening line on Home. Before, it said "build" alone.
 - **Checks**: type check 0 errors, 21 pages, Playwright 180 passed and 8 skipped. Page viewed on desktop and phone.
+
+## 2027-01-01 · "8 in industry" on Home (branch `projects-in-industry`)
+
+- **From Devin**: "8 for clients" read oddly. The line under the name now says "8 in industry, 3 at university". "Client work" on Projects stays as the heading.
+- **Checks**: type check 0 errors, 21 pages, Playwright 180 passed and 8 skipped. First screen viewed at phone size.
